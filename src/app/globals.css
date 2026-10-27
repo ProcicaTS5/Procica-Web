@@ -1330,3 +1330,71 @@ h2>span {
 }
 
 
+
+/* Experience: company carousel and training gallery. */
+.experience-section { padding: 80px 0; background: #f7f8fb; border-top: 1px solid var(--line); }
+.experience-intro { max-width: 330px; font-size: 13px; color: var(--muted); line-height: 1.9; }
+.company-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 12px; }
+.company-heading > span { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; color: var(--muted); }
+.carousel-controls, .gallery-controls { display: flex; align-items: center; gap: 10px; }
+.carousel-controls button, .gallery-controls button { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #ccd1dc; background: white; border-radius: 50%; transition: background .2s, color .2s; }
+.carousel-controls button:hover, .gallery-controls button:hover { background: var(--blue); color: white; }
+.company-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: #bcc5d8 transparent; padding-block: 24px 16px; }
+.company-logo { flex: 0 0 calc((100% - 54px) / 4); min-width: 200px; min-height: 145px; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 4px; background: white; color: #485164; scroll-snap-align: start; }
+.company-logo svg { width: 65px; height: 65px; }
+.company-logo .audi-mark { width: 135px; height: 60px; }
+.company-logo > span { font-size: 11px; font-weight: 700; letter-spacing: .2px; }
+.autotek-mark { font-size: 31px; font-style: italic; font-weight: 900; letter-spacing: -1.5px; text-transform: uppercase; }
+.placeholder-mark { font-size: 17px; max-width: 130px; text-align: center; color: #717989; }
+.experience-disclaimer { margin-top: 10px; color: var(--muted); font-size: 10px; line-height: 1.8; max-width: 850px; }
+.evidence-heading { margin-top: 65px; padding-top: 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 28px; }
+.evidence-heading h3 { font-size: 31px; font-weight: 800; line-height: 1.2; letter-spacing: -1px; }
+.evidence-heading > p { font-size: 12px; line-height: 1.9; color: var(--muted); }
+.evidence-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px; }
+.evidence-card { text-align: left; border: 1px solid var(--line); background: white; padding: 0; overflow: hidden; border-radius: 4px; }
+.evidence-photo { height: 250px; background-position: center; background-size: cover; position: relative; transition: filter .2s; background-color: #c9d1df; }
+.evidence-card:hover .evidence-photo { filter: brightness(1.08); }
+.reference-badge { position: absolute; top: 15px; left: 15px; padding: 6px 8px; font-size: 7px; font-weight: 700; letter-spacing: .8px; background: #fffffff0; color: var(--navy); }
+.evidence-expand { position: absolute; right: 14px; bottom: 14px; display: grid; place-items: center; width: 34px; height: 34px; background: #ffffffed; color: var(--blue); border-radius: 50%; }
+.evidence-caption { padding: 22px; position: relative; }
+.evidence-caption > span { font-size: 8px; letter-spacing: 1px; font-weight: 700; color: var(--blue); }
+.evidence-caption h4 { font-size: 18px; line-height: 1.4; font-weight: 700; letter-spacing: -.5px; padding-right: 20px; margin: 12px 0 0; }
+.evidence-caption > svg { position: absolute; right: 16px; top: 23px; color: var(--red); }
+.evidence-dialog { border: 0; border-radius: 6px; padding: 0; margin: auto; max-width: 880px; width: calc(100% - 32px); max-height: 90dvh; overflow-y: auto; color: var(--ink); }
+.evidence-dialog::backdrop { background: #08152cda; backdrop-filter: blur(5px); }
+.evidence-large { height: min(48vh, 470px); background-size: cover; background-position: center; background-color: #c9d1df; }
+.evidence-close { position: absolute; top: 15px; right: 15px; z-index: 1; display: grid; place-items: center; border: 0; width: 36px; height: 36px; border-radius: 50%; background: white; color: var(--ink); }
+.evidence-detail { padding: 28px 35px; }
+.evidence-detail .eyebrow { margin-bottom: 12px; }
+.evidence-detail h3 { font-size: 25px; font-weight: 700; line-height: 1.3; }
+.evidence-detail > p:not(.eyebrow) { font-size: 13px; color: var(--muted); line-height: 1.8; margin-top: 12px; }
+.gallery-controls { justify-content: center; margin-top: 22px; font-size: 11px; color: var(--muted); }
+@media(max-width: 900px) { .company-logo { flex-basis: calc((100% - 36px) / 3); } .evidence-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } .evidence-photo { height: 190px; } .evidence-caption { padding: 17px; } .evidence-caption h4 { font-size: 16px; } }
+@media(max-width: 700px) { .experience-section { padding-block: 60px; } .company-heading > span { max-width: 170px; font-size: 8px; line-height: 1.8; } .company-logo { flex-basis: 65%; min-width: 0; min-height: 140px; } .evidence-heading { flex-direction: column; align-items: start; margin-top: 40px; gap: 20px; } .evidence-heading h3 { font-size: 27px; } .evidence-grid { grid-template-columns: 1fr; gap: 20px; } .evidence-photo { height: 240px; } .evidence-caption h4 { font-size: 20px; } .evidence-detail { padding: 24px; } }
+@media(prefers-reduced-motion: reduce) { .company-track { scroll-behavior: auto; } .evidence-photo, .carousel-controls button, .gallery-controls button { transition: none; } }
+
+/* Seamless animated company belt. Each group includes its trailing gap. */
+.company-marquee { position: relative; overflow: hidden; margin-top: 22px; padding-block: 12px 22px; mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent); }
+.company-belt { display: flex; width: max-content; animation: company-flow 36s linear infinite; will-change: transform; }
+.company-group { display: flex; gap: 20px; padding-right: 20px; }
+.company-marquee .company-logo { position: relative; flex: 0 0 235px; width: 235px; min-height: 170px; border: 1px solid #dde2ed; color: #4b556b; overflow: hidden; transition: border-color .3s, box-shadow .3s, color .3s, background .3s; }
+.company-logo:hover { background: #fff; color: var(--blue); border-color: #9eafe1; box-shadow: 0 12px 28px #143fba12; }
+.company-logo .company-index { position: absolute; top: 13px; left: 16px; font-size: 8px; color: #a3abbb; letter-spacing: 1px; font-weight: 400; }
+.company-card-line { position: absolute; bottom: 0; left: 0; height: 3px; width: 100%; background: linear-gradient(90deg,var(--blue),var(--red),var(--orange)); opacity: 0; transition: opacity .3s; }
+.company-logo:hover .company-card-line { opacity: 1; }
+.company-marquee:hover .company-belt, .company-marquee:focus-within .company-belt, .company-marquee.is-paused .company-belt { animation-play-state: paused; }
+.fft-mark { font-size: 51px; font-weight: 900; letter-spacing: -4px; font-style: italic; line-height: 1; }
+.fft-mark span { display: inline-block; font-size: 30px; color: var(--orange); margin-left: 6px; }
+.company-logo .fft-mark + span, .company-logo .hcb-mark + span { font-size: 7px; letter-spacing: 1.5px; font-weight: 400; }
+.hcb-mark { font-size: 47px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+.hcb-mark span { font-size: 10px; vertical-align: top; margin-left: 4px; letter-spacing: 0; }
+.rs-mark { display: flex; align-items: center; gap: 10px; }
+.rs-mark > span { font-size: 48px; font-weight: 900; font-style: italic; letter-spacing: -4px; line-height: 1; }
+.rs-mark small { font-size: 11px; font-weight: 800; letter-spacing: 1px; padding-left: 10px; border-left: 2px solid var(--orange); line-height: 2; }
+.company-meta { display: flex; justify-content: space-between; gap: 15px; align-items: center; padding-block: 12px 20px; border-bottom: 1px solid var(--line); font-size: 8px; color: var(--muted); letter-spacing: 1.2px; }
+.company-meta > span:first-child { display: flex; gap: 8px; align-items: center; }
+.carousel-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px #143fba12; }
+.carousel-play { color: var(--blue); }
+@keyframes company-flow { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media(max-width:700px) { .company-marquee .company-logo { flex-basis: 195px; width: 195px; min-height: 155px; } .company-meta { flex-direction: column; align-items: start; font-size: 7px; line-height: 1.6; } .company-heading { gap: 10px; } .carousel-controls { gap: 6px; } .carousel-controls button { width: 34px; height: 34px; } .company-belt { animation-duration: 42s; } }
+@media(prefers-reduced-motion:reduce) { .company-belt { animation: none; will-change: auto; } .company-group[aria-hidden="true"] { display: none; } .company-marquee { overflow-x: auto; mask-image: none; } .company-logo, .company-card-line { transition: none; } }
