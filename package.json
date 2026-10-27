@@ -10,7 +10,10 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint . --max-warnings=0",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "cms:install": "pnpm --dir studio install --ignore-workspace",
+    "cms:dev": "pnpm --dir studio dev",
+    "cms:build": "pnpm --dir studio build"
   },
   "dependencies": {
     "next": "^16.0.0",

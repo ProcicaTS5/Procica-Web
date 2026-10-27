@@ -1,5 +1,6 @@
 node_modules/
 .pnpm-store/
+.npm-cache/
 .next/
 out/
 coverage/
@@ -8,6 +9,8 @@ coverage/
 !.env.example
 .vercel/
 .wrangler/
+studio/dist/
+studio/.sanity/
 *.log
 .DS_Store
 Thumbs.db

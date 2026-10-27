@@ -40,8 +40,14 @@ en esta modalidad. Las imágenes se sirven sin el optimizador de Next.js.
 Cambiar contenido requiere un nuevo build. La fase 2 necesita revisar esta
 configuración y los servicios de backend.
 
-La portada es provisional. Dominio, sitemap, URLs canónicas, contacto y contenido
-definitivo quedan pendientes de confirmación antes de la publicación.
+La portada es provisional. El catálogo y cada curso tienen página propia y
+consumen la misma fuente de datos. El modo demo funciona sin cuenta y no permite
+indexación. Sanity Studio tiene configuración independiente en `studio/`.
+
+Ver [configuración del CMS, SEO y publicación](docs/contenido-y-publicacion.md)
+para conectar la cuenta, publicar el panel y habilitar los avisos a Cloudflare.
+Dominio, cuenta de Sanity, deploy hook y Search Console requieren configuración
+real antes de la entrega.
 
 ## Repositorio
 

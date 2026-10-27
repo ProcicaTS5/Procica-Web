@@ -1,0 +1,21 @@
+export type Course = {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  description: string;
+  duration: string;
+  modality: string;
+  image: string;
+  imageAlt: string;
+  audience: string;
+  objectives: string[];
+  syllabus: string[];
+  requirements: string[];
+  certificate: string;
+  featured: boolean;
+  isDemo: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
+  updatedAt?: string;
+};

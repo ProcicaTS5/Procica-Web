@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { canIndexSite, getSiteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: getSiteUrl(),
+  robots: { index: canIndexSite(), follow: canIndexSite() },
   title: {
     default: "PROCICATS5 | Capacitación industrial",
     template: "%s | PROCICATS5",
