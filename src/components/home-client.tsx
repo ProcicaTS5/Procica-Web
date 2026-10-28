@@ -1,10 +1,12 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { Course } from "@/lib/course-types";
-import { ArrowUpRight, ArrowRight, ShieldCheck, HardHat, Check, Menu, X, Clock3, Users, MapPin, Mail, Phone, Search, GraduationCap } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ShieldCheck, HardHat, Check, Menu, X, Clock3, Users, MapPin, Mail, Phone, Search, GraduationCap, Wrench, Flame } from "lucide-react";
 import { areas } from "@/data/demo-content";
 import { ExperienceSection } from "@/components/experience-section";
+import { InteractiveBrandMark } from "@/components/interactive-brand-mark";
 const photo = (id: string, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
 export function HomeClient({ courses }: { courses: Course[] }) {
     const categories = ["Todos", ...new Set(courses.map(course => course.category))];
@@ -16,7 +18,15 @@ export function HomeClient({ courses }: { courses: Course[] }) {
       <div className="preview-bar">PROPUESTA VISUAL <span>Una primera mirada al futuro de PROCICATS5 · Contenido de ejemplo</span></div>
       <header className="header">
         <div className="container nav">
-          <a className="wordmark" href="#inicio" aria-label="PROCICATS5, inicio"><span className="brand-icon"><HardHat size={26}/></span><span>PROCICA<span className="brand-red">TS5</span><small>CAPACITACIÓN QUE TRANSFORMA</small></span></a>
+          <a className="wordmark" href="#inicio" aria-label="PROCICATS5, inicio">
+            <svg className="brand-symbol" viewBox="0 0 504 538" aria-hidden="true">
+              <image href="/images/procicats5-ring-blue.png" x="0" y="0" width="504" height="538" />
+              <image href="/images/procicats5-ring-orange.png" x="0" y="0" width="504" height="538" />
+              <image href="/images/procicats5-ring-red.png" x="0" y="0" width="504" height="538" />
+              <image href="/images/procicats5-core.png" x="0" y="0" width="504" height="538" />
+            </svg>
+            <span>PROCICA<span className="brand-red">TS5</span><small>CAPACITACIÓN QUE TRANSFORMA</small></span>
+          </a>
           <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-label={menu ? "Cerrar menú" : "Abrir menú"} aria-expanded={menu}>{menu ? <X /> : <Menu />}</button>
           <nav className={menu ? "nav-links open" : "nav-links"} aria-label="Navegación principal">
             {[["Nosotros", "nosotros"], ["Experiencia", "experiencia"], ["Capacitaciones", "cursos"], ["Nuestra escuela", "escuela"]].map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{label}</a>)}
@@ -25,8 +35,15 @@ export function HomeClient({ courses }: { courses: Course[] }) {
         </div>
       </header>
       <main>
-        <section className="hero" id="inicio">
-          <div className="hero-image" style={{ backgroundImage: `url(${photo("photo-1504307651254-35680f356dfd", 1800)})` }}/>
+        <section className="hero" id="inicio" onPointerMove={event => {
+          const bounds = event.currentTarget.getBoundingClientRect();
+          event.currentTarget.style.setProperty("--pointer-x", String((event.clientX - bounds.left) / bounds.width - 0.5));
+          event.currentTarget.style.setProperty("--pointer-y", String((event.clientY - bounds.top) / bounds.height - 0.5));
+        }} onPointerLeave={event => {
+          event.currentTarget.style.setProperty("--pointer-x", "0");
+          event.currentTarget.style.setProperty("--pointer-y", "0");
+        }}>
+          <div className="hero-atmosphere" aria-hidden="true" />
           <div className="container hero-content">
             <p className="eyebrow light"><span /> CONOCIMIENTO QUE SE PONE EN PRÁCTICA</p>
             <h1>El siguiente nivel<br />de tu equipo<br />empieza <em>aquí.</em></h1>
@@ -34,11 +51,18 @@ export function HomeClient({ courses }: { courses: Course[] }) {
             <div className="hero-buttons"><a className="button" href="#cursos">Explorar capacitaciones <ArrowUpRight size={18}/></a><a className="button button-outline" href="#contacto">Capacitar a mi empresa <ArrowRight size={18}/></a></div>
             <div className="hero-bottom"><span><ShieldCheck size={19}/> Seguridad en cada aprendizaje</span><span><Users size={19}/> Personas mejor preparadas</span></div>
           </div>
-          <div className="hero-caption"><span className="orange-dot"/> DE LA TEORÍA AL CAMPO DE TRABAJO</div>
+          <div className="hero-interactive-layer" aria-hidden="true">
+            <div className="hero-course-float hero-course-safety"><span className="hero-course-icon"><ShieldCheck size={17}/></span><span><small>CAPACITACIÓN</small><strong>Seguridad industrial</strong></span></div>
+            <div className="hero-course-float hero-course-technical"><span className="hero-course-icon"><Wrench size={17}/></span><span><small>HABILIDADES</small><strong>Formación técnica</strong></span></div>
+            <div className="hero-course-float hero-course-emergency"><span className="hero-course-icon"><Flame size={17}/></span><span><small>PREVENCIÓN</small><strong>Respuesta a emergencias</strong></span></div>
+          </div>
+          <div className="hero-mascot" aria-label="Castor con equipo de seguridad, mascota de Procica TS5">
+            <Image src="/images/procica-beaver-mascot.png" alt="Castor con casco azul marino y chaleco naranja, balanceándose con un arnés" width={1224} height={1285} priority />
+          </div>
         </section>
         <div className="trust-strip"><div className="container trust-grid"><div><strong>110</strong><span>Cursos de capacitación<small>Oferta indicada por la empresa</small></span></div><div><HardHat /><span>Enfoque práctico<small>Aprender para aplicar</small></span></div><div><Users /><span>A tu medida<small>Personas y organizaciones</small></span></div><div><GraduationCap /><span>Modalidades flexibles<small>Según el programa disponible</small></span></div></div></div>
         <section className="section container about" id="nosotros">
-          <div className="about-art"><div className="about-photo" role="img" aria-label="Fotografía ilustrativa de un entorno industrial" style={{ backgroundImage: `url(${photo("photo-1581092921461-eab62e97a780")})` }}/><div className="photo-label"><span>EL MOTOR DE LA INDUSTRIA</span><strong>Son las personas.</strong><ArrowUpRight /></div><span className="photo-note">Fotografía de referencia · No corresponde a las instalaciones</span></div>
+          <div className="about-art"><InteractiveBrandMark /></div>
           <div className="about-copy"><p className="eyebrow">SOMOS PROCICATS5</p><h2>Preparar personas.<br /><span>Impulsar empresas.</span></h2><p>Creemos que la capacitación es una inversión en lo más importante de una organización: su gente.</p><p>Acompañamos a empresas y profesionales con soluciones de capacitación industrial enfocadas en seguridad, productividad y desarrollo de habilidades.</p><div className="check-list"><span><Check /> Programas alineados a las necesidades de tu equipo</span><span><Check /> Conocimiento aplicado a situaciones de trabajo</span><span><Check /> Seguridad y aprendizaje como punto de partida</span></div><a className="text-link" href="#contacto">Conversemos sobre tus objetivos <ArrowRight size={18}/></a></div>
         </section>
         <ExperienceSection />
