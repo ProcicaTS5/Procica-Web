@@ -1390,31 +1390,531 @@ h2>span {
 @media(max-width: 700px) { .experience-section { padding-block: 60px; } .company-heading > span { max-width: 170px; font-size: 8px; line-height: 1.8; } .company-logo { flex-basis: 65%; min-width: 0; min-height: 140px; } .evidence-heading { flex-direction: column; align-items: start; margin-top: 40px; gap: 20px; } .evidence-heading h3 { font-size: 27px; } .evidence-grid { grid-template-columns: 1fr; gap: 20px; } .evidence-photo { height: 240px; } .evidence-caption h4 { font-size: 20px; } .evidence-detail { padding: 24px; } }
 @media(prefers-reduced-motion: reduce) { .company-track { scroll-behavior: auto; } .evidence-photo, .carousel-controls button, .gallery-controls button { transition: none; } }
 
-/* Seamless animated company belt. Each group includes its trailing gap. */
-.company-marquee { position: relative; overflow: hidden; margin-top: 22px; padding-block: 12px 22px; mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent); }
-.company-belt { display: flex; width: max-content; animation: company-flow 36s linear infinite; will-change: transform; }
-.company-group { display: flex; gap: 20px; padding-right: 20px; }
-.company-marquee .company-logo { position: relative; flex: 0 0 235px; width: 235px; min-height: 170px; border: 1px solid #dde2ed; color: #4b556b; overflow: hidden; transition: border-color .3s, box-shadow .3s, color .3s, background .3s; }
-.company-logo:hover { background: #fff; color: var(--blue); border-color: #9eafe1; box-shadow: 0 12px 28px #143fba12; }
-.company-logo .company-index { position: absolute; top: 13px; left: 16px; font-size: 8px; color: #a3abbb; letter-spacing: 1px; font-weight: 400; }
-.company-card-line { position: absolute; bottom: 0; left: 0; height: 3px; width: 100%; background: linear-gradient(90deg,var(--blue),var(--red),var(--orange)); opacity: 0; transition: opacity .3s; }
-.company-logo:hover .company-card-line { opacity: 1; }
-.company-marquee:hover .company-belt, .company-marquee:focus-within .company-belt, .company-marquee.is-paused .company-belt { animation-play-state: paused; }
-.company-brand-image { display:block; flex:none; }
-.company-brand-volkswagen { width:104px; height:104px; object-fit:contain; }
-.company-brand-audi { width:185px; height:76px; object-fit:cover; object-position:center; }
-.company-brand-autotek { width:180px; height:96px; object-fit:contain; }
-.company-brand-fft { width:190px; height:80px; object-fit:contain; }
-.company-brand-hcb { width:185px; height:90px; object-fit:cover; object-position:center; }
-.company-brand-rs { width:180px; height:98px; object-fit:cover; object-position:center; }
-.company-meta { display: flex; justify-content: space-between; gap: 15px; align-items: center; padding-block: 12px 20px; border-bottom: 1px solid var(--line); font-size: 8px; color: var(--muted); letter-spacing: 1.2px; }
-.company-meta > span:first-child { display: flex; gap: 8px; align-items: center; }
-.carousel-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px #143fba12; }
-.carousel-play { color: var(--blue); }
-@keyframes company-flow { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media(max-width:700px) { .company-marquee .company-logo { flex-basis: 195px; width: 195px; min-height: 155px; } .company-meta { flex-direction: column; align-items: start; font-size: 7px; line-height: 1.6; } .company-heading { gap: 10px; } .carousel-controls { gap: 6px; } .carousel-controls button { width: 34px; height: 34px; } .company-belt { animation-duration: 42s; } }
-@media(prefers-reduced-motion:reduce) { .company-belt { animation: none; will-change: auto; } .company-group[aria-hidden="true"] { display: none; } .company-marquee { overflow-x: auto; mask-image: none; } .company-logo, .company-card-line { transition: none; } }
+/* Focused Coverflow Carousel - Choreographed 2-Phase Animation:
+   1. Se centra rápidamente (0.46s)
+   2. Se expande al centrarse con rebote elástico suave (0.34s)
+   3. Se mantiene 2 segundos destacada
+   4. Se contrae al salir (0.22s) y se va a la izquierda
+*/
+.company-showcase-stage {
+  --slide-duration: 0.46s;
+  --slide-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --card-w: 326px;
+  --card-gap: 24px;
+  --card-h: 220px;
 
+  position: relative;
+  width: 100%;
+  height: 300px;
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, black 6%, black 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 6%, black 94%, transparent 100%);
+  outline: none;
+  perspective: 1200px;
+}
+.company-showcase-stage:focus-visible {
+  box-shadow: 0 0 0 2px var(--blue);
+  border-radius: 8px;
+}
+
+/* Outer Slot: Swift horizontal translation between slot positions */
+.company-stage-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--card-w);
+  height: var(--card-h);
+  pointer-events: auto;
+  user-select: none;
+  transform-origin: center center;
+  will-change: transform;
+  transform: translate(calc(-50% + var(--slot) * (var(--card-w) + var(--card-gap))), -50%);
+  transition: transform var(--slide-duration) var(--slide-ease);
+  z-index: 2;
+}
+
+/* Slot Z-Indices */
+.company-stage-card[data-slot="0"] {
+  z-index: 10;
+  cursor: default;
+}
+.company-stage-card[data-slot="1"],
+.company-stage-card[data-slot="-1"] {
+  z-index: 5;
+  cursor: pointer;
+}
+.company-stage-card[data-slot="2"],
+.company-stage-card[data-slot="-2"] {
+  z-index: 2;
+  cursor: pointer;
+}
+.company-stage-card[data-slot="3"],
+.company-stage-card[data-slot="-3"] {
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Inner Card: Handles the expansion (se expande) and contraction (se contrae) */
+.company-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 16px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #dde2ed;
+  color: #4b556b;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-origin: center center;
+  will-change: transform, opacity, filter, box-shadow, border-color;
+
+  /* Default inactive state (side cards): contracted (0.88), opaque */
+  transform: scale(0.88);
+  opacity: 0.38;
+  filter: grayscale(35%) contrast(0.92) brightness(0.96);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+
+  /* Quick contraction when leaving center (se contrae): 0.22s with NO delay */
+  transition: transform 0.22s ease-in,
+              opacity 0.28s ease,
+              filter 0.28s ease,
+              box-shadow 0.22s ease,
+              border-color 0.22s ease;
+}
+
+/* Active Center Card: Se expande al llegar al centro */
+.company-stage-card[data-slot="0"] .company-card-inner {
+  transform: scale(1.10) translateY(-6px);
+  opacity: 1;
+  filter: none;
+  background: #ffffff;
+  border-color: #2b5cdb;
+  box-shadow: 0 20px 42px -10px rgba(20, 63, 186, 0.22), 0 0 0 1.5px rgba(43, 92, 219, 0.35);
+
+  /* Arrives at center, then blossoms into full size with subtle spring-like pop! */
+  transition: transform 0.34s cubic-bezier(0.34, 1.4, 0.64, 1) 0.12s,
+              opacity 0.28s ease 0.08s,
+              filter 0.28s ease 0.08s,
+              box-shadow 0.34s ease 0.12s,
+              border-color 0.34s ease 0.12s;
+}
+
+/* Hovering on side cards */
+.company-stage-card[data-slot="1"]:hover .company-card-inner,
+.company-stage-card[data-slot="-1"]:hover .company-card-inner {
+  transform: scale(0.91);
+  opacity: 0.65;
+  filter: grayscale(10%) contrast(0.98);
+  box-shadow: 0 8px 20px rgba(20, 63, 186, 0.08);
+}
+
+/* Distant cards (slot 2 or -2) */
+.company-stage-card[data-slot="2"] .company-card-inner,
+.company-stage-card[data-slot="-2"] .company-card-inner {
+  transform: scale(0.76);
+  opacity: 0.18;
+  filter: grayscale(60%);
+  box-shadow: none;
+}
+.company-stage-card[data-slot="2"]:hover .company-card-inner,
+.company-stage-card[data-slot="-2"]:hover .company-card-inner {
+  transform: scale(0.80);
+  opacity: 0.45;
+}
+
+/* Off-screen buffer cards (slot 3 or -3) */
+.company-stage-card[data-slot="3"] .company-card-inner,
+.company-stage-card[data-slot="-3"] .company-card-inner {
+  transform: scale(0.65);
+  opacity: 0;
+  filter: grayscale(80%);
+  box-shadow: none;
+}
+
+/* Resetting off-screen buffer jump: instantaneous, no animation */
+.company-stage-card.is-resetting,
+.company-stage-card.is-resetting .company-card-inner {
+  transition: none !important;
+}
+
+/* Opaque frosted veil overlay */
+.company-opaque-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(247, 248, 251, 0.4) 0%, rgba(247, 248, 251, 0.65) 100%);
+  backdrop-filter: blur(0.5px);
+  pointer-events: none;
+  border-radius: 8px;
+  transition: opacity 0.25s ease;
+}
+.company-stage-card:hover .company-opaque-overlay {
+  opacity: 0.2;
+}
+
+/* Card inner elements */
+.company-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  z-index: 1;
+}
+.company-card-index {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #929db2;
+}
+.company-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--blue);
+  background: #edf2fd;
+  padding: 3px 8px;
+  border-radius: 999px;
+  transition: opacity 0.25s ease;
+}
+.company-card-badge-muted {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #a8b3c8;
+}
+.company-card-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: company-dot-pulse 1.6s ease-in-out infinite;
+}
+@keyframes company-dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+
+/* Logo container & high-fidelity presentation */
+.company-card-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  width: 100%;
+  padding: 4px 10px;
+  z-index: 1;
+}
+
+/* Crisp rendering without artificial cropping or blurring */
+.company-brand-image {
+  display: block;
+  flex: none;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+  transition: transform 0.3s ease;
+}
+
+/* Subtle extra pop for the active featured company mark */
+.company-stage-card[data-slot="0"] .company-brand-image {
+  transform: scale(1.05);
+}
+
+.company-brand-volkswagen {
+  max-height: 102px;
+  max-width: 102px;
+}
+
+.company-brand-audi {
+  max-height: 78px;
+  max-width: 220px;
+}
+
+.company-brand-autotek {
+  max-height: 82px;
+  max-width: 190px;
+}
+
+.company-brand-fft {
+  max-height: 86px;
+  max-width: 225px;
+}
+
+.company-brand-hcb {
+  max-height: 100px;
+  max-width: 145px;
+}
+
+.company-brand-rs {
+  max-height: 100px;
+  max-width: 145px;
+}
+
+.company-card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  width: 100%;
+  z-index: 1;
+}
+.company-card-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  transition: color 0.25s ease;
+}
+.company-stage-card[data-slot="0"] .company-card-name {
+  color: var(--navy);
+}
+.company-card-sector {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+.company-stage-card[data-slot="0"] .company-card-sector {
+  color: var(--blue);
+}
+
+/* Active card bottom highlight line */
+.company-card-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--red), var(--orange));
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.company-stage-card[data-slot="0"] .company-card-line {
+  opacity: 1;
+}
+
+/* 2-Second Timer Progress Bar */
+.company-timer-track {
+  width: 100%;
+  max-width: 260px;
+  height: 3px;
+  background: #e2e7f1;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 18px auto 0;
+}
+.company-timer-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--blue), var(--orange));
+  animation: company-timer-fill 2s linear forwards;
+  border-radius: 999px;
+}
+.company-timer-bar.is-paused {
+  animation-play-state: paused;
+}
+@keyframes company-timer-fill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Interactive pagination dots */
+.company-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.company-dot {
+  background: transparent;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+}
+.company-dot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eaedf4;
+  color: #616e85;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.company-dot:hover .company-dot-pill {
+  background: #dde3ef;
+  color: var(--blue);
+}
+.company-dot.is-active .company-dot-pill {
+  background: var(--blue);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(20, 63, 186, 0.25);
+}
+.company-dot-num {
+  font-size: 9px;
+  font-weight: 800;
+  opacity: 0.85;
+}
+
+.company-meta { display: flex; justify-content: space-between; gap: 15px; align-items: center; padding-block: 16px 20px; border-bottom: 1px solid var(--line); font-size: 8px; color: var(--muted); letter-spacing: 1.2px; }
+.company-meta > span:first-child { display: flex; gap: 8px; align-items: center; }
+.carousel-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px #143fba12; transition: background 0.2s, box-shadow 0.2s; }
+.carousel-live-dot.is-paused { background: var(--muted); box-shadow: none; }
+.carousel-play { color: var(--blue); }
+
+@media(max-width: 900px) {
+  .company-showcase-stage {
+    height: 280px;
+    --card-w: 285px;
+    --card-gap: 18px;
+    --card-h: 205px;
+  }
+  .company-card-inner {
+    padding: 13px 15px 15px;
+  }
+  .company-card-logo-wrap {
+    height: 108px;
+    padding: 4px 8px;
+  }
+  .company-brand-volkswagen {
+    max-height: 90px;
+    max-width: 90px;
+  }
+  .company-brand-audi {
+    max-height: 68px;
+    max-width: 195px;
+  }
+  .company-brand-autotek {
+    max-height: 72px;
+    max-width: 170px;
+  }
+  .company-brand-fft {
+    max-height: 76px;
+    max-width: 195px;
+  }
+  .company-brand-hcb {
+    max-height: 88px;
+    max-width: 125px;
+  }
+  .company-brand-rs {
+    max-height: 88px;
+    max-width: 125px;
+  }
+}
+
+@media(max-width: 700px) {
+  .company-showcase-stage {
+    height: 260px;
+    --card-w: 245px;
+    --card-gap: 12px;
+    --card-h: 195px;
+    mask-image: linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%);
+  }
+  .company-card-inner {
+    padding: 12px 14px 14px;
+  }
+  .company-stage-card[data-slot="0"] .company-card-inner {
+    transform: scale(1.06) translateY(-4px);
+  }
+  .company-stage-card[data-slot="1"] .company-card-inner,
+  .company-stage-card[data-slot="-1"] .company-card-inner {
+    transform: scale(0.88);
+  }
+  .company-card-logo-wrap {
+    height: 98px;
+    padding: 2px 6px;
+  }
+  .company-brand-volkswagen {
+    max-height: 80px;
+    max-width: 80px;
+  }
+  .company-brand-audi {
+    max-height: 58px;
+    max-width: 165px;
+  }
+  .company-brand-autotek {
+    max-height: 62px;
+    max-width: 145px;
+  }
+  .company-brand-fft {
+    max-height: 66px;
+    max-width: 170px;
+  }
+  .company-brand-hcb {
+    max-height: 78px;
+    max-width: 115px;
+  }
+  .company-brand-rs {
+    max-height: 78px;
+    max-width: 115px;
+  }
+  .company-card-name {
+    font-size: 13px;
+  }
+  .company-card-sector {
+    font-size: 8px;
+  }
+  .company-dot-name {
+    display: none;
+  }
+  .company-dot-pill {
+    padding: 5px;
+    min-width: 22px;
+    height: 22px;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .company-meta {
+    flex-direction: column;
+    align-items: start;
+    font-size: 7px;
+    line-height: 1.6;
+  }
+  .company-heading {
+    gap: 10px;
+  }
+  .carousel-controls {
+    gap: 6px;
+  }
+  .carousel-controls button {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .company-stage-card,
+  .company-card-inner,
+  .company-timer-bar,
+  .company-card-dot {
+    transition: none !important;
+    animation: none !important;
+  }
+}
 /* Interactive PROCICATS5 hero */
 .hero { min-height: 690px; background: #101e3e; }
 .hero:after { background: linear-gradient(90deg,#101e3e 0%,#101e3ef5 41%,#101e3e8c 72%,#101e3e4d 100%); }
