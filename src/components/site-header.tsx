@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ShieldMark } from "./shield-mark";
 
 const NAV_ITEMS = [
   { label: "Nosotros", href: "/nosotros" },
@@ -28,35 +29,8 @@ export function SiteHeader() {
     <header className="header">
       <div className="container nav">
         <Link className="wordmark" href="/" aria-label="PROCICA TS5, volver al inicio">
-          <svg className="brand-symbol" viewBox="0 0 504 538" aria-hidden="true">
-            <image
-              href="/images/procicats5-ring-blue.png"
-              x="0"
-              y="0"
-              width="504"
-              height="538"
-            />
-            <image
-              href="/images/procicats5-ring-orange.png"
-              x="0"
-              y="0"
-              width="504"
-              height="538"
-            />
-            <image
-              href="/images/procicats5-ring-red.png"
-              x="0"
-              y="0"
-              width="504"
-              height="538"
-            />
-            <image
-              href="/images/procicats5-core.png"
-              x="0"
-              y="0"
-              width="504"
-              height="538"
-            />
+          <svg className="brand-symbol" viewBox="0 0 504 430" aria-hidden="true">
+            <ShieldMark />
           </svg>
           <div className="wordmark-text">
             <span className="wordmark-brand">PROCICA</span>
