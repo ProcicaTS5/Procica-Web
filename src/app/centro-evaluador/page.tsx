@@ -104,13 +104,6 @@ const steps = [
 export default function CentroEvaluadorPage() {
   return (
     <>
-      <div className="preview-bar">
-        PROPUESTA VISUAL{" "}
-        <span>
-          Centro Evaluador PROCICATS5 · Certificación de Competencias Laborales
-        </span>
-      </div>
-
       <SiteHeader />
 
       <main className="container section">

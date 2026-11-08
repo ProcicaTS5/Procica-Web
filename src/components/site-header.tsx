@@ -11,7 +11,6 @@ const NAV_ITEMS = [
   { label: "Capacitaciones", href: "/cursos" },
   { label: "Centro Evaluador", href: "/centro-evaluador" },
   { label: "Nuestra Escuela", href: "/escuela" },
-  { label: "Contacto", href: "/contacto" },
 ];
 
 export function SiteHeader() {
@@ -28,7 +27,7 @@ export function SiteHeader() {
   return (
     <header className="header">
       <div className="container nav">
-        <Link className="wordmark" href="/" aria-label="PROCICATS5, inicio">
+        <Link className="wordmark" href="/" aria-label="PROCICA TS5, volver al inicio">
           <svg className="brand-symbol" viewBox="0 0 504 538" aria-hidden="true">
             <image
               href="/images/procicats5-ring-blue.png"
@@ -59,20 +58,15 @@ export function SiteHeader() {
               height="538"
             />
           </svg>
-          <span>
-            PROCICA<span className="brand-red">TS5</span>
-            <small>CAPACITACIÓN QUE TRANSFORMA</small>
-          </span>
+          <div className="wordmark-text">
+            <span className="wordmark-brand">PROCICA</span>
+            <span className="wordmark-sub">
+              <span className="wordmark-line" />
+              <span className="wordmark-ts5">TS5</span>
+              <span className="wordmark-line" />
+            </span>
+          </div>
         </Link>
-
-        <button
-          className="menu-toggle"
-          onClick={() => setMenu(!menu)}
-          aria-label={menu ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={menu}
-        >
-          {menu ? <X size={24} /> : <Menu size={24} />}
-        </button>
 
         <nav
           className={menu ? "nav-links open" : "nav-links"}
@@ -91,16 +85,37 @@ export function SiteHeader() {
               </Link>
             );
           })}
-          <Link
-            className="button button-small"
-            href="/contacto"
-            onClick={() => setMenu(false)}
-          >
-            Hablemos de tu capacitación <ArrowUpRight size={16} />
-          </Link>
+          <div className="mobile-cta-wrapper">
+            <Link
+              className="header-cta"
+              href="/contacto"
+              onClick={() => setMenu(false)}
+            >
+              <span>Cotizar Capacitación</span>
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
         </nav>
+
+        <div className="header-actions">
+          <Link
+            className="header-cta desktop-only"
+            href="/contacto"
+          >
+            <span>Cotizar Capacitación</span>
+            <ArrowUpRight size={16} />
+          </Link>
+
+          <button
+            className="menu-toggle"
+            onClick={() => setMenu(!menu)}
+            aria-label={menu ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={menu}
+          >
+            {menu ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
     </header>
   );
 }
-

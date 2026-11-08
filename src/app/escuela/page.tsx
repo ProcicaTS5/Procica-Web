@@ -53,11 +53,6 @@ const facilities = [
 export default function EscuelaPage() {
   return (
     <>
-      <div className="preview-bar">
-        PROPUESTA VISUAL{" "}
-        <span>Escuela Técnica PROCICATS5 · Próxima Apertura Presencial</span>
-      </div>
-
       <SiteHeader />
 
       <main className="container section">

@@ -26,12 +26,6 @@ const photo = (id: string, width = 900) =>
 export function HomeClient({ courses }: { courses: Course[] }) {
   return (
     <>
-      <div className="preview-bar">
-        PROPUESTA VISUAL{" "}
-        <span>
-          Una primera mirada al futuro de PROCICATS5 · Contenido de ejemplo
-        </span>
-      </div>
       <SiteHeader />
       <main>
         {/* HERO */}

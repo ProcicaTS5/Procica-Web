@@ -5,9 +5,13 @@ export function SiteFooter() {
   return (
     <footer className="footer">
       <div className="container footer-top">
-        <Link className="footer-brand" href="/">
-          PROCICA<span>TS5</span>
-          <small>CAPACITACIÓN QUE TRANSFORMA</small>
+        <Link className="footer-brand" href="/" aria-label="PROCICA TS5, volver al inicio">
+          <span className="wordmark-brand">PROCICA</span>
+          <span className="wordmark-sub">
+            <span className="wordmark-line" />
+            <span className="wordmark-ts5">TS5</span>
+            <span className="wordmark-line" />
+          </span>
         </Link>
         <p>
           Más preparación.
