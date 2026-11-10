@@ -1,65 +1,44 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef, type CSSProperties } from "react";
-import { ShieldCheck, Target, Award, Sparkles, Play, Pause } from "lucide-react";
 import { ShieldMark, type ShieldPiece } from "./shield-mark";
 
 export const brandColors = {
   azul: {
     key: "azul" as const,
-    label: "Misión",
-    location: "Arco superior",
-    pillar: "Protección y Competencia",
-    title: "Capacitar para proteger y transformar vidas.",
+    label: "MISIÓN",
     text: "Nuestra misión es elevar los estándares de seguridad y competencia técnica en la industria a través de formación práctica, humana y rigurosamente apegada a la normatividad laboral, asegurando que cada trabajador regrese sano y salvo con su familia.",
-    highlight: "Formación práctica · Normativa STPS · Cero accidentes",
     color: "#1d72fe",
     colorGlow: "rgba(29, 114, 254, 0.45)",
-    borderColor: "rgba(29, 114, 254, 0.6)",
-    bgActive: "rgba(29, 114, 254, 0.08)",
-    icon: ShieldCheck,
-  },
-  naranja: {
-    key: "naranja" as const,
-    label: "Valores",
-    location: "Costado izquierdo",
-    pillar: "Prevención e Integridad",
-    title: "Compromiso, prevención y excelencia humana.",
-    text: "Nuestros valores son la prevención proactiva, la empatía con el trabajador, la honestidad operativa y la mejora continua: principios que respaldan cada curso, evaluación y práctica en campo.",
-    highlight: "Prevención proactiva · Honestidad · Mejora continua",
-    color: "#ff7a00",
-    colorGlow: "rgba(255, 122, 0, 0.45)",
-    borderColor: "rgba(255, 122, 0, 0.6)",
-    bgActive: "rgba(255, 122, 0, 0.08)",
-    icon: Award,
   },
   rojo: {
     key: "rojo" as const,
-    label: "Visión",
-    location: "Costado derecho",
-    pillar: "Acción y Liderazgo",
-    title: "Liderar el futuro de la seguridad industrial.",
+    label: "VISIÓN",
     text: "Nuestra visión es consolidarnos como el centro de formación técnica y evaluación de competencias de mayor confianza y excelencia en México, reconocidos por fomentar una cultura de cero accidentes e impulsar la productividad de empresas líderes.",
-    highlight: "Liderazgo técnico · Confianza industrial · Excelencia",
     color: "#ef233c",
     colorGlow: "rgba(239, 35, 60, 0.45)",
-    borderColor: "rgba(239, 35, 60, 0.6)",
-    bgActive: "rgba(239, 35, 60, 0.08)",
-    icon: Target,
+  },
+  naranja: {
+    key: "naranja" as const,
+    label: "VALORES",
+    text: "Nuestros valores son la prevención proactiva, la empatía con el trabajador, la honestidad operativa y la mejora continua: principios que respaldan cada curso, evaluación y práctica en campo.",
+    color: "#ff7a00",
+    colorGlow: "rgba(255, 122, 0, 0.45)",
   },
 } as const;
 
 export type BrandColor = keyof typeof brandColors;
 
-const CYCLE_ORDER: BrandColor[] = ["azul", "naranja", "rojo"];
-const CYCLE_INTERVAL_MS = 3600;
+// En sentido del reloj (arriba: azul -> derecha: rojo -> izquierda: naranja)
+const CYCLE_ORDER: BrandColor[] = ["azul", "rojo", "naranja"];
+const CYCLE_INTERVAL_MS = 3800;
 
 export function InteractiveBrandMark() {
   const [selected, setSelected] = useState<BrandColor>("azul");
   const [isPaused, setIsPaused] = useState(false);
   const pauseTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Bucle automático que enciende cada color en secuencia
+  // Bucle automático en sentido del reloj (Azul -> Rojo -> Naranja -> Azul...)
   useEffect(() => {
     if (isPaused) return;
 
@@ -73,7 +52,7 @@ export function InteractiveBrandMark() {
     return () => clearInterval(interval);
   }, [isPaused]);
 
-  // Selección manual (al hacer clic en pieza o tarjeta)
+  // Selección manual por clic en pieza o título
   const handleSelect = useCallback((color: BrandColor) => {
     setSelected(color);
     setIsPaused(true);
@@ -98,16 +77,9 @@ export function InteractiveBrandMark() {
     setIsPaused(false);
   }, []);
 
-  const togglePause = useCallback(() => {
-    if (pauseTimerRef.current) {
-      clearTimeout(pauseTimerRef.current);
-    }
-    setIsPaused((prev) => !prev);
-  }, []);
-
   return (
     <div className="brand-showcase-container">
-      {/* Columna Izquierda: Escudo en tamaño grande */}
+      {/* Columna Izquierda: Escudo en tamaño grande (sin botones debajo) */}
       <div
         className="brand-interactive-stage"
         onMouseEnter={handleMouseEnter}
@@ -115,7 +87,7 @@ export function InteractiveBrandMark() {
       >
         <svg
           className="brand-interactive-mark-large"
-          viewBox="-10 -10 524 535"
+          viewBox="-12 -12 528 540"
           role="img"
           aria-label="Escudo PROCICA TS5 interactivo"
         >
@@ -172,55 +144,21 @@ export function InteractiveBrandMark() {
             </g>
           </g>
         </svg>
-
-        {/* Indicador sutil de bucle interactivo */}
-        <div className="brand-stage-hint">
-          <button
-            type="button"
-            className="brand-cycle-pill"
-            onClick={togglePause}
-            aria-label={isPaused ? "Reanudar bucle automático" : "Pausar bucle automático"}
-            title={isPaused ? "Clic para reanudar bucle" : "Clic para pausar bucle"}
-          >
-            {isPaused ? <Play size={12} /> : <Pause size={12} />}
-            <span
-              className="brand-cycle-dot"
-              style={{
-                backgroundColor: brandColors[selected].color,
-                animationPlayState: isPaused ? "paused" : "running",
-              }}
-            />
-            <span>
-              {isPaused ? "Bucle pausado" : `Ciclo en: ${brandColors[selected].label}`}
-            </span>
-          </button>
-        </div>
       </div>
 
-      {/* Columna Derecha: Tarjetas reactivas de cada color */}
+      {/* Columna Derecha: Únicamente Misión, Visión y Valores (Título y texto) */}
       <div
         className="brand-reactive-panel"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
-        <div className="brand-panel-header">
-          <span className="brand-panel-kicker">SIMBOLOGÍA & IDENTIDAD</span>
-          <h3 className="brand-panel-title">
-            Los 3 pilares del <span>escudo</span>
-          </h3>
-          <p className="brand-panel-subtitle">
-            Cada color del escudo representa un fundamento de nuestra organización. Haz clic o pasa el cursor para pausar e interactuar:
-          </p>
-        </div>
-
-        <div className="brand-reactive-cards" role="list">
+        <div className="brand-pillars-list" role="list">
           {CYCLE_ORDER.map((key) => {
             const item = brandColors[key];
             const isSelected = selected === key;
-            const Icon = item.icon;
 
             return (
-              <div
+              <article
                 key={key}
                 role="button"
                 tabIndex={0}
@@ -232,44 +170,21 @@ export function InteractiveBrandMark() {
                     handleSelect(key);
                   }
                 }}
-                className={`brand-color-card brand-color-card-${key} ${
-                  isSelected ? "is-selected" : "is-dimmed"
-                }`}
+                className={`brand-pillar-card ${isSelected ? "is-active" : "is-inactive"}`}
                 style={
                   {
-                    "--piece-color": item.color,
-                    "--piece-glow": item.colorGlow,
-                    "--piece-border": item.borderColor,
-                    "--piece-bg": item.bgActive,
+                    "--pillar-color": item.color,
+                    "--pillar-glow": item.colorGlow,
                   } as CSSProperties
                 }
               >
-                <div className="brand-color-card-bar" />
-
-                <div className="brand-color-card-content">
-                  <div className="brand-color-card-header">
-                    <div className="brand-color-card-badge">
-                      <Icon size={16} />
-                      <strong>{item.label}</strong>
-                      <span className="brand-color-chip">{item.key.toUpperCase()}</span>
-                    </div>
-                    <span className="brand-color-card-location">{item.location}</span>
-                  </div>
-
-                  <h4 className="brand-color-card-title">{item.title}</h4>
-                  <p className="brand-color-card-text">{item.text}</p>
-
-                  <div className="brand-color-card-footer">
-                    <span className="brand-color-highlight">
-                      <Sparkles size={13} />
-                      {item.highlight}
-                    </span>
-                    <span className="brand-color-action-hint">
-                      {isSelected ? "Activo" : "Seleccionar"}
-                    </span>
-                  </div>
+                {/* Franja vertical izquierda en su respectivo color */}
+                <div className="brand-pillar-bar" />
+                <div className="brand-pillar-body">
+                  <h3 className="brand-pillar-title">{item.label}</h3>
+                  <p className="brand-pillar-text">{item.text}</p>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

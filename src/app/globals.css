@@ -2319,14 +2319,14 @@ h2>span {
 
 /* Main Showcase Container: 2-column row on desktop (borderless, seamless) */
 .brand-showcase-container {
-  max-width: 1240px;
+  max-width: 1380px;
   margin: 0 auto;
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(460px, 540px) 1fr;
+  grid-template-columns: minmax(500px, 600px) 1fr;
   align-items: center;
-  gap: 56px;
-  padding: 10px 0 20px;
+  gap: 68px;
+  padding: 20px 0;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -2334,7 +2334,7 @@ h2>span {
   -webkit-backdrop-filter: none !important;
 }
 
-/* Left Column: Interactive Stage with Large Shield */
+/* Left Column: Large Shield (clean, without buttons below) */
 .brand-interactive-stage {
   display: flex;
   flex-direction: column;
@@ -2348,53 +2348,12 @@ h2>span {
 .brand-interactive-mark-large {
   display: block;
   width: 100%;
-  max-width: 540px;
+  max-width: 600px;
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 20px 42px rgba(0, 0, 0, 0.65));
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.7));
   cursor: pointer;
   user-select: none;
-}
-
-.brand-stage-hint {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 18px;
-  min-height: 28px;
-}
-
-.brand-cycle-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #94a3b8;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  user-select: none;
-}
-.brand-cycle-pill:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
-.brand-cycle-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  transition: background-color 0.4s ease;
-  animation: brand-dot-pulse 2s infinite ease-in-out;
-}
-@keyframes brand-dot-pulse {
-  0%, 100% { transform: scale(1); opacity: 0.8; }
-  50% { transform: scale(1.4); opacity: 1; }
 }
 
 .brand-shield-wordmark text {
@@ -2402,61 +2361,28 @@ h2>span {
   user-select: none;
 }
 
-/* Right Column: Reactive Panel with 3 color cards */
+/* Right Column: Clean Misión, Visión, Valores */
 .brand-reactive-panel {
   display: flex;
   flex-direction: column;
-  gap: 18px;
   width: 100%;
 }
 
-.brand-panel-header {
+.brand-pillars-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-
-.brand-panel-kicker {
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--blue, #1d72fe);
-  text-transform: uppercase;
-}
-
-.brand-panel-title {
-  font-size: clamp(24px, 2.3vw, 32px);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.8px;
-  color: #ffffff;
-  margin: 0;
-}
-.brand-panel-title span {
-  color: var(--blue, #1d72fe);
-}
-
-.brand-panel-subtitle {
-  font-size: 13.5px;
-  color: #94a3b8;
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* Reactive Cards Stack */
-.brand-reactive-cards {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  gap: 28px;
   width: 100%;
 }
 
-.brand-color-card {
+.brand-pillar-card {
   position: relative;
   display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  border-radius: 12px;
   background: rgba(15, 23, 42, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
   outline: none;
@@ -2468,136 +2394,76 @@ h2>span {
   user-select: none;
 }
 
-.brand-color-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--piece-border, rgba(255, 255, 255, 0.25));
-  background: rgba(18, 28, 51, 0.7);
-  opacity: 1 !important;
-}
-
-.brand-color-card:focus-visible {
-  outline: 2px solid var(--piece-color);
-  outline-offset: 2px;
-}
-
-.brand-color-card.is-selected {
-  transform: translateY(-2px);
-  border-color: var(--piece-color);
-  background: var(--piece-bg, rgba(29, 114, 254, 0.1));
-  box-shadow: 0 0 0 1px var(--piece-color),
-              0 14px 32px rgba(0, 0, 0, 0.45),
-              0 0 24px var(--piece-glow);
-  opacity: 1 !important;
-}
-
-.brand-color-card.is-dimmed {
-  opacity: 0.42;
-}
-
-.brand-color-card-bar {
-  width: 5px;
+/* Franja vertical izquierda con el color respectivo */
+.brand-pillar-bar {
+  width: 6px;
   flex-shrink: 0;
-  background: var(--piece-color);
+  background: var(--pillar-color);
   transition: width 0.3s ease, box-shadow 0.3s ease;
 }
 
-.brand-color-card.is-selected .brand-color-card-bar {
-  width: 6px;
-  box-shadow: 0 0 14px var(--piece-color);
+.brand-pillar-card:hover {
+  opacity: 0.9 !important;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(18, 28, 51, 0.65);
 }
 
-.brand-color-card-content {
-  flex: 1;
-  padding: 18px 22px;
+.brand-pillar-card:focus-visible {
+  outline: 2px solid var(--pillar-color);
+  outline-offset: 2px;
+}
+
+.brand-pillar-card.is-active {
+  opacity: 1 !important;
+  transform: translateX(8px);
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(18, 28, 51, 0.85);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5),
+              0 0 32px var(--pillar-glow);
+}
+
+.brand-pillar-card.is-active .brand-pillar-bar {
+  width: 8px;
+  box-shadow: 0 0 16px var(--pillar-color);
+}
+
+.brand-pillar-card.is-inactive {
+  opacity: 0.38;
+}
+
+.brand-pillar-body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.brand-color-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: 12px;
-  flex-wrap: wrap;
+  padding: 30px 38px;
+  flex: 1;
 }
 
-.brand-color-card-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--piece-border);
-  color: var(--piece-color);
-  font-size: 11px;
+.brand-pillar-title {
+  font-size: 24px;
   font-weight: 800;
-  letter-spacing: 0.5px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-}
-
-.brand-color-chip {
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: var(--piece-color);
-  color: #ffffff;
-}
-
-.brand-color-card-location {
-  font-size: 11px;
   color: #94a3b8;
-  font-weight: 600;
-}
-
-.brand-color-card-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: -0.3px;
-  line-height: 1.35;
-  margin: 2px 0 0;
-}
-
-.brand-color-card-text {
-  font-size: 13px;
-  color: #cbd5e1;
-  line-height: 1.65;
   margin: 0;
+  line-height: 1.2;
+  transition: color 0.35s ease;
 }
 
-.brand-color-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 4px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  flex-wrap: wrap;
+.brand-pillar-card.is-active .brand-pillar-title {
+  color: var(--pillar-color);
 }
 
-.brand-color-highlight {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  color: #94a3b8;
-  font-weight: 500;
-}
-.brand-color-highlight svg {
-  color: var(--piece-color);
+.brand-pillar-text {
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: #cbd5e1;
+  margin: 0;
+  transition: color 0.35s ease;
 }
 
-.brand-color-action-hint {
-  font-size: 10.5px;
-  color: var(--piece-color);
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
+.brand-pillar-card.is-active .brand-pillar-text {
+  color: #ffffff;
 }
 
 /* Extended About narrative below the shield */
@@ -2628,14 +2494,14 @@ h2>span {
   margin-bottom: 20px;
 }
 
-@media(max-width: 1040px) {
+@media(max-width: 1100px) {
   .brand-showcase-container {
     grid-template-columns: 1fr;
     gap: 40px;
     padding: 10px 0;
   }
   .brand-interactive-mark-large {
-    max-width: 440px;
+    max-width: 480px;
     margin: 0 auto;
   }
   .about-extended-row {
@@ -2648,21 +2514,19 @@ h2>span {
   .brand-interactive-mark-large {
     max-width: 320px;
   }
-  .brand-color-card-content {
-    padding: 14px 16px;
+  .brand-pillar-card {
+    padding: 16px 18px;
+    gap: 6px;
   }
-  .brand-color-card-title {
-    font-size: 15px;
+  .brand-pillar-title {
+    font-size: 19px;
   }
-  .brand-color-card-text {
-    font-size: 12.5px;
-  }
-  .brand-color-card-footer {
-    font-size: 10px;
+  .brand-pillar-text {
+    font-size: 13px;
   }
 }
 @media(prefers-reduced-motion:reduce) {
-  .brand-color-card,
+  .brand-pillar-card,
   .brand-showcase-container,
   .shield-piece {
     transition: none !important;
