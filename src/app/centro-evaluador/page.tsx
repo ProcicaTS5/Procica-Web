@@ -3,13 +3,9 @@ import Link from "next/link";
 import {
   Award,
   CheckCircle2,
-  FileCheck2,
   ShieldCheck,
-  Users,
   GraduationCap,
-  ArrowRight,
   ArrowUpRight,
-  HelpCircle,
   Phone,
   Mail,
   Zap,
