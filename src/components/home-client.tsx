@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Course } from "@/lib/course-types";
 import {
@@ -274,6 +275,14 @@ export function HomeClient({ courses }: { courses: Course[] }) {
                 style={{
                   backgroundImage: `url(${photo("photo-1524178232363-1fb2b075b655")})`,
                 }}
+              />
+              <Image
+                className="school-mascot"
+                src="/images/mascots/beaver-school-uniform.png"
+                alt="Castor PROCICA con polo blanco, jeans y botas amarillas, presentando el aula"
+                width={555}
+                height={658}
+                priority
               />
               <div className="school-stamp">
                 <MapPin size={32} />
