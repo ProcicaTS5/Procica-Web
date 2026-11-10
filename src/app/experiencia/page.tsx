@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Phone, Mail } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ExperienceGallery } from "@/components/experience-gallery";
 import { companyWork } from "@/data/experience";
 import { canonical } from "@/lib/site";
+import { contact } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Experiencia | PROCICATS5",
@@ -26,36 +27,55 @@ export default function ExperienciaPage() {
           <span>Experiencia</span>
         </div>
 
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">EXPERIENCIA QUE SE VE</p>
-            <h1 className="catalog-title">
+        {/* Hero Section con atmósfera industrial */}
+        <section className="page-hero-banner">
+          <div className="page-hero-atmosphere" aria-hidden="true" />
+          <div className="page-hero-content">
+            <p className="eyebrow light">
+              <span /> EVIDENCIA EN PLANTA & CASOS REALES
+            </p>
+            <h1 className="page-hero-title">
               Capacitaciones
               <br />
               <span>en campo.</span>
             </h1>
+            <p className="page-hero-lead">
+              Acompañamos a organizaciones líderes de los sectores automotriz, metalmecánico,
+              químico y de manufactura pesada con formación técnica rigurosa y aplicación directa en piso de producción.
+            </p>
           </div>
-          <p>
-            Cada fotografía indica el curso impartido y la empresa para la que se realizó.
-            Haz clic en una foto para ver el detalle.
-          </p>
-        </div>
+        </section>
 
-        {/* Galería */}
-        <ExperienceGallery />
-
-        {/* Empresas y trabajos */}
-        <section className="xp-companies-section">
+        {/* Galería Dinámica */}
+        <section style={{ marginBottom: "80px" }}>
           <div className="section-heading">
             <div>
-              <p className="eyebrow">EMPRESAS QUE CONFÍAN EN NOSOTROS</p>
+              <p className="eyebrow">REGISTRO FOTOGRÁFICO</p>
+              <h2>
+                Galería de <span>prácticas.</span>
+              </h2>
+            </div>
+            <p>
+              Cada fotografía indica el curso impartido y la empresa para la que se realizó.
+              Haz clic en una foto para ver el detalle.
+            </p>
+          </div>
+
+          <ExperienceGallery />
+        </section>
+
+        {/* Empresas y trabajos */}
+        <section className="xp-companies-section" style={{ marginBottom: "80px" }}>
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">ALIANZAS & CONFIANZA</p>
               <h2>
                 ¿Para quién y
                 <br />
                 <span>qué hemos trabajado?</span>
               </h2>
             </div>
-            <p>Relaciones y programas de ejemplo, pendientes de confirmación por la empresa.</p>
+            <p>Colaboraciones y programas de formación técnica continua en planta.</p>
           </div>
 
           <div className="xp-companies">
@@ -70,7 +90,7 @@ export default function ExperienciaPage() {
                   <ul>
                     {c.work.map((w) => (
                       <li key={w}>
-                        <CheckCircle2 size={14} /> {w}
+                        <CheckCircle2 size={14} color="var(--blue, #1d72fe)" /> {w}
                       </li>
                     ))}
                   </ul>
@@ -80,19 +100,39 @@ export default function ExperienciaPage() {
           </div>
         </section>
 
-        <div className="home-cta">
-          <div>
-            <p className="eyebrow">SUMA A TU EMPRESA</p>
-            <h2>
-              ¿Listo para capacitar
-              <br />
-              <span>a tu equipo?</span>
-            </h2>
+        {/* CTA Contacto Estilo Home */}
+        <section className="home-cta-band" style={{ borderRadius: "12px", overflow: "hidden" }}>
+          <div className="section container home-cta">
+            <div className="home-cta-copy">
+              <p className="eyebrow">SUMA A TU EMPRESA</p>
+              <h2>
+                ¿Listo para capacitar
+                <br />
+                <span>a tu equipo?</span>
+              </h2>
+              <p className="home-cta-lead">
+                Platícanos tus objetivos y te preparamos un programa con validez oficial ante la STPS y aplicación inmediata en planta.
+              </p>
+            </div>
+            <div className="home-cta-panel">
+              <Link className="button" href="/contacto">
+                Solicitar propuesta <ArrowUpRight size={18} />
+              </Link>
+              <div className="home-cta-contact-list" role="group" aria-label="Información de contacto">
+                <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
+                  <span className="home-cta-sign home-cta-sign--whatsapp"><Phone aria-hidden="true" /></span>
+                  <span><small>WHATSAPP</small>{contact.whatsappLabel}</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+                <a href={`mailto:${contact.email}`}>
+                  <span className="home-cta-sign home-cta-sign--email"><Mail aria-hidden="true" /></span>
+                  <span><small>CORREO</small>{contact.email}</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
-          <Link className="button" href="/contacto">
-            Solicitar propuesta <ArrowRight size={18} />
-          </Link>
-        </div>
+        </section>
       </main>
       <SiteFooter />
     </>

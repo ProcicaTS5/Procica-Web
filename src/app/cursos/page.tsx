@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Building2, User, Check, ArrowRight } from "lucide-react";
+import { Building2, User, Check, ArrowRight, ArrowUpRight, Phone, Sparkles } from "lucide-react";
 import { CourseCatalog } from "@/components/course-catalog";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { getCourses } from "@/lib/courses";
 import { canonical } from "@/lib/site";
+import { contact } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Capacitaciones | PROCICATS5",
@@ -53,34 +54,45 @@ export default async function CoursesPage() {
           <span>/</span>
           <span>Capacitaciones</span>
         </div>
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">EL SIGUIENTE PASO EN TU PREPARACIÓN</p>
-            <h1 className="catalog-title">
+
+        {/* Hero Section con atmósfera industrial */}
+        <section className="page-hero-banner">
+          <div className="page-hero-atmosphere" aria-hidden="true" />
+          <div className="page-hero-content">
+            <p className="eyebrow light">
+              <span /> EL SIGUIENTE PASO EN TU PREPARACIÓN
+            </p>
+            <h1 className="page-hero-title">
               Encuentra tu próxima
               <br />
               <span>capacitación.</span>
             </h1>
+            <p className="page-hero-lead">
+              Explora nuestro catálogo de más de 110 programas formativos con validez oficial ante la STPS.
+              Filtra por área técnica, modalidad o busca el curso que tu equipo necesita.
+            </p>
           </div>
-          <p>Filtra por área o busca el curso que necesita tu equipo.</p>
-        </div>
+        </section>
+
         {courses.some((c) => c.isDemo) && (
           <p className="demo-notice">
             Propuesta de diseño: los cursos identificados como ejemplo contienen información
             ilustrativa.
           </p>
         )}
+
         <CourseCatalog courses={courses} />
 
         {/* Paquetes */}
-        <section className="nos-block" id="paquetes">
+        <section className="nos-block" id="paquetes" style={{ marginTop: "80px" }}>
           <div className="section-heading-centered">
-            <p className="eyebrow">PAQUETES</p>
+            <p className="eyebrow">PAQUETES EMPRESARIALES</p>
             <h2>
               Opciones para <span>empresas y personas.</span>
             </h2>
-            <p>Combina cursos y obtén una propuesta a la medida.</p>
+            <p>Combina cursos y obtén una propuesta a la medida de tu matriz de riesgos.</p>
           </div>
+
           <div className="packages-grid">
             {packages.map(({ type, icon: Icon, name, desc, items, featured }) => (
               <article key={name} className={featured ? "package-card is-featured" : "package-card"}>
@@ -101,6 +113,35 @@ export default async function CoursesPage() {
                 </Link>
               </article>
             ))}
+          </div>
+        </section>
+
+        {/* CTA Contacto Estilo Home */}
+        <section className="home-cta-band" style={{ borderRadius: "12px", overflow: "hidden", marginTop: "80px" }}>
+          <div className="section container home-cta">
+            <div className="home-cta-copy">
+              <p className="eyebrow">¿NO ENCUENTRAS EL CURSO EXACTO?</p>
+              <h2>
+                Diseñamos temarios
+                <br />
+                <span>a la medida de tu planta.</span>
+              </h2>
+              <p className="home-cta-lead">
+                Estructuramos programas especializados según tu maquinaria, procesos químicos o normativas de sector.
+              </p>
+            </div>
+            <div className="home-cta-panel">
+              <Link className="button" href="/contacto">
+                <Sparkles size={18} /> Solicitar temario personalizado <ArrowUpRight size={18} />
+              </Link>
+              <div className="home-cta-contact-list" role="group" aria-label="Información de contacto">
+                <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
+                  <span className="home-cta-sign home-cta-sign--whatsapp"><Phone aria-hidden="true" /></span>
+                  <span><small>WHATSAPP</small>{contact.whatsappLabel}</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
         </section>
       </main>

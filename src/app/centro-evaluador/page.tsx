@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Award,
   CheckCircle2,
@@ -11,10 +12,13 @@ import {
   Zap,
   HardHat,
   Flame,
+  BadgeCheck,
+  Sparkles,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { canonical } from "@/lib/site";
+import { contact } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Centro Evaluador de Competencias Laborales | PROCICATS5",
@@ -110,217 +114,138 @@ export default function CentroEvaluadorPage() {
           <span>Centro Evaluador</span>
         </div>
 
-        {/* Hero Section */}
-        <div className="section-heading" style={{ marginBottom: "48px" }}>
-          <div>
-            <p className="eyebrow">EVALUACIÓN Y CERTIFICACIÓN OFICIAL</p>
-            <h1 className="catalog-title">
+        {/* Hero Section con atmósfera industrial */}
+        <section className="page-hero-banner">
+          <div className="page-hero-atmosphere" aria-hidden="true" />
+          <div className="page-hero-content">
+            <p className="eyebrow light">
+              <span /> EVALUACIÓN Y CERTIFICACIÓN OFICIAL
+            </p>
+            <h1 className="page-hero-title">
               Centro Evaluador
               <br />
               <span>Acreditado.</span>
             </h1>
+            <p className="page-hero-lead">
+              Acreditamos los conocimientos, destrezas y desempeños reales de tus
+              colaboradores, otorgando certidumbre técnica y validez oficial a tu
+              capital humano ante auditorías de clase mundial.
+            </p>
           </div>
-          <p>
-            Acreditamos los conocimientos, destrezas y desempeños reales de tus
-            colaboradores, otorgando certidumbre técnica y validez oficial a tu
-            capital humano.
-          </p>
-        </div>
+        </section>
 
-        {/* Highlight Banner */}
-        <div
-          style={{
-            background: "linear-gradient(135deg, rgba(20,63,186,0.3) 0%, rgba(12,20,36,0.8) 100%)",
-            border: "1px solid rgba(43,92,219,0.35)",
-            borderRadius: "8px",
-            padding: "36px",
-            marginBottom: "60px",
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-            gap: "28px",
-            alignItems: "center",
-          }}
-        >
+        {/* Highlight Banner con Mascota Evaluadora */}
+        <section className="industrial-feature-card">
           <div>
-            <span
-              style={{
-                fontSize: "10px",
-                fontWeight: "800",
-                letterSpacing: "1.5px",
-                color: "var(--orange)",
-                textTransform: "uppercase",
-              }}
-            >
-              MÁS ALLÁ DE UNA CONSTANCIA
+            <span className="industrial-feature-badge">
+              <BadgeCheck size={14} /> MÁS ALLÁ DE UNA CONSTANCIA
             </span>
-            <h2
-              style={{
-                fontSize: "24px",
-                fontWeight: "800",
-                color: "#ffffff",
-                marginTop: "8px",
-                letterSpacing: "-0.5px",
-              }}
-            >
+            <h2 className="industrial-feature-title">
               Validez formal para tu empresa y tus colaboradores.
             </h2>
-            <p
-              style={{
-                fontSize: "13px",
-                color: "var(--muted)",
-                lineHeight: "1.8",
-                marginTop: "12px",
-              }}
-            >
+            <p className="industrial-feature-text" style={{ marginBottom: "20px" }}>
               Un proceso de evaluación riguroso donde el trabajador demuestra que
               sabe hacer el trabajo con seguridad, apego a la norma y calidad en
               la ejecución.
             </p>
-          </div>
 
-          <div style={{ display: "grid", gap: "14px" }}>
-            <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-              <CheckCircle2 color="#22c55e" size={20} />
-              <span style={{ fontSize: "13px", color: "#f1f5f9" }}>
+            <div className="check-list" style={{ gap: "14px" }}>
+              <span style={{ fontSize: "13.5px", color: "#f1f5f9" }}>
+                <CheckCircle2 color="#22c55e" size={18} />
                 Validez oficial en toda la República Mexicana
               </span>
-            </div>
-            <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-              <CheckCircle2 color="#22c55e" size={20} />
-              <span style={{ fontSize: "13px", color: "#f1f5f9" }}>
+              <span style={{ fontSize: "13.5px", color: "#f1f5f9" }}>
+                <CheckCircle2 color="#22c55e" size={18} />
                 Cumplimiento de auditorías IATF 16949, ISO 45001 y STPS
               </span>
-            </div>
-            <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-              <CheckCircle2 color="#22c55e" size={20} />
-              <span style={{ fontSize: "13px", color: "#f1f5f9" }}>
-                Evaluadores certificados con amplia trayectoria industrial
+              <span style={{ fontSize: "13.5px", color: "#f1f5f9" }}>
+                <CheckCircle2 color="#22c55e" size={18} />
+                Evaluadores certificados con amplia trayectoria en planta
               </span>
-            </div>
-            <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-              <CheckCircle2 color="#22c55e" size={20} />
-              <span style={{ fontSize: "13px", color: "#f1f5f9" }}>
+              <span style={{ fontSize: "13.5px", color: "#f1f5f9" }}>
+                <CheckCircle2 color="#22c55e" size={18} />
                 Aplicación en tus instalaciones o en nuestras sedes
               </span>
             </div>
           </div>
-        </div>
+
+          <div className="page-mascot-showcase">
+            <Image
+              src="/images/mascots/beaver-safety-trainer.png"
+              alt="Castor PROCICA evaluador con casco blanco y chaleco reflejante"
+              width={420}
+              height={500}
+              priority
+              style={{ maxHeight: "380px", width: "auto" }}
+            />
+          </div>
+        </section>
 
         {/* Estándares de Competencia Grid */}
-        <div style={{ marginBottom: "70px" }}>
-          <div style={{ marginBottom: "32px" }}>
-            <p className="eyebrow">PORTAFOLIO DE EVALUACIÓN</p>
-            <h2 style={{ fontSize: "28px", fontWeight: "800", letterSpacing: "-0.8px" }}>
-              Estándares de Competencia <span>destacados.</span>
-            </h2>
-            <p style={{ color: "var(--muted)", fontSize: "14px", marginTop: "8px" }}>
+        <section style={{ marginBottom: "70px" }}>
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">PORTAFOLIO DE EVALUACIÓN</p>
+              <h2>
+                Estándares de Competencia
+                <br />
+                <span>destacados.</span>
+              </h2>
+            </div>
+            <p>
               Contamos con esquemas de evaluación en seguridad industrial,
               mantenimiento técnico y formación de instructores:
             </p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))",
-              gap: "24px",
-            }}
-          >
+          <div className="industrial-cards-grid">
             {standards.map((std) => {
               const IconComp = std.icon;
               return (
-                <div
-                  key={std.code}
-                  style={{
-                    background: "rgba(13, 22, 40, 0.75)",
-                    border: "1px solid var(--line)",
-                    borderRadius: "8px",
-                    padding: "28px",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    gap: "20px",
-                    transition: "transform 0.2s, border-color 0.2s, box-shadow 0.2s",
-                  }}
-                  className="area-card"
-                >
-                  <div>
-                    <div
+                <article key={std.code} className="industrial-card">
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span
                       style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        marginBottom: "16px",
+                        fontSize: "11px",
+                        fontWeight: "900",
+                        color: "var(--blue, #1d72fe)",
+                        letterSpacing: "1px",
                       }}
                     >
-                      <span
-                        style={{
-                          fontSize: "11px",
-                          fontWeight: "800",
-                          color: "var(--blue)",
-                          letterSpacing: "1px",
-                        }}
-                      >
-                        {std.code}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: "9px",
-                          fontWeight: "700",
-                          background: "rgba(255,255,255,0.06)",
-                          padding: "3px 8px",
-                          borderRadius: "999px",
-                          color: "#94a3b8",
-                        }}
-                      >
-                        {std.category}
-                      </span>
-                    </div>
-
-                    <div style={{ display: "flex", gap: "14px", alignItems: "start" }}>
-                      <div
-                        style={{
-                          background: "rgba(43,92,219,0.15)",
-                          padding: "10px",
-                          borderRadius: "8px",
-                          color: "var(--blue)",
-                          flexShrink: 0,
-                        }}
-                      >
-                        <IconComp size={24} />
-                      </div>
-                      <h3
-                        style={{
-                          fontSize: "16px",
-                          fontWeight: "800",
-                          color: "#ffffff",
-                          lineHeight: "1.3",
-                        }}
-                      >
-                        {std.title}
-                      </h3>
-                    </div>
-
-                    <p
+                      {std.code}
+                    </span>
+                    <span
                       style={{
-                        fontSize: "12px",
-                        color: "var(--muted)",
-                        lineHeight: "1.7",
-                        marginTop: "14px",
+                        fontSize: "10px",
+                        fontWeight: "700",
+                        background: "rgba(255, 255, 255, 0.06)",
+                        padding: "3px 10px",
+                        borderRadius: "999px",
+                        color: "#94a3b8",
                       }}
                     >
-                      {std.desc}
-                    </p>
+                      {std.category}
+                    </span>
                   </div>
+
+                  <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
+                    <div className="industrial-card-icon">
+                      <IconComp size={24} />
+                    </div>
+                    <h3 className="industrial-card-title">{std.title}</h3>
+                  </div>
+
+                  <p className="industrial-card-text">{std.desc}</p>
 
                   <div
                     style={{
-                      borderTop: "1px solid var(--line)",
+                      borderTop: "1px solid rgba(255, 255, 255, 0.08)",
                       paddingTop: "14px",
+                      marginTop: "auto",
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
-                      fontSize: "10px",
+                      fontSize: "11px",
                       color: "#94a3b8",
                     }}
                   >
@@ -328,127 +253,85 @@ export default function CentroEvaluadorPage() {
                     <a
                       href="#contacto"
                       style={{
-                        color: "var(--blue)",
+                        color: "var(--blue, #1d72fe)",
                         fontWeight: "700",
                         display: "inline-flex",
                         alignItems: "center",
                         gap: "4px",
                       }}
                     >
-                      Solicitar temario <ArrowUpRight size={13} />
+                      Pedir temario <ArrowUpRight size={14} />
                     </a>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
-        </div>
+        </section>
 
         {/* Proceso de Certificación en 4 Pasos */}
-        <div style={{ marginBottom: "80px" }}>
-          <div style={{ textAlign: "center", maxWidth: "600px", margin: "0 auto 45px" }}>
+        <section style={{ marginBottom: "80px" }}>
+          <div className="section-heading-centered">
             <p className="eyebrow">PASO A PASO</p>
-            <h2 style={{ fontSize: "28px", fontWeight: "800", letterSpacing: "-0.8px" }}>
-              ¿Cómo certificarse con nosotros?
+            <h2>
+              ¿Cómo certificarse <span>con nosotros?</span>
             </h2>
-            <p style={{ color: "var(--muted)", fontSize: "14px", marginTop: "8px" }}>
+            <p>
               Un proceso transparente, ágil y enfocado en el crecimiento profesional
               de cada participante.
             </p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-              gap: "20px",
-            }}
-          >
+          <div className="eval-steps-grid">
             {steps.map((st) => (
-              <div
-                key={st.step}
-                style={{
-                  background: "rgba(13, 22, 40, 0.75)",
-                  border: "1px solid var(--line)",
-                  borderRadius: "8px",
-                  padding: "28px 24px",
-                  position: "relative",
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: "32px",
-                    fontWeight: "900",
-                    color: "rgba(43,92,219,0.3)",
-                    display: "block",
-                    lineHeight: "1",
-                    marginBottom: "12px",
-                  }}
-                >
-                  {st.step}
-                </span>
-                <strong
-                  style={{
-                    fontSize: "16px",
-                    fontWeight: "800",
-                    color: "#ffffff",
-                    display: "block",
-                    marginBottom: "8px",
-                  }}
-                >
+              <div key={st.step} className="eval-step-card">
+                <span className="eval-step-number">{st.step}</span>
+                <strong style={{ fontSize: "16px", fontWeight: "800", color: "#ffffff" }}>
                   {st.title}
                 </strong>
-                <p style={{ fontSize: "12px", color: "var(--muted)", lineHeight: "1.7" }}>
+                <p style={{ fontSize: "13px", color: "var(--muted)", lineHeight: "1.7", margin: 0 }}>
                   {st.desc}
                 </p>
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Sección de Contacto Directo */}
-        <section className="contact-section" id="contacto">
-          <div>
-            <p className="eyebrow">CERTIFICA A TU EQUIPO</p>
-            <h2>
-              Comienza hoy tu proceso
-              <br />
-              <span>de evaluación.</span>
-            </h2>
-            <p>
-              Ponte en contacto con nuestro equipo de evaluadores para resolver dudas,
-              solicitar diagnósticos para tu personal o armar un plan de certificación
-              empresarial a la medida.
-            </p>
-          </div>
+        {/* Sección de Contacto Directo con Señalética Home */}
+        <section className="home-cta-band" id="contacto" style={{ borderRadius: "12px", overflow: "hidden" }}>
+          <div className="section container home-cta">
+            <div className="home-cta-copy">
+              <p className="eyebrow">CERTIFICA A TU EQUIPO</p>
+              <h2>
+                Comienza hoy tu proceso
+                <br />
+                <span>de evaluación.</span>
+              </h2>
+              <p className="home-cta-lead">
+                Ponte en contacto con nuestro equipo de evaluadores para resolver dudas,
+                solicitar diagnósticos sin costo o armar un plan de certificación empresarial.
+              </p>
+            </div>
 
-          <div className="contact-card">
-            <h3>Atención para Centros de Trabajo</h3>
-            <p>Información y citas para diagnósticos grupales e individuales.</p>
+            <div className="home-cta-panel">
+              <Link className="button" href="/contacto">
+                <Sparkles size={18} /> Solicitar diagnóstico sin costo <ArrowUpRight size={18} />
+              </Link>
 
-            <a
-              className="contact-row"
-              href="https://wa.me/522227091535?text=Hola,%20me%20interesa%20información%20sobre%20el%20Centro%20Evaluador%20de%20PROCICATS5"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Phone />
-              <span>
-                <small>WHATSAPP DIRECTO</small>222 709 1535
-              </span>
-              <ArrowUpRight />
-            </a>
+              <div className="home-cta-contact-list" role="group" aria-label="Información de contacto">
+                <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
+                  <span className="home-cta-sign home-cta-sign--whatsapp"><Phone aria-hidden="true" /></span>
+                  <span><small>WHATSAPP DIRECTO</small>{contact.whatsappLabel}</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
 
-            <a
-              className="contact-row"
-              href="mailto:julio.tapia@procicats5.com.mx?subject=Consulta%20Centro%20Evaluador"
-            >
-              <Mail />
-              <span>
-                <small>CORREO ELECTRÓNICO</small>julio.tapia@procicats5.com.mx
-              </span>
-              <ArrowUpRight />
-            </a>
+                <a href={`mailto:${contact.email}`}>
+                  <span className="home-cta-sign home-cta-sign--email"><Mail aria-hidden="true" /></span>
+                  <span><small>CORREO ELECTRÓNICO</small>{contact.email}</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
         </section>
       </main>
@@ -457,4 +340,3 @@ export default function CentroEvaluadorPage() {
     </>
   );
 }
-

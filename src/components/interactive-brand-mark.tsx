@@ -87,11 +87,11 @@ export function InteractiveBrandMark() {
       >
         <svg
           className="brand-interactive-mark-large"
-          viewBox="-12 -12 528 540"
+          viewBox="0 0 504 530"
           role="img"
           aria-label="Escudo PROCICA TS5 interactivo"
         >
-          {/* 1. Escudo vectorial con animación de escala e iluminación */}
+          {/* 1. Escudo vectorial simétrico definido */}
           <ShieldMark
             active={selected}
             onSelect={(p: ShieldPiece) => handleSelect(p as BrandColor)}

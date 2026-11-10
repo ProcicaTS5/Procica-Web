@@ -6,15 +6,15 @@ export type ShieldPiece = "azul" | "naranja" | "rojo";
 
 /**
  * Escudo PROCICA TS5 100% vectorial y simétrico (eje x = 252).
- * - Escudo central: costados rectos con ligero ahusamiento, quiebre definido
- *   y caída diagonal recta hacia la punta inferior (252, 352).
- * - Alas naranja y roja: simétricas con quiebre exacto en x=252.
- * - Arco azul: paralelo al escudo y con cortes paralelos a las alas.
- *
- * Al encenderse un color (en el bucle o por clic):
- * - Se agranda ligeramente (scale 1.055) hacia afuera desde el centro (252, 255).
- * - Se ilumina con brillo y resplandor (brightness + drop-shadow).
- * - Los colores no encendidos se atenúan (opacity 0.32).
+ * - Geometría limpia aprobada:
+ *   - Escudo central: costados rectos con ligero ahusamiento, quiebre definido
+ *     y caída diagonal recta hacia la punta inferior (252, 352).
+ *   - Alas naranja y roja: simétricas con quiebre exacto en x=252.
+ *   - Arco azul: paralelo al escudo y con cortes paralelos a las alas.
+ * - Comportamiento lumínico:
+ *   - El color activo se ilumina con brillo (brightness + drop-shadow) y opacidad 1.
+ *   - Los colores inactivos se atenúan a opacidad 0.35.
+ *   - Geometría estricta sin transformaciones de escala que deformen o separen las piezas.
  */
 
 // Contorno central del marco blanco del escudo
@@ -45,77 +45,41 @@ type Props = {
 };
 
 export function ShieldMark({ active = null, onSelect }: Props) {
-  const getPieceStyle = (p: ShieldPiece): React.CSSProperties => {
+  const pieceProps = (p: ShieldPiece) => {
     const isSelected = active === p;
     const isOtherSelected = active !== null && !isSelected;
 
     return {
-      transform: isSelected ? "scale(1.055)" : "scale(1)",
-      transformOrigin: "252px 255px",
-      transition:
-        "transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease, filter 0.35s ease",
-      opacity: isSelected ? 1 : isOtherSelected ? 0.32 : 1,
-      filter: isSelected
-        ? `brightness(1.24) drop-shadow(0 0 16px ${COLORS[p]})`
-        : isOtherSelected
-        ? "grayscale(15%)"
+      fill: COLORS[p],
+      className: isSelected ? "shield-piece is-active" : "shield-piece",
+      style: {
+        opacity: isSelected ? 1 : isOtherSelected ? 0.35 : 1,
+        filter: isSelected
+          ? `brightness(1.22) drop-shadow(0 0 14px ${COLORS[p]})`
+          : undefined,
+        transition: "opacity 0.4s ease, filter 0.4s ease",
+        cursor: onSelect ? "pointer" : "default",
+        outline: "none",
+      },
+      onClick: onSelect
+        ? (e: React.MouseEvent) => {
+            e.stopPropagation();
+            onSelect(p);
+          }
         : undefined,
-      cursor: onSelect ? "pointer" : "default",
-      outline: "none",
     };
   };
 
   return (
     <g>
       {/* Arco superior: Azul (Misión) */}
-      <g
-        className={active === "azul" ? "shield-piece is-active" : "shield-piece"}
-        style={getPieceStyle("azul")}
-        onClick={
-          onSelect
-            ? (e: React.MouseEvent) => {
-                e.stopPropagation();
-                onSelect("azul");
-              }
-            : undefined
-        }
-      >
-        <path d={BLUE_PATH} fill={COLORS.azul} />
-      </g>
+      <path d={BLUE_PATH} {...pieceProps("azul")} />
 
       {/* Ala izquierda: Naranja (Valores) reflejo exacto en x=252 */}
-      <g transform={MIRROR}>
-        <g
-          className={active === "naranja" ? "shield-piece is-active" : "shield-piece"}
-          style={getPieceStyle("naranja")}
-          onClick={
-            onSelect
-              ? (e: React.MouseEvent) => {
-                  e.stopPropagation();
-                  onSelect("naranja");
-                }
-              : undefined
-          }
-        >
-          <path d={WING_PATH} fill={COLORS.naranja} />
-        </g>
-      </g>
+      <path d={WING_PATH} transform={MIRROR} {...pieceProps("naranja")} />
 
       {/* Ala derecha: Rojo (Visión) */}
-      <g
-        className={active === "rojo" ? "shield-piece is-active" : "shield-piece"}
-        style={getPieceStyle("rojo")}
-        onClick={
-          onSelect
-            ? (e: React.MouseEvent) => {
-                e.stopPropagation();
-                onSelect("rojo");
-              }
-            : undefined
-        }
-      >
-        <path d={WING_PATH} fill={COLORS.rojo} />
-      </g>
+      <path d={WING_PATH} {...pieceProps("rojo")} />
 
       {/* Escudo central: fondo negro + marco blanco */}
       <path

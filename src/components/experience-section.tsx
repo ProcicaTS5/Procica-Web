@@ -1,260 +1,285 @@
 "use client";
 
+import { useEffect, useRef, useState, useCallback } from "react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import Image from "next/image";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BriefcaseBusiness,
-  CarFront,
-  Cog,
-  Factory,
-  Handshake,
-  Layers3,
-  MoreHorizontal,
-  Pause,
-  Play,
-} from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, type TouchEvent } from "react";
-import { companyWork } from "@/data/experience";
 
-const filters = [
-  { id: "all", label: "Todas", icon: BriefcaseBusiness },
-  { id: "automotive", label: "Automotriz", icon: CarFront },
-  { id: "industrial", label: "Industrial", icon: Factory },
-  { id: "automation", label: "Automatización", icon: Cog },
-  { id: "integration", label: "Integración", icon: Layers3 },
-  { id: "other", label: "Otros", icon: MoreHorizontal },
-] as const;
+const companies = [
+  { name: "Volkswagen", logo: "/images/companies/volkswagen.jpg", width: 600, height: 600, variant: "volkswagen", sector: "Sector Automotriz" },
+  { name: "Audi", logo: "/images/companies/audi.svg", width: 320, height: 120, variant: "audi", sector: "Automotriz Premium" },
+  { name: "Autotek", logo: "/images/companies/autotek.jpg", width: 160, height: 85, variant: "autotek", sector: "Autopartes y Estampado" },
+  { name: "FFT México", logo: "/images/companies/fft.webp", width: 3508, height: 1476, variant: "fft", sector: "Líneas de Producción y Automatización" },
+  { name: "HCB Integración Industrial", logo: "/images/companies/hcb.jpg", width: 200, height: 200, variant: "hcb", sector: "Integración Industrial" },
+  { name: "RS Automation México", logo: "/images/companies/rs-automation.jpg", width: 200, height: 200, variant: "rs", sector: "Robótica y Automatización" },
+];
 
-type FilterId = (typeof filters)[number]["id"];
-type Company = (typeof companyWork)[number];
-
-function companyFitsFilter(company: Company, filter: FilterId) {
-  if (filter === "all") return true;
-  const sector = company.sector.toLocaleLowerCase("es-MX");
-  const matches = {
-    automotive: /automotriz|autopartes/.test(sector),
-    industrial: /industrial|líneas de producción/.test(sector),
-    automation: /automatización|robótica/.test(sector),
-    integration: /integración/.test(sector),
-    other: !/automotriz|autopartes|industrial|líneas de producción|automatización|robótica|integración/.test(sector),
-  };
-  return matches[filter];
+function getInitialSlots(active: number, total: number = companies.length) {
+  return Array.from({ length: total }, (_, i) => {
+    let diff = i - active;
+    while (diff > 3) diff -= total;
+    while (diff < -2) diff += total;
+    return diff;
+  });
 }
 
-function logoDimensions(company: Company) {
-  if (company.name === "Volkswagen") return { width: 600, height: 600 };
-  if (company.name === "Audi") return { width: 320, height: 120 };
-  if (company.name === "Autotek") return { width: 160, height: 85 };
-  if (company.name === "FFT México") return { width: 3508, height: 1476 };
-  return { width: 200, height: 200 };
+function CompanyMark({ company }: { company: (typeof companies)[number] }) {
+  return (
+    <Image
+      className={`company-brand-image company-brand-${company.variant}`}
+      src={company.logo}
+      alt={`Logotipo de ${company.name}`}
+      width={company.width}
+      height={company.height}
+      unoptimized
+      priority
+    />
+  );
 }
 
 export function ExperienceSection() {
-  const stageRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
-  const [filter, setFilter] = useState<FilterId>("all");
+  const directionRef = useRef<number>(1);
+
   const [activeIndex, setActiveIndex] = useState(0);
+  const [slots, setSlots] = useState<number[]>(() => getInitialSlots(0));
+  const [resettingIndex, setResettingIndex] = useState<number | null>(null);
+
   const [isPaused, setIsPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [timerKey, setTimerKey] = useState(0);
 
-  const visibleCompanies = useMemo(
-    () => companyWork.filter((company) => companyFitsFilter(company, filter)),
-    [filter],
-  );
-  const activeCompany = visibleCompanies[activeIndex];
+  const activeCompany = companies[activeIndex];
 
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotionPreference = () => setReducedMotion(media.matches);
-    syncMotionPreference();
-    media.addEventListener("change", syncMotionPreference);
-    return () => media.removeEventListener("change", syncMotionPreference);
+  // Advance to next company (quick slide transition: centers and expands)
+  const next = useCallback(() => {
+    directionRef.current = 1;
+    setTimerKey(k => k + 1);
+    setActiveIndex(prev => (prev + 1) % companies.length);
+    setSlots(prevSlots => {
+      const prepared = prevSlots.map(s => (s === -3 ? 3 : s));
+      return prepared.map(s => s - 1);
+    });
   }, []);
 
-  const pauseForInteraction = useCallback(() => {
-    setIsPaused(true);
-    setTimerKey((key) => key + 1);
+  // Return to previous company
+  const prev = useCallback(() => {
+    directionRef.current = -1;
+    setTimerKey(k => k + 1);
+    setActiveIndex(prev => (prev - 1 + companies.length) % companies.length);
+    setSlots(prevSlots => {
+      const prepared = prevSlots.map(s => (s === 3 ? -3 : s));
+      return prepared.map(s => s + 1);
+    });
   }, []);
 
-  const goTo = useCallback((index: number, userInitiated = true) => {
-    if (!visibleCompanies.length) return;
-    if (userInitiated) pauseForInteraction();
-    setActiveIndex((index + visibleCompanies.length) % visibleCompanies.length);
-    if (userInitiated) stageRef.current?.focus({ preventScroll: true });
-  }, [pauseForInteraction, visibleCompanies.length]);
+  // Direct jump to a specific company
+  const goTo = useCallback((targetIndex: number) => {
+    if (targetIndex === activeIndex) return;
+    setTimerKey(k => k + 1);
+    setActiveIndex(targetIndex);
+    setSlots(getInitialSlots(targetIndex));
+  }, [activeIndex]);
 
-  const next = useCallback((userInitiated = true) => {
-    goTo(activeIndex + 1, userInitiated);
-  }, [activeIndex, goTo]);
+  // Click on any card: if adjacent, step naturally; otherwise jump
+  const handleCardClick = (idx: number) => {
+    const slot = slots[idx];
+    if (slot === 0) return;
+    if (slot === 1) next();
+    else if (slot === -1) prev();
+    else goTo(idx);
+  };
 
-  const previous = useCallback((userInitiated = true) => {
-    goTo(activeIndex - 1, userInitiated);
-  }, [activeIndex, goTo]);
-
+  // Auto-advance every 2 seconds ("cada 2 segundos cambia a la siguiente")
   useEffect(() => {
-    if (isPaused || reducedMotion || visibleCompanies.length < 2) return;
-    const interval = window.setInterval(() => next(false), 5200);
-    return () => window.clearInterval(interval);
-  }, [isPaused, reducedMotion, visibleCompanies.length, next, timerKey]);
+    if (isPaused || isHovered) return;
+    const interval = setInterval(() => {
+      next();
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isPaused, isHovered, timerKey, next]);
 
-  const selectFilter = (nextFilter: FilterId) => {
-    if (nextFilter === filter) return;
-    pauseForInteraction();
-    setFilter(nextFilter);
-    setActiveIndex(0);
+  // Invisibly reposition the off-screen buffer card once its slide finishes
+  const handleTransitionEnd = (index: number, e: React.TransitionEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget || e.propertyName !== "transform") return;
+    if (slots[index] === -3) {
+      setResettingIndex(index);
+      setSlots(prev => prev.map((s, i) => (i === index ? 3 : s)));
+    } else if (slots[index] === 3 && directionRef.current === -1) {
+      setResettingIndex(index);
+      setSlots(prev => prev.map((s, i) => (i === index ? -3 : s)));
+    }
   };
 
-  const offsets = visibleCompanies.length > 2 ? [-1, 0, 1] : visibleCompanies.length === 2 ? [0, 1] : [0];
-  const companiesForStage = offsets.map((offset) => ({
-    company: visibleCompanies[(activeIndex + offset + visibleCompanies.length) % visibleCompanies.length],
-    offset,
-  })).filter(({ company }) => company);
+  // Re-enable CSS transitions after the off-screen buffer jump
+  useEffect(() => {
+    if (resettingIndex !== null) {
+      const id = requestAnimationFrame(() => {
+        setResettingIndex(null);
+      });
+      return () => cancelAnimationFrame(id);
+    }
+  }, [resettingIndex]);
 
-  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
-    touchStartX.current = event.touches[0]?.clientX ?? null;
-    pauseForInteraction();
+  // Mobile touch gestures
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
   };
 
-  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+  const handleTouchEnd = (e: React.TouchEvent) => {
     if (touchStartX.current === null) return;
-    const distance = event.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(distance) > 38) goTo(activeIndex + (distance < 0 ? 1 : -1));
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(deltaX) > 40) {
+      if (deltaX < 0) next();
+      else prev();
+    }
     touchStartX.current = null;
   };
 
   return (
     <section className="experience-section" id="experiencia" aria-labelledby="experience-title">
-      <div className="container experience-container">
-        <header className="experience-heading">
-          <div className="experience-heading-main">
-            <p className="experience-kicker"><Handshake size={16} strokeWidth={2.1} /> Nuestros aliados</p>
+      <div className="container">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">EXPERIENCIA QUE SE VE</p>
             <h2 id="experience-title">De persona a persona.<br /><span>De equipo a equipo.</span></h2>
           </div>
           <div className="experience-intro">
             <p>Un espacio para mostrar las empresas y los equipos que han formado parte de nuestra historia.</p>
-            <div className="experience-facts" aria-label="Datos de la galería">
-              <div className="experience-fact"><BriefcaseBusiness size={19} /><span><strong>{String(companyWork.length).padStart(2, "0")}</strong><small>marcas en galería</small></span></div>
-              <div className="experience-fact"><Layers3 size={19} /><span><strong>{String(new Set(companyWork.map((company) => company.sector)).size).padStart(2, "0")}</strong><small>sectores listados</small></span></div>
-            </div>
+            <span className="sample-tag">Propuesta de contenido · Relaciones por confirmar</span>
           </div>
-        </header>
+        </div>
 
-        <div className="experience-carousel-head">
-          <span className="experience-overline">EMPRESAS Y SECTORES</span>
-          <div className="experience-controls" aria-label="Controles del carrusel">
+        <div className="company-heading">
+          <span>EMPRESAS Y SECTORES · MARCAS DE REFERENCIA</span>
+          <div className="carousel-controls">
             <button
-              className="experience-control experience-autoplay"
-              type="button"
-              onClick={() => { setIsPaused((paused) => !paused); setTimerKey((key) => key + 1); }}
-              aria-label={reducedMotion ? "Rotación automática desactivada por preferencia de movimiento" : isPaused ? "Reanudar carrusel automático" : "Pausar carrusel automático"}
-              aria-pressed={isPaused || reducedMotion}
-              title={reducedMotion ? "Desactivada por preferencia de movimiento" : isPaused ? "Reanudar rotación" : "Pausar rotación"}
-              disabled={reducedMotion}
+              className="carousel-play"
+              onClick={() => setIsPaused(!isPaused)}
+              aria-label={isPaused ? "Reanudar carrusel automático" : "Pausar carrusel automático"}
+              aria-pressed={isPaused}
+              title={isPaused ? "Reanudar rotación automática (cada 2s)" : "Pausar rotación"}
             >
-              {isPaused || reducedMotion ? <Play size={17} /> : <Pause size={17} />}
+              {isPaused ? <Play size={16} /> : <Pause size={16} />}
             </button>
-            <button className="experience-control" type="button" onClick={() => previous()} aria-label="Empresa anterior" disabled={visibleCompanies.length < 2}>
-              <ArrowLeft size={19} />
+            <button onClick={prev} aria-label="Ver empresa anterior" title="Empresa anterior">
+              <ArrowLeft size={18} />
             </button>
-            <button className="experience-control" type="button" onClick={() => next()} aria-label="Empresa siguiente" disabled={visibleCompanies.length < 2}>
-              <ArrowRight size={19} />
+            <button onClick={next} aria-label="Ver siguiente empresa" title="Siguiente empresa">
+              <ArrowRight size={18} />
             </button>
           </div>
         </div>
 
+        {/* Focused Showcase Stage (Two-layer choreography: se centra > se expande > se contrae > se va a la izq) */}
         <div
-          ref={stageRef}
-          className="experience-carousel-stage"
-          role="region"
-          aria-roledescription="carrusel"
-          aria-label="Empresas y sectores"
-          tabIndex={0}
-          onFocus={pauseForInteraction}
-          onKeyDown={(event) => {
-            if (event.key === "ArrowLeft") { event.preventDefault(); previous(); }
-            if (event.key === "ArrowRight") { event.preventDefault(); next(); }
-          }}
+          className="company-showcase-stage"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
+          role="region"
+          aria-roledescription="carrusel"
+          aria-label="Carrusel interactivo de marcas de referencia"
+          tabIndex={0}
+          onKeyDown={e => {
+            if (e.key === "ArrowLeft") prev();
+            if (e.key === "ArrowRight") next();
+          }}
         >
-          {companiesForStage.map(({ company, offset }) => {
-            const isActive = offset === 0;
-            const dimensions = logoDimensions(company);
+          {companies.map((company, index) => {
+            const slot = slots[index];
+            const isActive = slot === 0;
+            const isResetting = resettingIndex === index;
+
+            return (
+              <div
+                key={company.name}
+                data-slot={slot}
+                className={`company-stage-card ${isActive ? "is-active" : "is-inactive"} ${isResetting ? "is-resetting" : ""}`}
+                style={{ "--slot": slot } as React.CSSProperties}
+                onClick={() => handleCardClick(index)}
+                onTransitionEnd={e => handleTransitionEnd(index, e)}
+                role="button"
+                tabIndex={isActive ? 0 : -1}
+                aria-current={isActive ? "true" : undefined}
+                aria-label={`${company.name} · ${company.sector}${isActive ? " (empresa activa en grande)" : " (haz clic para destacar)"}`}
+              >
+                <div className="company-card-inner">
+                  <div className="company-card-top">
+                    <span className="company-card-index">0{index + 1}</span>
+                    {isActive ? (
+                      <span className="company-card-badge">
+                        <span className="company-card-dot" /> DESTACADA
+                      </span>
+                    ) : (
+                      <span className="company-card-badge-muted">PROCICATS5</span>
+                    )}
+                  </div>
+
+                  <div className="company-card-logo-wrap">
+                    <CompanyMark company={company} />
+                  </div>
+
+                  <div className="company-card-info">
+                    <strong className="company-card-name">{company.name}</strong>
+                    <span className="company-card-sector">{company.sector}</span>
+                  </div>
+
+                  {!isActive && <div className="company-opaque-overlay" aria-hidden="true" />}
+                  <span className="company-card-line" />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* 2-Second Timer Progress Bar */}
+        <div className="company-timer-track" aria-hidden="true" title="Progreso del ciclo de 2 segundos">
+          <div
+            key={`${activeIndex}-${timerKey}`}
+            className={`company-timer-bar ${isPaused || isHovered ? "is-paused" : ""}`}
+          />
+        </div>
+
+        {/* Interactive Dots Pagination */}
+        <div className="company-dots" role="tablist" aria-label="Seleccionar empresa destacada">
+          {companies.map((company, index) => {
+            const isSelected = index === activeIndex;
             return (
               <button
                 key={company.name}
-                type="button"
-                className={`experience-company-card${isActive ? " is-active" : ""}`}
-                data-position={offset}
-                onClick={() => isActive ? pauseForInteraction() : goTo(activeIndex + offset)}
-                aria-current={isActive ? "true" : undefined}
-                aria-label={`${isActive ? "Empresa seleccionada" : "Seleccionar"}: ${company.name}, ${company.sector}`}
-                tabIndex={isActive ? 0 : -1}
+                role="tab"
+                aria-selected={isSelected}
+                aria-label={`Mostrar ${company.name}`}
+                className={`company-dot ${isSelected ? "is-active" : ""}`}
+                onClick={() => goTo(index)}
               >
-                <span className="experience-card-topline">
-                  <span>{String(companyWork.findIndex((item) => item.name === company.name) + 1).padStart(2, "0")}</span>
-                  {isActive && <span className="experience-selected-label">EN FOCO</span>}
+                <span className="company-dot-pill">
+                  <span className="company-dot-num">0{index + 1}</span>
+                  <span className="company-dot-name">{company.name}</span>
                 </span>
-                <span className="experience-logo-wrap">
-                  <Image
-                    src={company.logo}
-                    alt={`Logotipo de ${company.name}`}
-                    width={dimensions.width}
-                    height={dimensions.height}
-                    unoptimized
-                    preload={isActive}
-                    draggable={false}
-                  />
-                </span>
-                <span className="experience-card-copy">
-                  <strong>{company.name}</strong>
-                  <span>{company.sector}</span>
-                </span>
-                <span className="experience-card-accent" aria-hidden="true" />
               </button>
             );
           })}
-          {visibleCompanies.length === 0 && <p className="experience-empty">No hay empresas listadas en este sector.</p>}
         </div>
 
-        <div className="experience-pagination">
-          <div className="experience-progress" aria-hidden="true">
-            <span key={`${activeIndex}-${timerKey}-${filter}`} className={isPaused || reducedMotion ? "is-paused" : ""} />
-          </div>
-          <div className="experience-dots" aria-label="Seleccionar empresa">
-            {visibleCompanies.map((company, index) => (
-              <button
-                key={company.name}
-                type="button"
-                className={index === activeIndex ? "is-current" : ""}
-                onClick={() => goTo(index)}
-                aria-label={`Mostrar ${company.name}`}
-                aria-current={index === activeIndex ? "true" : undefined}
-              />
-            ))}
-          </div>
-          <span className="experience-count" aria-live="polite">{String(activeIndex + 1).padStart(2, "0")} <i>/</i> {String(visibleCompanies.length).padStart(2, "0")}<span>{activeCompany?.name}</span></span>
+        {/* Carousel Metadata & Live status */}
+        <div className="company-meta">
+          <span>
+            <span className={`carousel-live-dot ${isPaused || isHovered ? "is-paused" : ""}`} />
+            {isPaused
+              ? "ROTACIÓN PAUSADA · SELECCIONA UNA EMPRESA"
+              : isHovered
+              ? "PAUSADO POR CURSOR · EXPLORA LA EMPRESA"
+              : `ROTACIÓN CADA 2 SEGUNDOS · ${activeCompany.name.toUpperCase()}`}
+          </span>
+          <span>0{activeIndex + 1} / 06 MARCAS · RELACIONES POR CONFIRMAR</span>
         </div>
 
-        <div className="experience-bottom-row">
-          <nav className="experience-filters" aria-label="Filtrar empresas por sector">
-            {filters.map(({ id, label, icon: Icon }) => (
-              <button
-                key={id}
-                type="button"
-                className={filter === id ? "is-active" : ""}
-                onClick={() => selectFilter(id)}
-                aria-pressed={filter === id}
-              >
-                <Icon size={17} strokeWidth={2} /><span>{label}</span>
-              </button>
-            ))}
-          </nav>
-        </div>
+        <p className="experience-disclaimer">
+          Logotipos de las marcas Volkswagen, Audi, Autotek, FFT, HCB y RS Automation. Las relaciones comerciales o de capacitación con PROCICATS5 están pendientes de confirmación.
+        </p>
 
-        <p className="experience-disclaimer">Los logotipos y sectores se muestran como referencias. Las relaciones comerciales o de capacitación con PROCICATS5 están pendientes de confirmación.</p>
       </div>
     </section>
   );

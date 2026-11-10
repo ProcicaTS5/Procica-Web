@@ -177,16 +177,6 @@ export function HomeClient({ courses }: { courses: Course[] }) {
           </div>
         </section>
 
-        {/* CARRUSEL DE EMPRESAS */}
-        <div className="experience-band">
-          <ExperienceSection />
-          <div className="container home-section-link">
-            <Link className="text-link" href="/experiencia">
-              Ver galería y proyectos por empresa <ArrowRight size={18} />
-            </Link>
-          </div>
-        </div>
-
         {/* CURSOS MÁS SOLICITADOS */}
         <section className="section container" id="cursos">
           <div className="section-heading">
@@ -240,6 +230,16 @@ export function HomeClient({ courses }: { courses: Course[] }) {
             Ver catálogo completo y paquetes <ArrowRight size={18} />
           </Link>
         </section>
+
+        {/* CARRUSEL DE EMPRESAS */}
+        <div className="experience-band">
+          <ExperienceSection />
+          <div className="container home-section-link">
+            <Link className="text-link" href="/experiencia">
+              Ver galería y proyectos por empresa <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
 
         {/* ETIQUETA ESCUELA */}
         <section className="school-section" id="escuela">

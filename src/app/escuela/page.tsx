@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import {
   GraduationCap,
   HardHat,
@@ -7,10 +8,13 @@ import {
   Zap,
   ShieldCheck,
   ArrowUpRight,
+  ArrowRight,
   MapPin,
   Clock,
   Phone,
+  Mail,
   CheckCircle2,
+  Sparkles,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -63,27 +67,29 @@ export default function EscuelaPage() {
           <span>Nuestra Escuela</span>
         </div>
 
-        {/* Hero Grid */}
+        {/* Hero Grid con Mascota Escolar */}
         <div className="school-grid" style={{ marginBottom: "80px" }}>
           <div>
-            <p className="eyebrow light">UN NUEVO ESPACIO PARA CRECER</p>
-            <h1 style={{ fontSize: "clamp(36px, 4vw, 54px)", fontWeight: "800", lineHeight: "1.15", letterSpacing: "-1.5px" }}>
+            <p className="eyebrow light">
+              <span /> UN NUEVO ESPACIO PARA CRECER
+            </p>
+            <h1 className="page-hero-title">
               El conocimiento
               <br />
               también necesita
               <br />
               <em>un lugar.</em>
             </h1>
-            <p style={{ fontSize: "14px", lineHeight: "1.9", color: "#dbe5ff", marginBlock: "24px" }}>
+            <p className="page-hero-lead" style={{ marginBlock: "20px 28px" }}>
               Estamos preparando el siguiente capítulo: una escuela técnica
               presencial diseñada desde cero para conectar el aprendizaje teórico
               con la práctica intensiva en talleres y simuladores industriales.
             </p>
-            <a href="#registro" className="button button-white">
-              Quiero saber más de la apertura <ArrowUpRight size={18} />
+            <a href="#ubicacion" className="button button-white">
+              Conocer ubicación y apertura <ArrowUpRight size={18} />
             </a>
-            <small style={{ display: "block", fontSize: "9px", color: "#ccd9fb", marginTop: "16px" }}>
-              Ubicación, instalaciones y fecha de apertura por confirmar.
+            <small style={{ display: "block", fontSize: "11px", color: "#94a3b8", marginTop: "16px" }}>
+              Instalaciones homologadas con acreditación oficial STPS.
             </small>
           </div>
 
@@ -96,6 +102,14 @@ export default function EscuelaPage() {
                 backgroundImage: `url(${photo("photo-1524178232363-1fb2b075b655")})`,
               }}
             />
+            <Image
+              className="school-mascot"
+              src="/images/mascots/beaver-school-uniform.png"
+              alt="Castor PROCICA con uniforme escolar presentando el aula"
+              width={555}
+              height={658}
+              priority
+            />
             <div className="school-stamp">
               <GraduationCap size={32} />
               <strong>
@@ -106,171 +120,132 @@ export default function EscuelaPage() {
                 Avanzar.
               </strong>
             </div>
-            <span className="school-photo-note">Imagen de referencia</span>
+            <span className="school-photo-note">Sede industrial propia</span>
           </div>
         </div>
 
         {/* Instalaciones Proyectadas */}
-        <div style={{ marginBottom: "80px" }}>
-          <div style={{ textAlign: "center", maxWidth: "600px", margin: "0 auto 45px" }}>
-            <p className="eyebrow">INFRAESTRUCTURA DE VANGUARDIA</p>
-            <h2 style={{ fontSize: "28px", fontWeight: "800", letterSpacing: "-0.8px" }}>
-              Instalaciones diseñadas para la práctica real.
-            </h2>
-            <p style={{ color: "var(--muted)", fontSize: "14px", marginTop: "8px" }}>
+        <section style={{ marginBottom: "80px" }}>
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">INFRAESTRUCTURA DE VANGUARDIA</p>
+              <h2>
+                Instalaciones diseñadas
+                <br />
+                <span>para la práctica real.</span>
+              </h2>
+            </div>
+            <p>
               La teoría cobra sentido cuando el participante opera el equipo con sus
               propias manos en un ambiente controlado y seguro.
             </p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "24px",
-            }}
-          >
+          <div className="industrial-cards-grid">
             {facilities.map((fac) => {
               const IconComp = fac.icon;
               return (
-                <div
-                  key={fac.title}
-                  style={{
-                    background: "rgba(13, 22, 40, 0.75)",
-                    border: "1px solid var(--line)",
-                    borderRadius: "8px",
-                    padding: "32px 26px",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "14px",
-                  }}
-                  className="area-card"
-                >
-                  <div
-                    style={{
-                      background: "rgba(43,92,219,0.15)",
-                      color: "var(--blue)",
-                      width: "48px",
-                      height: "48px",
-                      borderRadius: "8px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
+                <div key={fac.title} className="industrial-card">
+                  <div className="industrial-card-icon">
                     <IconComp size={24} />
                   </div>
-                  <h3 style={{ fontSize: "18px", fontWeight: "800", color: "#ffffff" }}>
-                    {fac.title}
-                  </h3>
-                  <p style={{ fontSize: "13px", color: "var(--muted)", lineHeight: "1.8" }}>
-                    {fac.desc}
-                  </p>
+                  <h3 className="industrial-card-title">{fac.title}</h3>
+                  <p className="industrial-card-text">{fac.desc}</p>
                 </div>
               );
             })}
           </div>
-        </div>
+        </section>
 
-        {/* Modelo Educativo */}
-        <div
-          style={{
-            background: "rgba(12, 20, 36, 0.7)",
-            border: "1px solid var(--line)",
-            borderRadius: "8px",
-            padding: "40px",
-            marginBottom: "80px",
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: "36px",
-            alignItems: "center",
-          }}
-        >
+        {/* Modelo Educativo Vivencial */}
+        <section className="industrial-feature-card">
           <div>
-            <span
-              style={{
-                fontSize: "10px",
-                fontWeight: "800",
-                letterSpacing: "1.5px",
-                color: "var(--orange)",
-                textTransform: "uppercase",
-              }}
-            >
-              MODELO VIVENCIAL
+            <span className="industrial-feature-badge">
+              <Sparkles size={14} /> MODELO VIVENCIAL
             </span>
-            <h2 style={{ fontSize: "24px", fontWeight: "800", color: "#ffffff", marginTop: "8px" }}>
+            <h2 className="industrial-feature-title">
               80% práctica en simulador · 20% fundamentación técnica
             </h2>
-            <p style={{ fontSize: "13px", color: "var(--muted)", lineHeight: "1.8", marginTop: "12px" }}>
+            <p className="industrial-feature-text">
               Nuestras sesiones presenciales permiten al operador equivocarse y corregir
               en el simulador, no en la planta ni en una situación de emergencia real.
             </p>
           </div>
 
-          <div style={{ display: "grid", gap: "14px" }}>
-            <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+          <div className="check-list" style={{ gap: "16px" }}>
+            <span style={{ fontSize: "14px", color: "#f1f5f9" }}>
               <CheckCircle2 color="#22c55e" size={20} />
-              <span style={{ fontSize: "13px", color: "#f1f5f9" }}>
-                Grupos reducidos para garantizar atención personalizada
-              </span>
-            </div>
-            <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+              Grupos reducidos para garantizar atención personalizada
+            </span>
+            <span style={{ fontSize: "14px", color: "#f1f5f9" }}>
               <CheckCircle2 color="#22c55e" size={20} />
-              <span style={{ fontSize: "13px", color: "#f1f5f9" }}>
-                Equipo de protección personal (EPP) homologado incluido
-              </span>
-            </div>
-            <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+              Equipo de protección personal (EPP) homologado incluido
+            </span>
+            <span style={{ fontSize: "14px", color: "#f1f5f9" }}>
               <CheckCircle2 color="#22c55e" size={20} />
-              <span style={{ fontSize: "13px", color: "#f1f5f9" }}>
-                Constancias con valor curricular y formato DC-3 STPS
-              </span>
-            </div>
+              Constancias con valor curricular y formato DC-3 STPS
+            </span>
           </div>
-        </div>
+        </section>
 
-        {/* Ubicación y mapa */}
-        <section className="school-location" id="ubicacion">
+        {/* Ubicación y mapa con Señalética Industrial */}
+        <section className="school-location" id="ubicacion" style={{ marginBottom: "80px" }}>
           <div className="school-location-info">
-            <p className="eyebrow">UBICACIÓN</p>
+            <p className="eyebrow">UBICACIÓN & SEDE</p>
             <h2>
               ¿Dónde
               <br />
               <span>encontrarnos?</span>
             </h2>
-            <div className="contact-row">
-              <MapPin />
-              <span>
-                <small>DIRECCIÓN</small>
-                {school.address}
-                <br />
-                {school.city}
-              </span>
-            </div>
-            <div className="contact-row">
-              <Clock />
-              <span>
-                <small>HORARIO</small>
-                {school.schedule}
-              </span>
-            </div>
-            <a className="contact-row" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
-              <Phone />
-              <span>
-                <small>WHATSAPP</small>
-                {contact.whatsappLabel}
-              </span>
-              <ArrowUpRight />
-            </a>
-            <div className="school-location-actions">
-              <a className="button button-small" href={mapLinkUrl(school.mapQuery)} target="_blank" rel="noreferrer">
-                Cómo llegar <ArrowUpRight size={16} />
+            <p style={{ color: "var(--muted)", fontSize: "14px", marginBottom: "20px" }}>
+              Visítanos para conocer nuestras aulas y simuladores técnicos.
+            </p>
+
+            <div className="home-cta-contact-list" style={{ width: "100%", marginBottom: "24px" }}>
+              <a href={mapLinkUrl(school.mapQuery)} target="_blank" rel="noreferrer">
+                <span className="home-cta-sign home-cta-sign--location">
+                  <MapPin aria-hidden="true" />
+                </span>
+                <span>
+                  <small>DIRECCIÓN</small>
+                  {school.address}, {school.city}
+                </span>
+                <ArrowUpRight aria-hidden="true" />
               </a>
-              <Link className="text-link" href="/contacto">
-                Pedir informes <ArrowUpRight size={16} />
+
+              <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
+                <span className="home-cta-sign home-cta-sign--whatsapp">
+                  <Phone aria-hidden="true" />
+                </span>
+                <span>
+                  <small>WHATSAPP</small>
+                  {contact.whatsappLabel}
+                </span>
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+
+              <a href={`mailto:${contact.email}`}>
+                <span className="home-cta-sign home-cta-sign--email">
+                  <Mail aria-hidden="true" />
+                </span>
+                <span>
+                  <small>HORARIO DE ATENCIÓN</small>
+                  {school.schedule}
+                </span>
+                <Clock aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="school-location-actions">
+              <a className="button" href={mapLinkUrl(school.mapQuery)} target="_blank" rel="noreferrer">
+                Abrir en Google Maps <ArrowUpRight size={16} />
+              </a>
+              <Link className="button button-outline" href="/contacto">
+                Solicitar visita <ArrowRight size={16} />
               </Link>
             </div>
           </div>
+
           <div className="school-map">
             <iframe
               title={`Mapa de ubicación de ${school.name}`}
@@ -281,10 +256,38 @@ export default function EscuelaPage() {
             />
           </div>
         </section>
+
+        {/* CTA Contacto Estilo Home */}
+        <section className="home-cta-band" style={{ borderRadius: "12px", overflow: "hidden" }}>
+          <div className="section container home-cta">
+            <div className="home-cta-copy">
+              <p className="eyebrow">FORMA PARTE DE LA ESCUELA</p>
+              <h2>
+                ¿Listo para vivir la
+                <br />
+                <span>experiencia presencial?</span>
+              </h2>
+              <p className="home-cta-lead">
+                Pregunta por los próximos inicios de curso y calendarios de grupos abiertos.
+              </p>
+            </div>
+            <div className="home-cta-panel">
+              <Link className="button" href="/contacto">
+                Inscribirme o pedir informes <ArrowUpRight size={18} />
+              </Link>
+              <div className="home-cta-contact-list" role="group" aria-label="Información de contacto">
+                <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
+                  <span className="home-cta-sign home-cta-sign--whatsapp"><Phone aria-hidden="true" /></span>
+                  <span><small>WHATSAPP DIRECTO</small>{contact.whatsappLabel}</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       <SiteFooter />
     </>
   );
 }
-
