@@ -28,8 +28,8 @@ export function SiteFooter() {
         </span>
         <div style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
           <Link href="/nosotros">Nosotros</Link>
-          <Link href="/experiencia">Experiencia</Link>
           <Link href="/cursos">Capacitaciones</Link>
+          <Link href="/experiencia">Experiencia</Link>
           <Link href="/centro-evaluador">Centro Evaluador</Link>
           <Link href="/escuela">Nuestra Escuela</Link>
           <Link href="/contacto">Contacto</Link>
