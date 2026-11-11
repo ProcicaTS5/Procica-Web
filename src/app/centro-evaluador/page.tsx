@@ -2,16 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  Award,
   CheckCircle2,
-  ShieldCheck,
-  GraduationCap,
   ArrowUpRight,
   Phone,
   Mail,
-  Zap,
-  HardHat,
-  Flame,
   BadgeCheck,
   Sparkles,
 } from "lucide-react";
@@ -27,72 +21,21 @@ export const metadata: Metadata = {
   alternates: { canonical: canonical("/centro-evaluador") },
 };
 
-const standards = [
-  {
-    code: "EC0217.01",
-    title: "Impartición de cursos de formación del capital humano",
-    category: "Formación de Instructores",
-    icon: GraduationCap,
-    desc: "Certifica a instructores internos y capacitadores en la planeación, conducción y evaluación de sesiones de aprendizaje de alto impacto.",
-    duration: "Diagnóstico + 16 hrs de alineación",
-  },
-  {
-    code: "EC0680",
-    title: "Supervisión de seguridad industrial en centros de trabajo",
-    category: "Seguridad Industrial / EHS",
-    icon: ShieldCheck,
-    desc: "Aval de competencias para supervisores, inspectores y coordinadores responsables de vigilar el cumplimiento de la normatividad laboral.",
-    duration: "Diagnóstico + 20 hrs de alineación",
-  },
-  {
-    code: "EC0110.01",
-    title: "Seguridad en la ejecución de trabajos en alturas",
-    category: "Trabajos de Alto Riesgo",
-    icon: HardHat,
-    desc: "Evaluación rigurosa sobre selección, uso, inspección de arneses, líneas de vida y procedimientos seguros contra caídas (NOM-009-STPS).",
-    duration: "Diagnóstico + 12 hrs de alineación",
-  },
-  {
-    code: "EC0009",
-    title: "Mantenimiento electromecánico industrial con seguridad",
-    category: "Mantenimiento Técnico",
-    icon: Zap,
-    desc: "Certificación práctica para técnicos en diagnóstico de fallas, mantenimiento y aplicación estricta de protocolos de energía cero (LOTO).",
-    duration: "Diagnóstico + 24 hrs de alineación",
-  },
-  {
-    code: "EC-INC01",
-    title: "Prevención y combate de incendios en centros de trabajo",
-    category: "Protección Civil y Emergencias",
-    icon: Flame,
-    desc: "Acredita destrezas en inspección de extintores, química del fuego, respuesta ante conatos de incendio y evacuación de cuadrillas.",
-    duration: "Diagnóstico + 12 hrs de alineación",
-  },
-  {
-    code: "EC-OP02",
-    title: "Operación segura de montacargas y maquinaria pesada",
-    category: "Operación de Maquinaria",
-    icon: Award,
-    desc: "Demostración de destreza operativa, inspección preoperacional (check-list) y maniobras con carga bajo estándares de seguridad internacional.",
-    duration: "Diagnóstico + 16 hrs de alineación",
-  },
-];
-
 const steps = [
   {
     step: "01",
     title: "Evaluación Diagnóstica",
-    desc: "Prueba diagnóstica inicial sin costo para identificar el nivel actual de conocimientos y determinar si el candidato requiere alineación previa.",
+    desc: "Identificación inicial del nivel de competencias para determinar si el candidato requiere alineación previa.",
   },
   {
     step: "02",
     title: "Alineación al Estándar",
-    desc: "Taller de preparación enfocado 100% en los criterios, reactivos y evidencias requeridas por el estándar de competencia.",
+    desc: "Preparación técnica enfocada en los criterios, reactivos y evidencias requeridas por el estándar de competencia.",
   },
   {
     step: "03",
     title: "Jornada de Evaluación",
-    desc: "Aplicación de instrumentos de evaluación en situaciones reales o simuladas en campo: prueba teórica, desempeño práctico y producto documental.",
+    desc: "Aplicación de instrumentos de evaluación en situaciones reales o simuladas: prueba teórica, desempeño práctico y producto documental.",
   },
   {
     step: "04",
@@ -156,7 +99,7 @@ export default function CentroEvaluadorPage() {
               </span>
               <span style={{ fontSize: "13.5px", color: "#f1f5f9" }}>
                 <CheckCircle2 color="#22c55e" size={18} />
-                Cumplimiento de auditorías IATF 16949, ISO 45001 y STPS
+                Cumplimiento con normativas laborales y estándares industriales
               </span>
               <span style={{ fontSize: "13.5px", color: "#f1f5f9" }}>
                 <CheckCircle2 color="#22c55e" size={18} />
@@ -181,91 +124,17 @@ export default function CentroEvaluadorPage() {
           </div>
         </section>
 
-        {/* Estándares de Competencia Grid */}
+        {/* Estándares de Competencia */}
         <section style={{ marginBottom: "70px" }}>
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">PORTAFOLIO DE EVALUACIÓN</p>
-              <h2>
-                Estándares de Competencia
-                <br />
-                <span>destacados.</span>
-              </h2>
-            </div>
+          <div className="section-heading-centered" style={{ maxWidth: "780px" }}>
+            <p className="eyebrow">PORTAFOLIO DE EVALUACIÓN</p>
+            <h2>
+              Estándares de <span>Competencia.</span>
+            </h2>
             <p>
-              Contamos con esquemas de evaluación en seguridad industrial,
-              mantenimiento técnico y formación de instructores:
+              Catálogo de estándares en proceso de integración oficial.
+              Ponte en contacto con nuestro equipo para consultar los esquemas y sectores disponibles para evaluación.
             </p>
-          </div>
-
-          <div className="industrial-cards-grid">
-            {standards.map((std) => {
-              const IconComp = std.icon;
-              return (
-                <article key={std.code} className="industrial-card">
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        fontWeight: "900",
-                        color: "var(--blue, #1d72fe)",
-                        letterSpacing: "1px",
-                      }}
-                    >
-                      {std.code}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: "10px",
-                        fontWeight: "700",
-                        background: "rgba(255, 255, 255, 0.06)",
-                        padding: "3px 10px",
-                        borderRadius: "999px",
-                        color: "#94a3b8",
-                      }}
-                    >
-                      {std.category}
-                    </span>
-                  </div>
-
-                  <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
-                    <div className="industrial-card-icon">
-                      <IconComp size={24} />
-                    </div>
-                    <h3 className="industrial-card-title">{std.title}</h3>
-                  </div>
-
-                  <p className="industrial-card-text">{std.desc}</p>
-
-                  <div
-                    style={{
-                      borderTop: "1px solid rgba(255, 255, 255, 0.08)",
-                      paddingTop: "14px",
-                      marginTop: "auto",
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      fontSize: "11px",
-                      color: "#94a3b8",
-                    }}
-                  >
-                    <span>{std.duration}</span>
-                    <a
-                      href="#contacto"
-                      style={{
-                        color: "var(--blue, #1d72fe)",
-                        fontWeight: "700",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "4px",
-                      }}
-                    >
-                      Pedir temario <ArrowUpRight size={14} />
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
           </div>
         </section>
 
@@ -309,13 +178,13 @@ export default function CentroEvaluadorPage() {
               </h2>
               <p className="home-cta-lead">
                 Ponte en contacto con nuestro equipo de evaluadores para resolver dudas,
-                solicitar diagnósticos sin costo o armar un plan de certificación empresarial.
+                solicitar información de evaluación o coordinar un plan para tu empresa.
               </p>
             </div>
 
             <div className="home-cta-panel">
               <Link className="button" href="/contacto">
-                <Sparkles size={18} /> Solicitar diagnóstico sin costo <ArrowUpRight size={18} />
+                <Sparkles size={18} /> Solicitar información de evaluación <ArrowUpRight size={18} />
               </Link>
 
               <div className="home-cta-contact-list" role="group" aria-label="Información de contacto">
