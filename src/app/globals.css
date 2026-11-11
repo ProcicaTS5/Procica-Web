@@ -3322,6 +3322,107 @@ main.section {
   margin-top: 2px;
 }
 
+/* =========================================================
+   Nosotros: Página con secciones de fondo alternado y atmósfera industrial
+   ========================================================= */
+.nosotros-page {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.nosotros-container {
+  max-width: min(1540px, 94vw);
+  margin: 0 auto;
+  padding-inline: clamp(16px, 3.5vw, 36px);
+}
+
+.nosotros-section {
+  width: 100%;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+
+.nosotros-section[id] {
+  scroll-margin-top: 85px;
+}
+
+/* Sección 1: Hero con fondo blanco limpio (estilo sección blanca del HOME) */
+.nosotros-section--hero {
+  background: #ffffff;
+  color: #090e1a;
+  padding: 0;
+  border-bottom: 1px solid #cbd5e1;
+  position: relative;
+}
+
+.nosotros-section--hero .breadcrumbs {
+  color: #64748b;
+}
+.nosotros-section--hero .breadcrumbs a {
+  color: #475569;
+}
+.nosotros-section--hero .breadcrumbs a:hover {
+  color: #103bbb;
+}
+.nosotros-section--hero .breadcrumbs span:last-child {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.nosotros-section--hero .nosotros-hero-photo-frame {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.06);
+  background: #f1f5f9;
+}
+
+/* Sección 2: Escudo con iluminación difuminada única y exclusivamente en el borde inferior */
+.nosotros-section--shield {
+  background: #080e1b;
+  position: relative;
+  padding: clamp(65px, 7vw, 95px) 0;
+  border-bottom: 2px solid var(--shield-glow-color, #1d72fe);
+  box-shadow: 0 6px 28px -2px var(--shield-glow-rgba, rgba(29, 114, 254, 0.45));
+  transition: border-color 0.6s ease, box-shadow 0.6s ease;
+  overflow: hidden;
+}
+
+.shield-bottom-glow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: linear-gradient(
+    0deg,
+    var(--shield-glow-rgba, rgba(29, 114, 254, 0.45)) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+  transition: background 0.6s ease;
+  z-index: 1;
+}
+
+/* Sección 3: Historia (Fondo Carbón / Pizarra Industrial) */
+.nosotros-section--history {
+  background: #0c1524;
+  padding: clamp(70px, 7.5vw, 100px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Sección 4: Equipo (Fondo Navy Profundo de Taller) */
+.nosotros-section--team {
+  background: #080f1d;
+  padding: clamp(70px, 7.5vw, 100px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Sección 5: CTA Final */
+.nosotros-section--cta {
+  background: #050a14;
+  padding: clamp(60px, 6vw, 90px) 0 clamp(75px, 8vw, 110px);
+  border-bottom: none;
+}
+
 /* Nosotros: Timeline & Methodology & Sections */
 .nos-block {
   border-top: 1px solid var(--line);

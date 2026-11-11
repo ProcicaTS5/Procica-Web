@@ -33,10 +33,19 @@ export type BrandColor = keyof typeof brandColors;
 const CYCLE_ORDER: BrandColor[] = ["azul", "rojo", "naranja"];
 const CYCLE_INTERVAL_MS = 3800;
 
-export function InteractiveBrandMark() {
+export function InteractiveBrandMark({
+  onColorChange,
+}: {
+  onColorChange?: (color: BrandColor) => void;
+} = {}) {
   const [selected, setSelected] = useState<BrandColor>("azul");
   const [isPaused, setIsPaused] = useState(false);
   const pauseTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Notificar cambio de color activo al contenedor padre
+  useEffect(() => {
+    onColorChange?.(selected);
+  }, [selected, onColorChange]);
 
   // Bucle automático en sentido del reloj (Azul -> Rojo -> Naranja -> Azul...)
   useEffect(() => {
