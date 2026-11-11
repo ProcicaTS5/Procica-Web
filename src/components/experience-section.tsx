@@ -6,32 +6,32 @@ import Image from "next/image";
 const companies = [
   {
     name: "Volkswagen",
-    image: "/images/companies/volkswagen.jpg",
+    image: "/images/companies/volkswagen.webp",
     sector: "Sector Automotriz · Planta Puebla",
   },
   {
     name: "Audi",
-    image: "/images/companies/audi.jpg",
+    image: "/images/companies/audi.webp",
     sector: "Automotriz Premium · Planta San José Chiapa",
   },
   {
     name: "Autotek",
-    image: "/images/companies/autotek.jpg",
+    image: "/images/companies/autotek.webp",
     sector: "Autopartes y Estampado Industrial",
   },
   {
     name: "FFT México",
-    image: "/images/companies/fft.jpg",
+    image: "/images/companies/fft.webp",
     sector: "Líneas de Producción y Robótica",
   },
   {
     name: "HCB Integración Industrial",
-    image: "/images/companies/hcb.jpg",
+    image: "/images/companies/hcb.webp",
     sector: "Integración Industrial y Automatización",
   },
   {
     name: "RS Automation México",
-    image: "/images/companies/rs-automation.jpg",
+    image: "/images/companies/rs-automation.webp",
     sector: "Robótica y Celdas de Automatización",
   },
 ];

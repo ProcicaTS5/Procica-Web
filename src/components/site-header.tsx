@@ -2,28 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { ShieldMark } from "./shield-mark";
 
 const NAV_ITEMS = [
   { label: "Nosotros", href: "/nosotros" },
-  { label: "Experiencia", href: "/experiencia" },
   { label: "Capacitaciones", href: "/cursos" },
+  { label: "Experiencia", href: "/experiencia" },
   { label: "Centro Evaluador", href: "/centro-evaluador" },
   { label: "Nuestra Escuela", href: "/escuela" },
 ];
 
 export function SiteHeader() {
   const [menu, setMenu] = useState(false);
-  const pathname = usePathname();
-
-  const isActive = (href: string) => {
-    if (href === "/cursos") {
-      return pathname.startsWith("/cursos");
-    }
-    return pathname === href;
-  };
 
   return (
     <header className="header">
@@ -46,19 +37,15 @@ export function SiteHeader() {
           className={menu ? "nav-links open" : "nav-links"}
           aria-label="Navegación principal"
         >
-          {NAV_ITEMS.map((item) => {
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={active ? "is-active" : undefined}
-                onClick={() => setMenu(false)}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setMenu(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
           <div className="mobile-cta-wrapper">
             <Link
               className="header-cta"

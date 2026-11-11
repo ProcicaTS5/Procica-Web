@@ -1,19 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRight,
-  CheckCircle2,
-  ShieldAlert,
-  Wrench,
-  FileCheck2,
-  HeartHandshake,
-  Award,
-  TrendingUp,
-  Clock,
-  Layers,
-  Sparkles,
-  BadgeCheck,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { InteractiveBrandMark } from "@/components/interactive-brand-mark";
@@ -26,60 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: canonical("/nosotros") },
 };
 
-// 1. Servicios extraídos del catálogo oficial de PROCICA TS5
-const SERVICES = [
-  {
-    icon: ShieldAlert,
-    title: "Capacitación en Seguridad Industrial",
-    desc: "Cursos especializados en manejo seguro de maquinaria, uso riguroso de equipo de protección personal (EPP), prevención proactiva de accidentes y protocolos de respuesta ante emergencias en planta.",
-  },
-  {
-    icon: Wrench,
-    title: "Formación Técnica Especializada",
-    desc: "Programas dirigidos a operadores, técnicos y supervisores en áreas como mantenimiento industrial, soldadura, electricidad, operación de extintores y combate de incendios.",
-  },
-  {
-    icon: FileCheck2,
-    title: "Talleres y Seminarios de Normatividad",
-    desc: "Actualización continua sobre normativas nacionales aplicables a la industria, incluyendo las normas NOM-STPS, ASEA, SCT, SEMARNAT y regulaciones ambientales y de seguridad.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Dinámicas de Reflexión",
-    desc: "Actividades vivenciales diseñadas para que el colaborador reflexione en su propia seguridad, fortaleciendo el trabajo en equipo, la autoprotección y la cultura laboral preventiva.",
-  },
-];
-
-// 2. Ventajas competitivas de capacitarse con PROCICA TS5
-const ADVANTAGES = [
-  {
-    icon: Layers,
-    title: "Diseño de programas personalizados",
-    text: "Estructuramos cada plan de capacitación de acuerdo con las operaciones particulares y la matriz de riesgos de tu empresa.",
-  },
-  {
-    icon: Clock,
-    title: "Modalidades flexibles",
-    text: "Cursos impartidos directamente en tus instalaciones (en planta), en línea o bajo esquemas mixtos adaptados a tus turnos.",
-  },
-  {
-    icon: Sparkles,
-    title: "Material didáctico actualizado",
-    text: "Contenidos prácticos y material gráfico adaptado a los estándares de la industria moderna y los tecnicismos de tu sector.",
-  },
-  {
-    icon: Award,
-    title: "Constancias y certificados oficiales STPS",
-    text: "Emisión de constancias de competencias laborales DC-3 con validez oficial ante la Secretaría del Trabajo y Previsión Social.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Mejora en indicadores clave",
-    text: "Resultados tangibles: reducción de accidentes, cumplimiento normativo en auditorías y profesionalización técnica del personal.",
-  },
-];
-
-// 3. Hitos de la historia institucional
+// 1. Hitos de la historia institucional
 const HISTORY = [
   {
     year: "Inicios",
@@ -135,7 +69,7 @@ export default function NosotrosPage() {
   return (
     <>
       <SiteHeader />
-      <main className="container section">
+      <main className="container section nosotros-main">
         {/* Breadcrumbs */}
         <div className="breadcrumbs">
           <Link href="/">Inicio</Link>
@@ -146,83 +80,54 @@ export default function NosotrosPage() {
         {/* ========================================================= */}
         {/* SECCIÓN 1: QUIÉNES SOMOS */}
         {/* ========================================================= */}
-        <section id="quienes-somos" className="nos-block" style={{ borderTop: "none", paddingTop: 0 }}>
-          <div className="section-heading-centered">
-            <h1 className="catalog-title">
-              ¿Quiénes <span>somos?</span>
-            </h1>
-            <p style={{ maxWidth: "780px", margin: "16px auto 0", fontSize: "16px", lineHeight: "1.75" }}>
-              Somos una empresa dedicada a brindar servicios integrales de capacitación
-              industrial, diseñados para elevar la productividad, la seguridad y la
-              competitividad de tu organización. Contamos con un equipo de instructores
-              certificados y amplia experiencia en diferentes ramas industriales, lo que nos
-              permite ofrecer soluciones a la medida de las necesidades de tu empresa.
-            </p>
-          </div>
+        <section id="quienes-somos" className="nosotros-hero">
+          <div className="nosotros-sign-column">
+            <div className="nosotros-safety-sign">
+              {/* Remaches metálicos en las 4 esquinas */}
+              <div className="sign-rivet sign-rivet-tl" aria-hidden="true" />
+              <div className="sign-rivet sign-rivet-tr" aria-hidden="true" />
+              <div className="sign-rivet sign-rivet-bl" aria-hidden="true" />
+              <div className="sign-rivet sign-rivet-br" aria-hidden="true" />
 
-          {/* Tarjeta de Manifiesto Estratégico y Respaldo STPS (del PDF) */}
-          <div className="about-manifesto-card">
-            <div>
-              <span className="about-manifesto-badge">
-                <BadgeCheck size={16} /> Filosofía PROCICATS5
-              </span>
-              <p className="about-manifesto-quote">
-                “Entendemos que la capacitación es una <strong>inversión estratégica y NO un gasto innecesario</strong>.
-                Nos comprometemos a ofrecerte un servicio profesional, puntual y alineado a los
-                retos de la industria actual, asegurando que tus colaboradores cuenten con las
-                herramientas necesarias para desempeñar sus labores de manera eficiente y segura.”
-              </p>
-            </div>
-
-            <div className="about-manifesto-stps">
-              <div className="stps-number">
-                110<span>+</span>
+              {/* Cabecera técnica de señalización */}
+              <div className="sign-header-bar">
+                <div className="sign-hazard-stripes" aria-hidden="true" />
+                <div className="sign-header-content">
+                  <span className="sign-header-icon" aria-hidden="true">⚠</span>
+                  <span className="sign-header-tag">NORMA NOM-STPS // INFORMACIÓN INSTITUCIONAL</span>
+                </div>
+                <div className="sign-hazard-stripes" aria-hidden="true" />
               </div>
-              <span className="stps-label">Cursos Registrados</span>
-              <span className="stps-caption">Ante la Secretaría del Trabajo (STPS)</span>
+
+              {/* Contenido */}
+              <div className="sign-body">
+                <h1 className="nosotros-title">
+                  ¿Quiénes <span>somos?</span>
+                </h1>
+                <p className="nosotros-lead-text">
+                  Somos una empresa dedicada a brindar servicios integrales de capacitación
+                  industrial, diseñados para elevar la productividad, la seguridad y la
+                  competitividad de tu organización. Contamos con un equipo de instructores
+                  certificados y amplia experiencia en diferentes ramas industriales, lo que nos
+                  permite ofrecer soluciones a la medida de las necesidades de tu empresa.
+                </p>
+              </div>
+            </div>
+
+            {/* Tubo de soporte estructural que nace de la línea divisoria */}
+            <div className="sign-pole-assembly" aria-hidden="true">
+              <div className="sign-pole-bracket" />
+              <div className="sign-pole-tube" />
             </div>
           </div>
 
-          {/* Servicios Integrales (de la pág. 2 del PDF) */}
-          <div style={{ marginTop: "40px" }}>
-            <div className="section-heading-centered">
-              <p className="eyebrow">NUESTRA OFERTA DE VALOR</p>
-              <h2>
-                Nuestros <span>servicios.</span>
-              </h2>
-              <p>Soluciones técnicas y formativas con aplicación real en planta.</p>
-            </div>
-
-            <div className="about-services-grid">
-              {SERVICES.map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="about-service-card">
-                  <div className="about-service-icon">
-                    <Icon size={24} />
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Ventajas de Capacitarte con Nosotros (de la pág. 2 del PDF) */}
-          <div className="about-advantages-wrapper">
-            <div className="about-advantages-header">
-              <p className="eyebrow">DIFERENCIAL PROCICATS5</p>
-              <h3>Ventajas de capacitarte con nosotros</h3>
-            </div>
-
-            <div className="about-advantages-grid">
-              {ADVANTAGES.map(({ icon: Icon, title, text }) => (
-                <div key={title} className="about-advantage-item">
-                  <Icon size={20} />
-                  <div>
-                    <strong>{title}</strong>
-                    <p>{text}</p>
-                  </div>
-                </div>
-              ))}
+          <div className="nosotros-hero-photo-wrapper">
+            <div className="nosotros-hero-photo-frame">
+              <img
+                src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85"
+                alt="Capacitación y formación técnica en planta industrial PROCICATS5"
+                className="nosotros-hero-photo"
+              />
             </div>
           </div>
         </section>
@@ -232,11 +137,9 @@ export default function NosotrosPage() {
         {/* ========================================================= */}
         <section id="escudo" className="nos-block">
           <div className="section-heading-centered">
-            <p className="eyebrow">MISIÓN · VISIÓN · VALORES</p>
             <h2>
               El significado de <span>nuestro escudo.</span>
             </h2>
-            <p>Haz clic en cada color del escudo para conocer el pilar institucional que representa.</p>
           </div>
 
           <InteractiveBrandMark />

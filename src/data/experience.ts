@@ -81,19 +81,19 @@ export type CompanyWork = {
 export const companyWork: CompanyWork[] = [
   {
     name: "Volkswagen",
-    logo: "/images/companies/volkswagen.jpg",
+    logo: "/images/companies/volkswagen.webp",
     sector: "Sector automotriz",
     work: ["Trabajo en alturas", "Espacios confinados", "Primeros auxilios"],
   },
   {
     name: "Audi",
-    logo: "/images/companies/audi.svg",
+    logo: "/images/companies/audi.webp",
     sector: "Automotriz premium",
     work: ["Combate de incendios", "Brigadas de emergencia"],
   },
   {
     name: "Autotek",
-    logo: "/images/companies/autotek.jpg",
+    logo: "/images/companies/autotek.webp",
     sector: "Autopartes y estampado",
     work: ["Mantenimiento eléctrico", "Bloqueo y etiquetado (LOTO)"],
   },
@@ -105,13 +105,13 @@ export const companyWork: CompanyWork[] = [
   },
   {
     name: "HCB Integración Industrial",
-    logo: "/images/companies/hcb.jpg",
+    logo: "/images/companies/hcb.webp",
     sector: "Integración industrial",
     work: ["Normatividad laboral", "Comisiones de seguridad e higiene"],
   },
   {
     name: "RS Automation México",
-    logo: "/images/companies/rs-automation.jpg",
+    logo: "/images/companies/rs-automation.webp",
     sector: "Robótica y automatización",
     work: ["Seguridad en celdas robotizadas", "Riesgo eléctrico"],
   },
