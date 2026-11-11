@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { ExperienceSection } from "@/components/experience-section";
 import { HeroMascotStage } from "@/components/hero-mascot-stage";
+import { FloatingSafetySigns } from "@/components/floating-safety-signs";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { contact, school } from "@/lib/contact";
@@ -284,40 +285,8 @@ export function HomeClient({ courses }: { courses: Course[] }) {
             </div>
           </section>
 
-          {/* Columna dinámica de seguridad en el espacio derecho */}
-          <aside className="school-safety-column" aria-label="Elementos de seguridad industrial">
-            {/* Baliza estroboscópica de precaución */}
-            <div className="school-safety-beacon" title="Zona técnica de capacitación">
-              <div className="beacon-housing">
-                <div className="beacon-dome">
-                  <span className="beacon-glare" />
-                </div>
-                <div className="beacon-base" />
-              </div>
-              <span className="beacon-text">PRECAUCIÓN</span>
-            </div>
-
-            {/* Cinta vertical de precaución con chevron stripes y marquee animado */}
-            <div className="school-safety-tape" aria-hidden="true">
-              <div className="safety-tape-hazard safety-tape-hazard--top" />
-              <div className="safety-tape-track">
-                <div className="safety-tape-marquee">
-                  <span>▲ ZONA DE PRÁCTICA REAL · SEGURIDAD INDUSTRIAL · EPP OBLIGATORIO · PROCICA TS5 ▲</span>
-                  <span>▲ ZONA DE PRÁCTICA REAL · SEGURIDAD INDUSTRIAL · EPP OBLIGATORIO · PROCICA TS5 ▲</span>
-                </div>
-              </div>
-              <div className="safety-tape-hazard safety-tape-hazard--bottom" />
-            </div>
-
-            {/* Ficha técnica de seguridad */}
-            <div className="school-safety-badge">
-              <ShieldAlert className="safety-badge-icon" size={20} />
-              <div className="safety-badge-info">
-                <strong>ÁREA TÉCNICA</strong>
-                <small>NORMA STPS</small>
-              </div>
-            </div>
-          </aside>
+          {/* Señalamientos industriales flotantes en el espacio derecho */}
+          <FloatingSafetySigns />
         </div>
 
         {/* CTA CONTACTO */}

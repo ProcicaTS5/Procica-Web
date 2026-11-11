@@ -967,182 +967,312 @@ h2>span {
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
 }
 
-/* Columna dinámica de seguridad en el espacio derecho */
-.school-safety-column {
+/* Escenario de señaléticas industriales de seguridad flotantes en el espacio derecho */
+.school-safety-field {
   position: absolute;
-  right: clamp(12px, 2vw, 36px);
-  top: clamp(48px, 5.5vw, 68px);
-  bottom: clamp(70px, 8vw, 110px);
-  width: clamp(72px, 9.5vw, 130px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  z-index: 6;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: min(1240px, calc(100% - clamp(95px, 12vw, 175px)));
+  overflow: visible;
   pointer-events: none;
+  z-index: 6;
 }
 
-/* Baliza estroboscópica de precaución */
-.school-safety-beacon {
+/* Señalamiento individual flotante */
+.floating-safety-sign {
+  position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.3, 1), filter 0.32s ease;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.65));
+  will-change: transform;
 }
-.beacon-housing {
+
+.floating-safety-sign:hover,
+.floating-safety-sign:focus-visible {
+  filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.85)) brightness(1.08);
+  transform: scale(1.12) !important;
+  z-index: 30;
+}
+
+/* Placa triangular física */
+.safety-sign-plate {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: clamp(86px, 7.8vw, 116px);
+  aspect-ratio: 120 / 106;
   display: grid;
   place-items: center;
 }
-.beacon-dome {
-  position: relative;
-  width: 32px;
-  height: 28px;
-  background: radial-gradient(circle at 35% 30%, #fde047 0%, #f59e0b 60%, #b45309 100%);
-  border-radius: 16px 16px 6px 6px;
-  border: 1.5px solid #fef08a;
-  box-shadow: 0 0 16px rgba(245, 158, 11, 0.75), 0 0 32px rgba(245, 158, 11, 0.35);
-  animation: beacon-strobe 1.6s ease-in-out infinite;
-  overflow: hidden;
-}
-.beacon-glare {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, transparent 50%);
-}
-.beacon-base {
-  position: absolute;
-  bottom: 0;
-  width: 36px;
-  height: 7px;
-  background: linear-gradient(180deg, #475569, #0f172a);
-  border-radius: 2px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-.beacon-text {
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: 1.5px;
-  color: #f59e0b;
-  text-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
-}
 
-@keyframes beacon-strobe {
-  0%, 100% {
-    filter: brightness(1);
-    box-shadow: 0 0 14px rgba(245, 158, 11, 0.6);
-  }
-  50% {
-    filter: brightness(1.45);
-    box-shadow: 0 0 28px rgba(245, 158, 11, 0.95), 0 0 48px rgba(245, 158, 11, 0.5);
-  }
-}
-
-/* Cinta vertical de precaución tipo hazard */
-.school-safety-tape {
-  position: relative;
-  flex: 1;
-  width: clamp(38px, 4.2vw, 52px);
-  min-height: 200px;
-  background: #090e1a;
-  border-radius: 8px;
-  border: 1px solid rgba(245, 158, 11, 0.45);
-  box-shadow: 0 0 16px rgba(245, 158, 11, 0.15), inset 0 0 12px rgba(0, 0, 0, 0.8);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-.safety-tape-hazard {
-  height: 18px;
+.safety-plate-svg {
   width: 100%;
-  background: repeating-linear-gradient(
-    -45deg,
-    #f59e0b 0,
-    #f59e0b 6px,
-    #0f172a 6px,
-    #0f172a 12px
-  );
-  flex-shrink: 0;
-}
-.safety-tape-hazard--top {
-  border-bottom: 1px solid rgba(245, 158, 11, 0.3);
-}
-.safety-tape-hazard--bottom {
-  border-top: 1px solid rgba(245, 158, 11, 0.3);
-}
-.safety-tape-track {
-  flex: 1;
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.safety-tape-marquee {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  display: flex;
-  white-space: nowrap;
-  font-size: clamp(9px, 0.8vw, 10px);
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: #fbbf24;
-  animation: safety-tape-marquee 18s linear infinite;
-  transform: translateY(0);
-}
-.safety-tape-marquee span {
-  padding-block: 20px;
+  height: 100%;
+  display: block;
+  overflow: visible;
 }
 
-@keyframes safety-tape-marquee {
-  0% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(-50%);
-  }
+/* Colores y capas del triángulo amarillo (Precaución / Advertencia) */
+.plate-bg-yellow {
+  fill: #ffd000;
+  stroke: #eab308;
+  stroke-width: 1.2;
 }
 
-/* Ficha técnica de seguridad inferior */
-.school-safety-badge {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(245, 158, 11, 0.4);
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+.plate-border-black {
+  fill: #111827;
 }
-.safety-badge-icon {
-  color: #f59e0b;
-  flex-shrink: 0;
-  animation: safety-pulse 2s ease-in-out infinite;
+
+.plate-field-yellow {
+  fill: #ffd000;
 }
-.safety-badge-info {
+
+.plate-rivet-dark {
+  fill: #334155;
+  stroke: #94a3b8;
+  stroke-width: 0.8;
+}
+
+/* Colores y capas del triángulo blanco/rojo (Peligro crítico) */
+.plate-bg-white {
+  fill: #ffffff;
+  stroke: #cbd5e1;
+  stroke-width: 1.2;
+}
+
+.plate-border-red {
+  fill: #dc2626;
+}
+
+.plate-field-white {
+  fill: #ffffff;
+}
+
+.plate-rivet-light {
+  fill: #64748b;
+  stroke: #cbd5e1;
+  stroke-width: 0.8;
+}
+
+/* Símbolo central */
+.safety-sign-center {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.sign-symbol-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sign-symbol-lucide {
+  display: grid;
+  place-items: center;
+}
+
+/* Placa / Etiqueta informativa inferior */
+.safety-sign-tag {
   display: flex;
   flex-direction: column;
-}
-.safety-badge-info strong {
-  font-size: 8px;
-  font-weight: 800;
-  color: #f8fafc;
-  letter-spacing: 0.5px;
+  align-items: center;
+  gap: 1px;
+  padding: 3px 8px 4px;
+  border-radius: 4px;
   white-space: nowrap;
-}
-.safety-badge-info small {
-  font-size: 7px;
-  font-weight: 700;
-  color: #fbbf24;
-  letter-spacing: 0.8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  text-align: center;
 }
 
-@keyframes safety-pulse {
-  0%, 100% { transform: scale(1); opacity: 0.85; }
-  50% { transform: scale(1.12); opacity: 1; filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.8)); }
+/* Estilos de etiqueta según variante de color (Amarillo, Rojo, Azul, Verde, Naranja) */
+
+/* 1. AMARILLO (Alto Voltaje) */
+.floating-safety-sign--yellow .safety-sign-tag {
+  background: #0f172a;
+  border: 1.5px solid #f59e0b;
+  color: #ffd000;
+}
+.floating-safety-sign--yellow .safety-tag-code {
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #ffd000;
+}
+.floating-safety-sign--yellow .safety-tag-title {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  color: #ffd000;
+}
+.floating-safety-sign--yellow .safety-tag-sub {
+  font-size: 6px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+/* 2. ROJO (Combate de Incendios) */
+.floating-safety-sign--red .safety-sign-tag {
+  background: #0f172a;
+  border: 1.5px solid #ef4444;
+  color: #ffffff;
+}
+.floating-safety-sign--red .safety-tag-code {
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #fca5a5;
+}
+.floating-safety-sign--red .safety-tag-title {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+}
+.floating-safety-sign--red .safety-tag-sub {
+  font-size: 6px;
+  font-weight: 700;
+  color: #fecaca;
+}
+
+/* 3. AZUL (Casco Obligatorio / EPP) */
+.floating-safety-sign--blue .safety-sign-tag {
+  background: #0f172a;
+  border: 1.5px solid #3b82f6;
+  color: #ffffff;
+}
+.floating-safety-sign--blue .safety-tag-code {
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #93c5fd;
+}
+.floating-safety-sign--blue .safety-tag-title {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+}
+.floating-safety-sign--blue .safety-tag-sub {
+  font-size: 6px;
+  font-weight: 700;
+  color: #bfdbfe;
+}
+
+/* 4. VERDE (Primeros Auxilios / Zona Segura) */
+.floating-safety-sign--green .safety-sign-tag {
+  background: #0f172a;
+  border: 1.5px solid #22c55e;
+  color: #ffffff;
+}
+.floating-safety-sign--green .safety-tag-code {
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #86efac;
+}
+.floating-safety-sign--green .safety-tag-title {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+}
+.floating-safety-sign--green .safety-tag-sub {
+  font-size: 6px;
+  font-weight: 700;
+  color: #bbf7d0;
+}
+
+/* 5. NARANJA (Trabajo en Alturas) */
+.floating-safety-sign--orange .safety-sign-tag {
+  background: #0f172a;
+  border: 1.5px solid #ea580c;
+  color: #ffffff;
+}
+.floating-safety-sign--orange .safety-tag-code {
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #fdba74;
+}
+.floating-safety-sign--orange .safety-tag-title {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  color: #fed7aa;
+}
+.floating-safety-sign--orange .safety-tag-sub {
+  font-size: 6px;
+  font-weight: 700;
+  color: #ffedd5;
+}
+
+/* --- POSICIONAMIENTO Y ANIMACIONES DE FLOTACIÓN --- */
+
+.floating-sign--voltage {
+  top: 6%;
+  right: 18%;
+  animation: float-sign-1 6.2s ease-in-out infinite;
+}
+
+.floating-sign--fire {
+  top: 24%;
+  left: 8%;
+  animation: float-sign-2 5.5s ease-in-out infinite -1.8s;
+}
+
+.floating-sign--hardhat {
+  top: 42%;
+  right: 16%;
+  animation: float-sign-3 6.8s ease-in-out infinite -3.2s;
+}
+
+.floating-sign--firstaid {
+  bottom: 20%;
+  left: 8%;
+  animation: float-sign-4 6.0s ease-in-out infinite -2.2s;
+}
+
+.floating-sign--heights {
+  bottom: 7%;
+  right: 18%;
+  animation: float-sign-5 5.7s ease-in-out infinite -0.9s;
+}
+
+/* Keyframes de balanceo y flotación suave */
+@keyframes float-sign-1 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+@keyframes float-sign-2 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(14px) rotate(-2.2deg); }
+}
+
+@keyframes float-sign-3 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(-1.5deg); }
+}
+
+@keyframes float-sign-4 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(12px) rotate(2.4deg); }
+}
+
+@keyframes float-sign-5 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-13px) rotate(1.8deg); }
 }
 
 .school-section .school-grid {
@@ -1774,6 +1904,8 @@ h2>span {
   padding-bottom: 45px;
 }
 
+.school-safety-field,
+.school-led-rack,
 .school-safety-column {
   display: none;
 }
@@ -2478,10 +2610,10 @@ h2>span {
   transform:scale(.78);
   transform-origin:center;
 }
-/* Per-outfit optical sizing: unify character visual scale and baseline alignment across all mascots */
+/* All mascots share identical normalized geometry, baseline, and scale */
 .hero-mascot-scale--safety { transform:scale(.78); }
-.hero-mascot-scale--firefighter { transform:translateY(-3.2%) scale(.79); }
-.hero-mascot-scale--maintenance { transform:translateY(-1.5%) scale(.76); }
+.hero-mascot-scale--firefighter { transform:scale(.78); }
+.hero-mascot-scale--maintenance { transform:scale(.78); }
 .hero-mascot-turn.is-turning { animation:mascot-full-turn .9s cubic-bezier(.64,.02,.36,.98) both; }
 .hero-mascot img {
   display:block;
@@ -2554,8 +2686,8 @@ h2>span {
   .hero-mascot { width:min(92vw,410px); height:420px; }
   .hero-mascot-scale { transform:scale(.82); }
   .hero-mascot-scale--safety { transform:scale(.82); }
-  .hero-mascot-scale--firefighter { transform:translateY(-3.2%) scale(.82); }
-  .hero-mascot-scale--maintenance { transform:translateY(-1.5%) scale(.80); }
+  .hero-mascot-scale--firefighter { transform:scale(.82); }
+  .hero-mascot-scale--maintenance { transform:scale(.82); }
   .hero-prop { top:auto; right:auto; bottom:8px; left:50%; width:min(92vw,410px); height:min(92vw,410px); transform:translateX(-50%) scale(.86); }
   .hero-prop-item { width:min(32vw,142px); height:min(40vw,170px); }
   .hero-prop-item--upper-right { top:5%; right:-5%; }
@@ -4243,6 +4375,8 @@ h2>span {
   .experience-section {
     padding: clamp(75px, 8vw, 105px) 0 clamp(80px, 8.5vw, 115px);
   }
+  .school-safety-field,
+  .school-led-rack,
   .school-safety-column {
     display: none;
   }
