@@ -839,11 +839,316 @@ h2>span {
   text-align:center
 }
 
+/* Escuela Tag: Sale de la izquierda y cuelga del borde superior del contenedor azul marino */
+.school-tag-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: clamp(48px, 5.5vw, 68px);
+  padding-bottom: clamp(70px, 8vw, 110px);
+  background: #070c18;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: visible;
+}
+
+/* Etiqueta azul que sale de la izquierda y deja espacio en la derecha */
 .school-section {
-  background:var(--blue);
-  color:white;
-  padding-block:80px;
-  overflow:hidden
+  position: relative;
+  width: calc(100% - clamp(95px, 12vw, 175px));
+  max-width: 1240px;
+  margin-left: 0;
+  margin-right: auto;
+  margin-top: 0;
+  background: radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.15) 0%, transparent 45%),
+              linear-gradient(135deg, #1d4fd8 0%, #2563eb 55%, #1d40af 100%);
+  color: white;
+  border-radius: 0 clamp(36px, 4vw, 54px) clamp(36px, 4vw, 54px) 0;
+  padding: clamp(54px, 5.5vw, 84px) clamp(28px, 4.5vw, 72px);
+  padding-left: clamp(36px, 5.5vw, 90px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: none;
+  box-shadow: 0 32px 85px -16px rgba(8, 28, 85, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: visible;
+  isolation: isolate;
+}
+
+/* Franja decorativa de costura superior */
+.school-section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: clamp(24px, 3.5vw, 50px);
+  height: 3px;
+  background: linear-gradient(90deg, var(--orange) 0%, rgba(255, 255, 255, 0.4) 40%, transparent 90%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Orificios metálicos en las dos esquinas superiores */
+.school-tag-grommet {
+  position: absolute;
+  top: clamp(22px, 2.5vw, 32px);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #070c18;
+  border: 3.5px solid #d1d5db;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  z-index: 6;
+  pointer-events: none;
+}
+.school-tag-grommet--left {
+  left: clamp(40px, 5vw, 90px);
+}
+.school-tag-grommet--right {
+  right: clamp(40px, 5vw, 90px);
+}
+
+/* Cuerditas de suspensión que se sostienen del borde superior del contenedor azul marino */
+.school-tag-cord {
+  position: absolute;
+  top: calc(-1 * clamp(48px, 5.5vw, 68px));
+  height: calc(clamp(48px, 5.5vw, 68px) + clamp(22px, 2.5vw, 32px) + 11px);
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.school-tag-cord--left {
+  left: calc(clamp(40px, 5vw, 90px) + 9.5px);
+}
+.school-tag-cord--right {
+  right: calc(clamp(40px, 5vw, 90px) + 9.5px);
+}
+
+/* Línea de la cuerda: apariencia de cable de acero trenzado industrial */
+.school-cord-line {
+  width: 3px;
+  flex: 1;
+  background: repeating-linear-gradient(
+    170deg,
+    #94a3b8 0,
+    #94a3b8 3px,
+    #cbd5e1 3px,
+    #cbd5e1 6px,
+    #64748b 6px,
+    #64748b 9px
+  );
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.6), 2px 3px 5px rgba(0, 0, 0, 0.45);
+}
+
+/* Soporte superior en el borde del contenedor azul marino */
+.school-tag-cord::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 8px;
+  background: linear-gradient(180deg, #cbd5e1 0%, #475569 100%);
+  border-radius: 2px 2px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+/* Nudo/lazo que amarra al orificio */
+.school-cord-knot {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border: 3px solid #cbd5e1;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* Columna dinámica de seguridad en el espacio derecho */
+.school-safety-column {
+  position: absolute;
+  right: clamp(12px, 2vw, 36px);
+  top: clamp(48px, 5.5vw, 68px);
+  bottom: clamp(70px, 8vw, 110px);
+  width: clamp(72px, 9.5vw, 130px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Baliza estroboscópica de precaución */
+.school-safety-beacon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.beacon-housing {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+.beacon-dome {
+  position: relative;
+  width: 32px;
+  height: 28px;
+  background: radial-gradient(circle at 35% 30%, #fde047 0%, #f59e0b 60%, #b45309 100%);
+  border-radius: 16px 16px 6px 6px;
+  border: 1.5px solid #fef08a;
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.75), 0 0 32px rgba(245, 158, 11, 0.35);
+  animation: beacon-strobe 1.6s ease-in-out infinite;
+  overflow: hidden;
+}
+.beacon-glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, transparent 50%);
+}
+.beacon-base {
+  position: absolute;
+  bottom: 0;
+  width: 36px;
+  height: 7px;
+  background: linear-gradient(180deg, #475569, #0f172a);
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.beacon-text {
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #f59e0b;
+  text-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+@keyframes beacon-strobe {
+  0%, 100% {
+    filter: brightness(1);
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.6);
+  }
+  50% {
+    filter: brightness(1.45);
+    box-shadow: 0 0 28px rgba(245, 158, 11, 0.95), 0 0 48px rgba(245, 158, 11, 0.5);
+  }
+}
+
+/* Cinta vertical de precaución tipo hazard */
+.school-safety-tape {
+  position: relative;
+  flex: 1;
+  width: clamp(38px, 4.2vw, 52px);
+  min-height: 200px;
+  background: #090e1a;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.15), inset 0 0 12px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.safety-tape-hazard {
+  height: 18px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    #f59e0b 0,
+    #f59e0b 6px,
+    #0f172a 6px,
+    #0f172a 12px
+  );
+  flex-shrink: 0;
+}
+.safety-tape-hazard--top {
+  border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+}
+.safety-tape-hazard--bottom {
+  border-top: 1px solid rgba(245, 158, 11, 0.3);
+}
+.safety-tape-track {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.safety-tape-marquee {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  display: flex;
+  white-space: nowrap;
+  font-size: clamp(9px, 0.8vw, 10px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fbbf24;
+  animation: safety-tape-marquee 18s linear infinite;
+  transform: translateY(0);
+}
+.safety-tape-marquee span {
+  padding-block: 20px;
+}
+
+@keyframes safety-tape-marquee {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+/* Ficha técnica de seguridad inferior */
+.school-safety-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+.safety-badge-icon {
+  color: #f59e0b;
+  flex-shrink: 0;
+  animation: safety-pulse 2s ease-in-out infinite;
+}
+.safety-badge-info {
+  display: flex;
+  flex-direction: column;
+}
+.safety-badge-info strong {
+  font-size: 8px;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.safety-badge-info small {
+  font-size: 7px;
+  font-weight: 700;
+  color: #fbbf24;
+  letter-spacing: 0.8px;
+}
+
+@keyframes safety-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.8)); }
+}
+
+.school-section .school-grid {
+  max-width: 1220px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 .school-grid {
@@ -1464,8 +1769,50 @@ h2>span {
   width:100%
 }
 
+.school-tag-wrapper {
+  padding-top: 36px;
+  padding-bottom: 45px;
+}
+
+.school-safety-column {
+  display: none;
+}
+
 .school-section {
-  padding-block:60px
+  width: calc(100% - 16px);
+  margin-left: 0;
+  margin-right: 16px;
+  margin-top: 0;
+  border-radius: 0 24px 24px 0;
+  padding: 38px 18px 32px 24px;
+}
+
+.school-tag-grommet {
+  top: 16px;
+  width: 16px;
+  height: 16px;
+  border-width: 2.5px;
+}
+
+.school-tag-grommet--left {
+  left: 20px;
+}
+
+.school-tag-grommet--right {
+  right: 20px;
+}
+
+.school-tag-cord {
+  top: -36px;
+  height: calc(36px + 16px + 8px);
+}
+
+.school-tag-cord--left {
+  left: calc(20px + 6.5px);
+}
+
+.school-tag-cord--right {
+  right: calc(20px + 6.5px);
 }
 
 .school-grid {
@@ -3895,6 +4242,19 @@ h2>span {
 @media (max-width: 1000px) {
   .experience-section {
     padding: clamp(75px, 8vw, 105px) 0 clamp(80px, 8.5vw, 115px);
+  }
+  .school-safety-column {
+    display: none;
+  }
+  .school-section {
+    width: calc(100% - 24px);
+    margin-left: 0;
+    margin-right: 24px;
+    padding: 46px 28px 46px 36px;
+    border-radius: 0 32px 32px 0;
+  }
+  .school-section .school-grid {
+    gap: 40px;
   }
 }
 @media (max-width: 680px) {

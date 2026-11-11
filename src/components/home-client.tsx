@@ -8,6 +8,7 @@ import {
   ArrowRight,
   ArrowLeft,
   ShieldCheck,
+  ShieldAlert,
   Clock3,
   Users,
   MapPin,
@@ -53,9 +54,6 @@ export function HomeClient({ courses }: { courses: Course[] }) {
         >
           <div className="hero-atmosphere" aria-hidden="true" />
           <div className="container hero-content">
-            <p className="eyebrow light">
-              <span /> CONOCIMIENTO QUE SE PONE EN PRÁCTICA
-            </p>
             <h1>
               El siguiente nivel
               <br />
@@ -177,11 +175,10 @@ export function HomeClient({ courses }: { courses: Course[] }) {
           </div>
         </section>
 
-        {/* CURSOS MÁS SOLICITADOS */}
+        {/* CURSOS DESTACADOS */}
         <section className="section container" id="cursos">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">LOS MÁS SOLICITADOS</p>
               <h2>
                 Aprende hoy.
                 <br />
@@ -190,10 +187,6 @@ export function HomeClient({ courses }: { courses: Course[] }) {
             </div>
             <p>
               Una muestra de las capacitaciones con mayor demanda.
-              <br />
-              {courses.some((course) => course.isDemo) && (
-                <strong className="sample-tag">Cursos ilustrativos</strong>
-              )}
             </p>
           </div>
           <div className="course-grid">
@@ -237,62 +230,100 @@ export function HomeClient({ courses }: { courses: Course[] }) {
         </div>
 
         {/* ETIQUETA ESCUELA */}
-        <section className="school-section" id="escuela">
-          <div className="container school-grid">
-            <div>
-              <p className="eyebrow light">UN NUEVO ESPACIO PARA CRECER</p>
-              <h2>
-                El conocimiento
-                <br />
-                también necesita
-                <br />
-                <em>un lugar.</em>
-              </h2>
-              <p>
-                Conoce nuestra escuela presencial: instalaciones, ubicación y
-                todo lo que necesitas para formarte con práctica real.
-              </p>
-              <Link href="/escuela" className="button button-white">
-                Conocer la escuela <ArrowUpRight size={18} />
-              </Link>
+        <div className="school-tag-wrapper">
+          <section className="school-section" id="escuela" aria-labelledby="school-tag-title">
+            {/* Cuerditas de suspensión que amarran en los orificios y se sostienen del borde superior */}
+            <div className="school-tag-cord school-tag-cord--left" aria-hidden="true">
+              <span className="school-cord-line" />
+              <span className="school-cord-knot" />
             </div>
-            <div className="school-visual">
-              <div
-                className="school-photo"
-                role="img"
-                aria-label="Fotografía ilustrativa de un espacio de aprendizaje"
-                style={{
-                  backgroundImage: `url(${photo("photo-1524178232363-1fb2b075b655")})`,
-                }}
-              />
-              <Image
-                className="school-mascot"
-                src="/images/mascots/beaver-school-uniform.png"
-                alt="Castor PROCICA con polo blanco, jeans y botas amarillas, presentando el aula"
-                width={555}
-                height={658}
-                priority
-              />
-              <div className="school-stamp">
-                <MapPin size={32} />
-                <strong>
-                  Aprender.
+            <div className="school-tag-cord school-tag-cord--right" aria-hidden="true">
+              <span className="school-cord-line" />
+              <span className="school-cord-knot" />
+            </div>
+
+            {/* Dos orificios en las esquinas superiores */}
+            <span className="school-tag-grommet school-tag-grommet--left" aria-hidden="true" />
+            <span className="school-tag-grommet school-tag-grommet--right" aria-hidden="true" />
+
+            <div className="school-grid">
+              <div>
+                <h2 id="school-tag-title">
+                  El conocimiento
                   <br />
-                  Practicar.
+                  también necesita
                   <br />
-                  Avanzar.
-                </strong>
+                  <em>un lugar.</em>
+                </h2>
+                <p>
+                  Conoce nuestra escuela presencial: instalaciones, ubicación y
+                  todo lo que necesitas para formarte con práctica real.
+                </p>
+                <Link href="/escuela" className="button button-white">
+                  Conocer la escuela <ArrowUpRight size={18} />
+                </Link>
               </div>
-              <span className="school-photo-note">Imagen de referencia</span>
+              <div className="school-visual">
+                <div
+                  className="school-photo"
+                  role="img"
+                  aria-label="Fotografía ilustrativa de un espacio de aprendizaje"
+                  style={{
+                    backgroundImage: `url(${photo("photo-1524178232363-1fb2b075b655")})`,
+                  }}
+                />
+                <Image
+                  className="school-mascot"
+                  src="/images/mascots/beaver-school-uniform.png"
+                  alt="Castor PROCICA con polo blanco, jeans y botas amarillas, presentando el aula"
+                  width={555}
+                  height={658}
+                  priority
+                />
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+
+          {/* Columna dinámica de seguridad en el espacio derecho */}
+          <aside className="school-safety-column" aria-label="Elementos de seguridad industrial">
+            {/* Baliza estroboscópica de precaución */}
+            <div className="school-safety-beacon" title="Zona técnica de capacitación">
+              <div className="beacon-housing">
+                <div className="beacon-dome">
+                  <span className="beacon-glare" />
+                </div>
+                <div className="beacon-base" />
+              </div>
+              <span className="beacon-text">PRECAUCIÓN</span>
+            </div>
+
+            {/* Cinta vertical de precaución con chevron stripes y marquee animado */}
+            <div className="school-safety-tape" aria-hidden="true">
+              <div className="safety-tape-hazard safety-tape-hazard--top" />
+              <div className="safety-tape-track">
+                <div className="safety-tape-marquee">
+                  <span>▲ ZONA DE PRÁCTICA REAL · SEGURIDAD INDUSTRIAL · EPP OBLIGATORIO · PROCICA TS5 ▲</span>
+                  <span>▲ ZONA DE PRÁCTICA REAL · SEGURIDAD INDUSTRIAL · EPP OBLIGATORIO · PROCICA TS5 ▲</span>
+                </div>
+              </div>
+              <div className="safety-tape-hazard safety-tape-hazard--bottom" />
+            </div>
+
+            {/* Ficha técnica de seguridad */}
+            <div className="school-safety-badge">
+              <ShieldAlert className="safety-badge-icon" size={20} />
+              <div className="safety-badge-info">
+                <strong>ÁREA TÉCNICA</strong>
+                <small>NORMA STPS</small>
+              </div>
+            </div>
+          </aside>
+        </div>
 
         {/* CTA CONTACTO */}
         <section className="home-cta-band">
           <div className="section container home-cta">
             <div className="home-cta-copy">
-              <p className="eyebrow">EL PRIMER PASO ES CONVERSAR</p>
               <h2>
                 Tu equipo tiene potencial.
                 <br />
