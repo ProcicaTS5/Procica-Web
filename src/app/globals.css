@@ -1544,7 +1544,7 @@ h2>span {
 
 
 /* Experience: company carousel and training gallery. */
-.experience-section { padding: 80px 0; background: rgba(8, 14, 26, 0.65); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.experience-section { padding: 80px 0; background: #ffffff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .experience-intro { max-width: 330px; font-size: 13px; color: var(--muted); line-height: 1.9; }
 .company-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 12px; }
 .company-heading > span { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; color: var(--muted); }
@@ -1587,28 +1587,29 @@ h2>span {
    4. Se contrae al salir (0.22s) y se va a la izquierda
 */
 .company-showcase-stage {
-  --slide-duration: 0.46s;
+  --slide-duration: 0.5s;
   --slide-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --card-w: 326px;
-  --card-gap: 24px;
-  --card-h: 220px;
+  --card-gap: 20px;
+  --card-h: 215px;
 
   position: relative;
   width: 100%;
-  height: 300px;
-  margin-top: 24px;
+  max-width: 100vw;
+  height: 310px;
+  margin-top: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent 0%, black 6%, black 94%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 6%, black 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, black 2.5%, black 97.5%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 2.5%, black 97.5%, transparent 100%);
   outline: none;
   perspective: 1200px;
 }
 .company-showcase-stage:focus-visible {
   box-shadow: 0 0 0 2px var(--blue);
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 /* Outer Slot: Swift horizontal translation between slot positions */
@@ -1655,13 +1656,10 @@ h2>span {
   height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 18px 16px;
-  border-radius: 8px;
+  padding: 0;
+  border-radius: 12px;
   background: #ffffff;
   border: 1px solid #dde2ed;
-  color: #4b556b;
   overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -1699,35 +1697,44 @@ h2>span {
               border-color 0.34s ease 0.12s;
 }
 
-/* Hovering on side cards */
+/* Immediate side cards (slots 1 and -1) */
+.company-stage-card[data-slot="1"] .company-card-inner,
+.company-stage-card[data-slot="-1"] .company-card-inner {
+  transform: scale(0.91);
+  opacity: 0.72;
+  filter: grayscale(8%) brightness(0.96);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
 .company-stage-card[data-slot="1"]:hover .company-card-inner,
 .company-stage-card[data-slot="-1"]:hover .company-card-inner {
-  transform: scale(0.91);
-  opacity: 0.65;
-  filter: grayscale(10%) contrast(0.98);
-  box-shadow: 0 8px 20px rgba(20, 63, 186, 0.08);
+  transform: scale(0.94);
+  opacity: 0.90;
+  filter: none;
+  box-shadow: 0 14px 30px rgba(20, 63, 186, 0.12);
 }
 
-/* Distant cards (slot 2 or -2) */
+/* Outer side cards (slots 2 and -2: clearly visible cards 4 & 5) */
 .company-stage-card[data-slot="2"] .company-card-inner,
 .company-stage-card[data-slot="-2"] .company-card-inner {
-  transform: scale(0.76);
-  opacity: 0.18;
-  filter: grayscale(60%);
-  box-shadow: none;
+  transform: scale(0.80);
+  opacity: 0.52;
+  filter: grayscale(16%) brightness(0.92);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
 }
 .company-stage-card[data-slot="2"]:hover .company-card-inner,
 .company-stage-card[data-slot="-2"]:hover .company-card-inner {
-  transform: scale(0.80);
-  opacity: 0.45;
+  transform: scale(0.84);
+  opacity: 0.76;
+  filter: grayscale(0%) brightness(0.98);
+  box-shadow: 0 10px 24px rgba(20, 63, 186, 0.10);
 }
 
 /* Off-screen buffer cards (slot 3 or -3) */
 .company-stage-card[data-slot="3"] .company-card-inner,
 .company-stage-card[data-slot="-3"] .company-card-inner {
-  transform: scale(0.65);
+  transform: scale(0.68);
   opacity: 0;
-  filter: grayscale(80%);
+  pointer-events: none;
   box-shadow: none;
 }
 
@@ -1744,147 +1751,100 @@ h2>span {
   background: linear-gradient(180deg, rgba(247, 248, 251, 0.4) 0%, rgba(247, 248, 251, 0.65) 100%);
   backdrop-filter: blur(0.5px);
   pointer-events: none;
-  border-radius: 8px;
+  border-radius: 12px;
   transition: opacity 0.25s ease;
 }
 .company-stage-card:hover .company-opaque-overlay {
   opacity: 0.2;
 }
 
-/* Card inner elements */
-.company-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+/* Card Photo & Full-bleed reference presentation */
+.company-card-photo-wrap {
+  position: relative;
   width: 100%;
-  z-index: 1;
+  height: 100%;
+  overflow: hidden;
 }
-.company-card-index {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  color: #929db2;
+.company-card-photo {
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
 }
-.company-card-badge {
+.company-stage-card[data-slot="0"] .company-card-photo {
+  transform: scale(1.03);
+}
+
+/* Dynamic Active Company Name & Sector below Carousel */
+.company-active-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 24px;
+  min-height: 104px;
+}
+.company-active-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: company-caption-reveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes company-caption-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.company-active-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 8px;
+  gap: 8px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
   color: var(--blue);
-  background: #edf2fd;
-  padding: 3px 8px;
+  background: #edf3ff;
+  border: 1px solid #d4e2ff;
+  padding: 5px 14px;
   border-radius: 999px;
-  transition: opacity 0.25s ease;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(33, 85, 221, 0.08);
 }
-.company-card-badge-muted {
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: #a8b3c8;
-}
-.company-card-dot {
+.company-active-kicker-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--blue);
-  animation: company-dot-pulse 1.6s ease-in-out infinite;
+  animation: company-dot-pulse 1.8s ease-in-out infinite;
 }
-@keyframes company-dot-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(0.75); }
-}
-
-/* Logo container & high-fidelity presentation */
-.company-card-logo-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 120px;
-  width: 100%;
-  padding: 4px 10px;
-  z-index: 1;
-}
-
-/* Crisp rendering without artificial cropping or blurring */
-.company-brand-image {
-  display: block;
-  flex: none;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: high-quality;
-  transition: transform 0.3s ease;
-}
-
-/* Subtle extra pop for the active featured company mark */
-.company-stage-card[data-slot="0"] .company-brand-image {
-  transform: scale(1.05);
-}
-
-.company-brand-volkswagen {
-  max-height: 102px;
-  max-width: 102px;
-}
-
-.company-brand-audi {
-  max-height: 78px;
-  max-width: 220px;
-}
-
-.company-brand-autotek {
-  max-height: 82px;
-  max-width: 190px;
-}
-
-.company-brand-fft {
-  max-height: 86px;
-  max-width: 225px;
-}
-
-.company-brand-hcb {
-  max-height: 100px;
-  max-width: 145px;
-}
-
-.company-brand-rs {
-  max-height: 100px;
-  max-width: 145px;
-}
-
-.company-card-info {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  text-align: center;
-  width: 100%;
-  z-index: 1;
-}
-.company-card-name {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--ink);
-  letter-spacing: -0.3px;
-  transition: color 0.25s ease;
-}
-.company-stage-card[data-slot="0"] .company-card-name {
+.company-active-name {
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 900;
   color: var(--navy);
-}
-.company-card-sector {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  color: var(--muted);
+  letter-spacing: -1px;
   text-transform: uppercase;
-  transition: color 0.25s ease;
+  margin: 0;
+  line-height: 1.1;
 }
-.company-stage-card[data-slot="0"] .company-card-sector {
-  color: var(--blue);
+.company-active-sector {
+  font-size: clamp(12px, 1.25vw, 15px);
+  font-weight: 600;
+  color: #526581;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  margin: 8px 0 0;
+}
+.company-active-bar {
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--orange));
+  border-radius: 999px;
+  margin-top: 14px;
 }
 
 /* Active card bottom highlight line */
@@ -1982,50 +1942,16 @@ h2>span {
     --card-gap: 18px;
     --card-h: 205px;
   }
-  .company-card-inner {
-    padding: 13px 15px 15px;
-  }
-  .company-card-logo-wrap {
-    height: 108px;
-    padding: 4px 8px;
-  }
-  .company-brand-volkswagen {
-    max-height: 90px;
-    max-width: 90px;
-  }
-  .company-brand-audi {
-    max-height: 68px;
-    max-width: 195px;
-  }
-  .company-brand-autotek {
-    max-height: 72px;
-    max-width: 170px;
-  }
-  .company-brand-fft {
-    max-height: 76px;
-    max-width: 195px;
-  }
-  .company-brand-hcb {
-    max-height: 88px;
-    max-width: 125px;
-  }
-  .company-brand-rs {
-    max-height: 88px;
-    max-width: 125px;
-  }
 }
 
 @media(max-width: 700px) {
   .company-showcase-stage {
     height: 260px;
-    --card-w: 245px;
+    --card-w: 250px;
     --card-gap: 12px;
-    --card-h: 195px;
+    --card-h: 185px;
     mask-image: linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%);
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%);
-  }
-  .company-card-inner {
-    padding: 12px 14px 14px;
   }
   .company-stage-card[data-slot="0"] .company-card-inner {
     transform: scale(1.06) translateY(-4px);
@@ -2033,66 +1959,6 @@ h2>span {
   .company-stage-card[data-slot="1"] .company-card-inner,
   .company-stage-card[data-slot="-1"] .company-card-inner {
     transform: scale(0.88);
-  }
-  .company-card-logo-wrap {
-    height: 98px;
-    padding: 2px 6px;
-  }
-  .company-brand-volkswagen {
-    max-height: 80px;
-    max-width: 80px;
-  }
-  .company-brand-audi {
-    max-height: 58px;
-    max-width: 165px;
-  }
-  .company-brand-autotek {
-    max-height: 62px;
-    max-width: 145px;
-  }
-  .company-brand-fft {
-    max-height: 66px;
-    max-width: 170px;
-  }
-  .company-brand-hcb {
-    max-height: 78px;
-    max-width: 115px;
-  }
-  .company-brand-rs {
-    max-height: 78px;
-    max-width: 115px;
-  }
-  .company-card-name {
-    font-size: 13px;
-  }
-  .company-card-sector {
-    font-size: 8px;
-  }
-  .company-dot-name {
-    display: none;
-  }
-  .company-dot-pill {
-    padding: 5px;
-    min-width: 22px;
-    height: 22px;
-    justify-content: center;
-    border-radius: 50%;
-  }
-  .company-meta {
-    flex-direction: column;
-    align-items: start;
-    font-size: 7px;
-    line-height: 1.6;
-  }
-  .company-heading {
-    gap: 10px;
-  }
-  .carousel-controls {
-    gap: 6px;
-  }
-  .carousel-controls button {
-    width: 34px;
-    height: 34px;
   }
 }
 
@@ -2262,12 +2128,13 @@ h2>span {
   place-items:center;
   width:100%;
   height:100%;
-  transform:scale(.76);
+  transform:scale(.78);
   transform-origin:center;
 }
-/* Per-outfit optical sizing: the firefighter pose reads shorter in its square source canvas. */
-.hero-mascot-scale--firefighter { transform:scale(.9); }
-.hero-mascot-scale--maintenance { transform:translateY(-2.5%) scale(.76); }
+/* Per-outfit optical sizing: unify character visual scale and baseline alignment across all mascots */
+.hero-mascot-scale--safety { transform:scale(.78); }
+.hero-mascot-scale--firefighter { transform:translateY(-3.2%) scale(.79); }
+.hero-mascot-scale--maintenance { transform:translateY(-1.5%) scale(.76); }
 .hero-mascot-turn.is-turning { animation:mascot-full-turn .9s cubic-bezier(.64,.02,.36,.98) both; }
 .hero-mascot img {
   display:block;
@@ -2339,8 +2206,9 @@ h2>span {
   }
   .hero-mascot { width:min(92vw,410px); height:420px; }
   .hero-mascot-scale { transform:scale(.82); }
-  .hero-mascot-scale--firefighter { transform:scale(.84); }
-  .hero-mascot-scale--maintenance { transform:translateY(-2.5%) scale(.82); }
+  .hero-mascot-scale--safety { transform:scale(.82); }
+  .hero-mascot-scale--firefighter { transform:translateY(-3.2%) scale(.82); }
+  .hero-mascot-scale--maintenance { transform:translateY(-1.5%) scale(.80); }
   .hero-prop { top:auto; right:auto; bottom:8px; left:50%; width:min(92vw,410px); height:min(92vw,410px); transform:translateX(-50%) scale(.86); }
   .hero-prop-item { width:min(32vw,142px); height:min(40vw,170px); }
   .hero-prop-item--upper-right { top:5%; right:-5%; }
@@ -2732,7 +2600,7 @@ h2>span {
   background: rgba(15, 23, 42, 0.85);
   border: 1px solid var(--line);
   border-top: 4px solid var(--red);
-  border-radius: 8px;
+  border-radius: 12px;
 }
 .course-inquiry h2 { font-size: 31px; letter-spacing: -1px; color: #ffffff; }
 .course-inquiry > p:not(.eyebrow) { color: var(--muted); font-size: 13px; line-height: 1.8; margin-block: 22px; }
@@ -2746,7 +2614,7 @@ h2>span {
   padding: 20px 24px;
   background: rgba(15, 23, 42, 0.65);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2829,7 +2697,7 @@ h2>span {
 .xp-photo {
   background: rgba(15, 23, 42, 0.72);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
   padding: 0;
   text-align: left;
@@ -2923,7 +2791,7 @@ h2>span {
 .xp-company {
   background: rgba(15, 23, 42, 0.72);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -2939,7 +2807,7 @@ h2>span {
 .xp-company-logo {
   width: 56px;
   height: 56px;
-  border-radius: 8px;
+  border-radius: 12px;
   background: #ffffff;
   padding: 6px;
   display: flex;
@@ -3173,7 +3041,7 @@ h2>span {
   padding: 16px;
   background: rgba(15, 23, 42, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
+  border-radius: 12px;
 }
 .about-advantage-item svg {
   color: #10b981;
@@ -3267,7 +3135,7 @@ h2>span {
   background: rgba(15, 23, 42, 0.72);
   border: 1px solid var(--line);
   border-top: 3px solid var(--blue);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 24px;
 }
 .timeline-year {
@@ -3299,7 +3167,7 @@ h2>span {
 .method-grid article {
   background: rgba(15, 23, 42, 0.72);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 26px;
 }
 .method-grid article svg {
@@ -3328,7 +3196,7 @@ h2>span {
 .package-card {
   background: rgba(15, 23, 42, 0.75);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 28px;
   display: flex;
   flex-direction: column;
@@ -3391,7 +3259,7 @@ h2>span {
 .school-location-info {
   background: rgba(15, 23, 42, 0.75);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 32px;
   display: flex;
   flex-direction: column;
@@ -3439,7 +3307,7 @@ h2>span {
 }
 .school-map {
   min-height: 380px;
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--line);
   background: rgba(15, 23, 42, 0.5);
@@ -3473,7 +3341,7 @@ h2>span {
 .contact-form {
   background: rgba(15, 23, 42, 0.8);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 32px;
   display: flex;
   flex-direction: column;
@@ -3718,32 +3586,40 @@ h2>span {
   .home-summary-sign-flipper { transition-duration:.01ms; }
 }
 
-/* Keep the company showcase visually distinct from the dark courses section. */
-.experience-band { background:#1749be; }
+/* Company showcase section on clean white background */
+.experience-band {
+  background: #ffffff;
+}
 .experience-section {
-  background:transparent;
-  color:#fff;
-  padding-bottom:48px;
-  border-block-color:#416bd0;
-  backdrop-filter:none;
-  -webkit-backdrop-filter:none;
+  background: #ffffff;
+  color: var(--ink);
+  border-top: 1px solid #e8ecf4;
+  border-bottom: 1px solid #e8ecf4;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
-.experience-section .section-heading h2 { color:#fff; }
-.experience-section .section-heading h2 span { color:#c8d8ff; }
-.experience-section .experience-intro,
-.experience-section .company-heading>span { color:#e0e9ff; }
-.experience-section .carousel-controls button { color:#17315f; }
-.experience-section .company-meta,
-.experience-section .experience-disclaimer { color:#dce6ff; }
-.experience-section .company-meta { border-color:#ffffff35; }
-.home-section-link {
-  margin-top:0;
-  justify-content:center;
-  padding-block:0 36px;
-  background:transparent;
+.experience-section .section-heading h2 {
+  color: var(--navy);
 }
-.home-section-link .text-link {
-  color:#fff;
+.experience-section .section-heading h2 span {
+  color: var(--blue);
+}
+.experience-section .experience-intro {
+  color: var(--muted);
+  border-left-color: #cbd5e1;
+}
+.experience-section .company-heading > span {
+  color: #64748b;
+}
+.experience-section .carousel-controls button {
+  background: #ffffff;
+  border: 1px solid #d0d7e3;
+  color: var(--ink);
+}
+.experience-section .carousel-controls button:hover {
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--blue);
 }
 
 .home-cta-band {
@@ -3751,32 +3627,14 @@ h2>span {
   border-top:1px solid #dfe5ef;
 }
 
-/* Premium company carousel: keeps the site's navy / blue identity and actual company marks. */
+/* Premium company carousel */
 .experience-section {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(76px, 8vw, 116px) 0 54px;
   color: var(--ink);
-  border: 0;
-  background:
-    radial-gradient(ellipse at 86% 20%, rgba(43, 102, 245, .18), transparent 38%),
-    radial-gradient(ellipse at 10% 82%, rgba(43, 102, 245, .10), transparent 34%),
-    linear-gradient(135deg, #0c1527 0%, #101d38 55%, #0b1427 100%);
+  background: #ffffff;
 }
-.experience-section::before,
-.experience-section::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 420px;
-  aspect-ratio: 1;
-  border: 1px solid rgba(255,255,255,.045);
-  border-radius: 50%;
-  pointer-events: none;
-}
-.experience-section::before { top: 200px; left: -310px; box-shadow: 0 0 0 38px rgba(255,255,255,.018), 0 0 0 76px rgba(255,255,255,.012); }
-.experience-section::after { top: 250px; right: -330px; width: 500px; box-shadow: 0 0 0 42px rgba(255,255,255,.018), 0 0 0 84px rgba(255,255,255,.012); }
 .experience-container { position: relative; z-index: 1; }
 .experience-heading {
   display: grid;
@@ -3981,7 +3839,6 @@ h2>span {
   .experience-filters { max-width: 100%; overflow-x: auto; padding: 2px 2px 7px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent; }
 }
 @media (max-width: 680px) {
-  .experience-section { padding: 64px 0 38px; }
   .experience-section::before { top: 430px; }
   .experience-section::after { top: 520px; }
   .experience-heading { grid-template-columns: 1fr; gap: 23px; }
@@ -4020,136 +3877,30 @@ h2>span {
   .experience-progress span { animation: none; transform: scaleX(1); }
 }
 
-/* Light blue experience panel; the next home section returns to its own background. */
-.experience-band { background: #dce7ff; }
+/* Clean white theme for company carousel with generous vertical breathing room */
+.experience-band {
+  background: #ffffff;
+  width: 100%;
+}
 .experience-section {
-  color: #0c1527;
-  background:
-    radial-gradient(ellipse at 86% 20%, rgba(43,102,245,.13), transparent 38%),
-    radial-gradient(ellipse at 10% 82%, rgba(43,102,245,.08), transparent 34%),
-    linear-gradient(135deg, #dce7ff 0%, #c8d8ff 55%, #e8f0ff 100%);
+  background: #ffffff;
+  color: var(--ink);
+  padding: clamp(96px, 9.5vw, 140px) 0 clamp(100px, 10vw, 148px);
 }
 .experience-section::before,
-.experience-section::after { border-color: rgba(23,49,95,.07); }
-.experience-section::before { box-shadow: 0 0 0 38px rgba(23,49,95,.025), 0 0 0 76px rgba(23,49,95,.015); }
-.experience-section::after { box-shadow: 0 0 0 42px rgba(23,49,95,.025), 0 0 0 84px rgba(23,49,95,.015); }
-.experience-kicker { color: #17315f; border-color: rgba(23,49,95,.16); background: rgba(255,255,255,.62); }
-.experience-kicker svg,
-.experience-fact > svg,
-.experience-filters button svg { color: #2458d3; }
-.experience-heading h2 { color: #0c1527; }
-.experience-heading h2 span { color: #2458d3; }
-.experience-intro { color: #405577; border-left-color: rgba(23,49,95,.25); }
-.experience-fact { color: #17315f; border-color: rgba(23,49,95,.13); background: rgba(255,255,255,.55); }
-.experience-fact strong { color: #0c1527; }
-.experience-fact small { color: #526581; }
-.experience-overline { color: #526581; }
-.experience-control { color: #17315f; border-color: rgba(23,49,95,.18); background: rgba(255,255,255,.62); }
-.experience-control:hover:not(:disabled) { border-color: rgba(36,88,211,.42); background: #fff; }
-.experience-control.experience-autoplay { color: #2458d3; }
-.experience-company-card { box-shadow: 0 18px 45px rgba(23,49,95,.14), inset 0 1px 0 rgba(255,255,255,.95); }
-.experience-company-card.is-active { box-shadow: 0 26px 64px rgba(23,49,95,.22), 0 0 0 1px rgba(255,255,255,.8); }
-.experience-pagination { color: #17315f; }
-.experience-progress { background: rgba(23,49,95,.16); }
-.experience-progress span { background: linear-gradient(90deg, #2458d3, #77a0ff); }
-.experience-dots button { background: rgba(23,49,95,.3); }
-.experience-dots button.is-current { background: #2458d3; }
-.experience-count i { color: #7183a0; }
-.experience-filters button { color: #304767; border-color: rgba(23,49,95,.2); background: rgba(255,255,255,.48); }
-.experience-filters button:hover { border-color: rgba(36,88,211,.45); background: rgba(255,255,255,.85); }
-.experience-filters button.is-active { color: #fff; border-color: #2458d3; background: #2458d3; box-shadow: 0 6px 22px rgba(36,88,211,.22); }
-.experience-filters button.is-active svg { color: #fff; }
-.experience-all-link { color: #17315f; border-bottom-color: rgba(23,49,95,.35); }
-.experience-all-link:hover { color: #2458d3; }
-.experience-disclaimer { color: #526581; border-top-color: rgba(23,49,95,.15); }
-.home-section-link .text-link { color: #17315f; }
-
-/* Electric blue variant requested for the company section, with readable contrast. */
-.experience-band { background: #2b66f5; }
-.experience-section {
-  color: #fff;
-  background:
-    radial-gradient(ellipse at 84% 18%, rgba(131,169,255,.23), transparent 38%),
-    radial-gradient(ellipse at 12% 82%, rgba(10,48,151,.18), transparent 36%),
-    linear-gradient(125deg, #1f55dd 0%, #2b66f5 48%, #245be3 100%);
+.experience-section::after {
+  display: none;
 }
-.experience-section::before,
-.experience-section::after { border-color: rgba(255,255,255,.12); }
-.experience-section::before { box-shadow: 0 0 0 38px rgba(255,255,255,.035), 0 0 0 76px rgba(255,255,255,.02); }
-.experience-section::after { box-shadow: 0 0 0 42px rgba(255,255,255,.035), 0 0 0 84px rgba(255,255,255,.02); }
-.experience-kicker { color: #fff; border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.13); }
-.experience-kicker svg { color: #fff; }
-.experience-heading h2,
-.experience-section .experience-heading h2 { color: #fff; }
-.experience-heading h2 span,
-.experience-section .experience-heading h2 span { color: #dce7ff; }
-.experience-section .experience-intro { color: #f3f6ff; border-left-color: rgba(255,255,255,.42); }
-.experience-fact { border-color: rgba(255,255,255,.72); background: rgba(255,255,255,.94); box-shadow: 0 8px 24px rgba(7,32,105,.12); }
-.experience-fact > svg { color: #2458d3; }
-.experience-fact strong { color: #102449; }
-.experience-fact small { color: #405577; }
-.experience-overline { color: #eef3ff; }
-.experience-control { color: #16336b; border-color: rgba(255,255,255,.75); background: rgba(255,255,255,.94); }
-.experience-control:hover:not(:disabled) { border-color: #fff; background: #fff; }
-.experience-control.experience-autoplay { color: #2458d3; }
-.experience-company-card:not(.is-active) { opacity: .9; filter: none; }
-.experience-company-card:hover:not(.is-active) { opacity: 1; }
-.experience-pagination { color: #fff; }
-.experience-progress { background: rgba(255,255,255,.42); }
-.experience-progress span { background: #fff; }
-.experience-dots button { background: rgba(255,255,255,.6); }
-.experience-dots button.is-current { background: #fff; }
-.experience-count i { color: #dce7ff; }
-.experience-filters button { color: #fff; border-color: rgba(255,255,255,.4); background: rgba(17,54,160,.22); }
-.experience-filters button svg { color: #fff; }
-.experience-filters button:hover { border-color: rgba(255,255,255,.8); background: rgba(17,54,160,.4); }
-.experience-filters button.is-active { color: #17315f; border-color: #fff; background: #fff; box-shadow: 0 6px 22px rgba(7,32,105,.24); }
-.experience-filters button.is-active svg { color: #2458d3; }
-.experience-all-link,
-.home-section-link .text-link { color: #fff; border-bottom-color: rgba(255,255,255,.65); }
-.experience-all-link:hover { color: #e6eeff; }
-.experience-section .experience-disclaimer { color: #eef3ff; border-top-color: rgba(255,255,255,.3); }
-
-/* Compact the showcase and give the side cards the shallow angled view from the reference. */
-.experience-section { padding: 52px 0 30px; }
-.experience-kicker { margin-bottom: 14px; padding: 7px 12px; }
-.experience-heading { gap: clamp(32px, 5vw, 72px); }
-.experience-heading h2 { font-size: clamp(34px, 4.2vw, 54px); }
-.experience-facts { margin-top: 15px; }
-.experience-carousel-head { margin-top: 32px; }
-.experience-carousel-stage { height: clamp(250px, 25vw, 300px); }
-.experience-company-card { height: clamp(228px, 22vw, 265px); transform-origin: center center; }
-.experience-company-card[data-position="-1"] {
-  transform: translate(calc(-50% - var(--company-step)), -50%) perspective(900px) rotateY(10deg) scale(.82);
-  transform-origin: right center;
-}
-.experience-company-card[data-position="1"] {
-  transform: translate(calc(-50% + var(--company-step)), -50%) perspective(900px) rotateY(-10deg) scale(.82);
-  transform-origin: left center;
-}
-.experience-company-card.is-active { transform: translate(-50%, -50%) scale(1); transform-origin: center; }
-.experience-bottom-row { margin-top: 19px; }
-.experience-section .experience-disclaimer { margin-top: 14px; padding-top: 11px; }
 
 @media (max-width: 1000px) {
-  .experience-section { padding: 46px 0 28px; }
-  .experience-carousel-head { margin-top: 28px; }
-  .experience-carousel-stage { height: 270px; }
-  .experience-company-card { height: 238px; }
-  .experience-company-card[data-position="-1"] { transform: translate(calc(-50% - var(--company-step)), -50%) perspective(800px) rotateY(8deg) scale(.82); }
-  .experience-company-card[data-position="1"] { transform: translate(calc(-50% + var(--company-step)), -50%) perspective(800px) rotateY(-8deg) scale(.82); }
+  .experience-section {
+    padding: clamp(75px, 8vw, 105px) 0 clamp(80px, 8.5vw, 115px);
+  }
 }
 @media (max-width: 680px) {
-  .experience-section { padding: 42px 0 26px; }
-  .experience-heading { gap: 18px; }
-  .experience-heading h2 { font-size: clamp(32px, 8vw, 43px); }
-  .experience-carousel-head { margin-top: 24px; }
-  .experience-carousel-stage { height: 258px; }
-  .experience-company-card { height: 224px; }
-  .experience-company-card[data-position="-1"] { transform: translate(calc(-50% - var(--company-step)), -50%) scale(.82); }
-  .experience-company-card[data-position="1"] { transform: translate(calc(-50% + var(--company-step)), -50%) scale(.82); }
-  .experience-bottom-row { margin-top: 13px; }
-  .experience-section .experience-disclaimer { margin-top: 11px; padding-top: 9px; }
+  .experience-section {
+    padding: clamp(60px, 7vw, 85px) 0 clamp(65px, 7.5vw, 90px);
+  }
 }
 
 @media (max-width: 700px) {

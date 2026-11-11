@@ -234,11 +234,6 @@ export function HomeClient({ courses }: { courses: Course[] }) {
         {/* CARRUSEL DE EMPRESAS */}
         <div className="experience-band">
           <ExperienceSection />
-          <div className="container home-section-link">
-            <Link className="text-link" href="/experiencia">
-              Ver galería y proyectos por empresa <ArrowRight size={18} />
-            </Link>
-          </div>
         </div>
 
         {/* ETIQUETA ESCUELA */}
