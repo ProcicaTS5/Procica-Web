@@ -4726,3 +4726,753 @@ h2>span {
     gap: 24px;
   }
 }
+
+/* School page hero: generated classroom backdrop with accessible HTML copy. */
+.school-hero {
+  position: relative;
+  padding: 26px 0 54px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 4%, rgba(43,102,245,.13), transparent 48%),
+    #0b1424;
+}
+.school-hero-container { position: relative; z-index: 1; }
+.school-hero-breadcrumbs {
+  align-items: center;
+  margin-bottom: 16px;
+  color: #aebbd0;
+}
+.school-hero-breadcrumbs svg { color: var(--orange); }
+.school-hero-breadcrumbs span:last-child { color: #f8fafc; }
+.school-classroom-wall {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  min-height: 570px;
+  max-height: 700px;
+  overflow: hidden;
+  background: #172d2a;
+  box-shadow: 0 24px 60px rgba(0,0,0,.3);
+}
+.school-classroom-background {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.school-board-copy {
+  position: absolute;
+  z-index: 1;
+  top: 12.5%;
+  left: 15.5%;
+  display: flex;
+  width: 69%;
+  height: 55%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  color: #fffdf2;
+  text-align: center;
+}
+.school-board-eyebrow {
+  margin-bottom: 13px;
+  color: #ffd0a4;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+.school-board-title {
+  margin: 0;
+  color: #fffdf2;
+  font-size: clamp(42px, 5.05vw, 64px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  text-shadow: 0 1px 0 rgba(255,255,255,.2), 0 0 16px rgba(248,247,224,.08);
+}
+.school-chalk-line { display: block; white-space: nowrap; }
+.school-chalk-line > span {
+  display: inline-block;
+  opacity: 0;
+  animation: school-chalk-appear .48s ease-out both;
+}
+.school-chalk-line:last-of-type { color: #ffc16f; }
+.school-board-description {
+  max-width: 560px;
+  margin-top: 13px;
+  color: #e0eadf;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.school-board-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 8px 0 5px;
+  border-bottom: 1px solid rgba(255,255,255,.72);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  transition: color .2s ease, border-color .2s ease;
+}
+.school-board-cta:hover { color: #ffbd7b; border-color: var(--orange); }
+.school-board-cta svg { color: #ffb266; }
+@keyframes school-chalk-appear {
+  from { opacity: 0; filter: blur(4px); transform: translateY(5px) rotate(.35deg); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0) rotate(0); }
+}
+@media (max-width: 1000px) {
+  .school-classroom-wall { min-height: 540px; }
+  .school-board-title { font-size: clamp(36px, 5.3vw, 52px); }
+  .school-board-description { font-size: 13px; }
+}
+@media (max-width: 760px) {
+  .school-hero { padding: 18px 0 34px; }
+  .school-hero-breadcrumbs { margin-bottom: 12px; }
+  .school-classroom-wall {
+    aspect-ratio: auto;
+    min-height: 0;
+    height: 540px;
+  }
+  .school-classroom-background { object-position: center; }
+  .school-board-copy {
+    top: 12%;
+    left: 4%;
+    width: 92%;
+    height: 57%;
+    padding: 10px 8px;
+  }
+  .school-board-eyebrow { margin-bottom: 11px; font-size: 8px; letter-spacing: .12em; }
+  .school-board-title { font-size: clamp(26px, 8vw, 34px); letter-spacing: -.06em; }
+  .school-board-description { max-width: 320px; margin-top: 10px; font-size: 11px; line-height: 1.45; }
+  .school-board-cta { margin-top: 9px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .school-chalk-line > span { animation: none; opacity: 1; transform: none; filter: none; }
+}
+
+/* Facilities section: pale electric-blue field balances the dark school hero. */
+.school-facilities-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #132039;
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(43,102,245,.11), transparent 46%),
+    #eaf0ff;
+}
+.school-facilities-copy {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 1240px);
+  margin: 0 auto;
+  padding: 82px 0 86px;
+}
+.school-facilities-inner {
+  width: 68%;
+  padding: 0 42px 0 36px;
+}
+.school-facilities-heading { max-width: 770px; }
+.school-facilities-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  color: #1f4ec4;
+  background: #dbe6ff;
+  font-size: 13px;
+  font-weight: 800;
+}
+.school-facilities-kicker svg { color: var(--orange); }
+.school-facilities-heading h2 {
+  color: #132039;
+  font-size: clamp(37px, 4.1vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -.052em;
+}
+.school-facilities-heading h2 span {
+  position: relative;
+  display: inline-block;
+  color: #e96812;
+}
+.school-facilities-heading h2 span::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 3px;
+  border-radius: 50%;
+  background: #f97316;
+  content: "";
+  transform: rotate(-1.4deg);
+}
+.school-facilities-heading > p:last-child {
+  max-width: 620px;
+  margin-top: 18px;
+  color: #556175;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.school-facility-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 34px;
+}
+.school-facility-card {
+  --facility-accent: #f59e0b;
+  --facility-tint: #fff0d9;
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  align-items: start;
+  gap: 17px;
+  min-height: 184px;
+  padding: 23px 22px;
+  border: 1px solid rgba(19,32,57,.055);
+  border-left: 4px solid var(--facility-accent);
+  border-radius: 22px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 10px 26px rgba(19,32,57,.09);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.school-facility-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 31px rgba(19,32,57,.13);
+}
+.school-facility-card--amber { --facility-accent:#f4a900; --facility-tint:#fff0d1; }
+.school-facility-card--blue { --facility-accent:#426de6; --facility-tint:#ecefff; }
+.school-facility-card--red { --facility-accent:#ef4444; --facility-tint:#ffe5e5; }
+.school-facility-card--green { --facility-accent:#388b42; --facility-tint:#e8f2df; }
+.school-facility-icon {
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  border-radius: 17px;
+  color: var(--facility-accent);
+  background: var(--facility-tint);
+}
+.school-facility-card h3 {
+  padding: 3px 0 7px;
+  color: #15243a;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.035em;
+}
+.school-facility-card p {
+  color: #536075;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.school-facilities-image {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 36%;
+  margin: 0;
+  overflow: hidden;
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+  background: #8eb4d8;
+}
+.school-facilities-image img {
+  object-fit: cover;
+  object-position: 49% center;
+}
+.school-facilities-image figcaption {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  z-index: 1;
+  padding: 8px 11px;
+  border: 1px solid rgba(255,255,255,.3);
+  color: #fff;
+  background: rgba(12,21,39,.78);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+@media (max-width: 1000px) {
+  .school-facilities-inner { width: 66%; padding-right: 30px; }
+  .school-facility-card { grid-template-columns: 50px minmax(0,1fr); gap: 13px; padding: 20px 17px; }
+  .school-facility-icon { width: 50px; height: 50px; border-radius: 14px; }
+  .school-facility-card h3 { font-size: 16px; }
+  .school-facility-card p { font-size: 11.5px; }
+}
+@media (max-width: 900px) {
+  .school-facilities-copy { padding-block: 64px 50px; }
+  .school-facilities-inner { width: 100%; padding-inline: 36px; }
+  .school-facilities-image {
+    position: relative;
+    width: 100%;
+    height: min(72vw, 520px);
+    min-height: 320px;
+    clip-path: none;
+  }
+  .school-facilities-image img { object-position: center 42%; }
+  .school-facilities-image figcaption { right: 20px; bottom: 18px; }
+}
+@media (max-width: 600px) {
+  .school-facilities-copy { padding-block: 52px 36px; }
+  .school-facilities-inner { padding-inline: 22px; }
+  .school-facilities-kicker { margin-bottom: 15px; font-size: 12px; }
+  .school-facilities-heading h2 { font-size: clamp(34px, 9vw, 43px); }
+  .school-facilities-heading > p:last-child { margin-top: 16px; font-size: 13px; }
+  .school-facility-grid { grid-template-columns: 1fr; gap: 13px; margin-top: 25px; }
+  .school-facility-card { min-height: 0; padding: 18px 17px; border-radius: 18px; }
+  .school-facility-card p { font-size: 12px; }
+  .school-facilities-image { min-height: 290px; height: 78vw; }
+}
+
+/* School closing sequence: connect the learning model to a clear location panel. */
+.school-page-content {
+  padding-block: 54px 76px;
+}
+.school-page-content > .industrial-feature-card {
+  margin-bottom: 30px;
+  border-radius: 20px;
+  box-shadow: 0 18px 44px rgba(0,0,0,.24);
+}
+.school-page-content .industrial-feature-title {
+  max-width: 640px;
+  font-size: clamp(25px, 2.6vw, 34px);
+}
+.school-page-content .industrial-feature-text { max-width: 590px; }
+.school-location {
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: stretch;
+  margin: 0 0 54px;
+}
+.school-location-info {
+  gap: 15px;
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid #d4e1ff;
+  border-radius: 20px;
+  color: #132039;
+  background: #eaf0ff;
+  box-shadow: 0 14px 34px rgba(12,21,39,.13);
+}
+.school-location-info h2 {
+  color: #132039;
+  font-size: clamp(30px, 3vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.school-location-info h2 span { color: #426de6; }
+.school-location-lead {
+  max-width: 440px;
+  color: #536075;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.school-location-contact-list {
+  width: 100%;
+  margin: 3px 0 4px;
+}
+.school-location-contact-list > a {
+  min-height: 66px;
+  padding: 8px 9px;
+  border-top-color: #d7e1f1;
+  background: rgba(255,255,255,.78);
+}
+.school-location-contact-list > a:last-child { border-bottom: 1px solid #d7e1f1; }
+.school-location-contact-list > a:hover { background: #fff; }
+.school-location-contact-list > .school-location-schedule {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  padding: 8px 9px;
+  border-top: 1px solid #d7e1f1;
+  border-bottom: 1px solid #d7e1f1;
+  color: #152643;
+  background: rgba(255,255,255,.78);
+  font-size: 13px;
+  font-weight: 700;
+}
+.school-location-schedule > .home-cta-sign { width: 36px; height: 36px; }
+.school-location-schedule > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.school-location-schedule small {
+  display: block;
+  margin-bottom: 3px;
+  color: #697890;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.school-map {
+  min-height: 420px;
+  overflow: hidden;
+  border: 1px solid rgba(19,32,57,.1);
+  border-radius: 20px;
+  background: #dfe8f8;
+  box-shadow: 0 14px 34px rgba(12,21,39,.13);
+}
+.school-map iframe { min-height: 420px; }
+@media (max-width: 900px) {
+  .school-page-content { padding-block: 44px 58px; }
+  .school-page-content > .industrial-feature-card { margin-bottom: 26px; }
+  .school-location { grid-template-columns: 1fr; gap: 16px; margin-bottom: 42px; }
+  .school-location-info { padding: 28px; }
+  .school-map,
+  .school-map iframe { min-height: 350px; }
+}
+@media (max-width: 600px) {
+  .school-page-content { padding-block: 32px 46px; }
+  .school-page-content > .industrial-feature-card { padding: 24px 20px; border-radius: 16px; }
+  .school-location { gap: 13px; margin-bottom: 34px; }
+  .school-location-info { padding: 21px 18px; border-radius: 16px; }
+  .school-location-contact-list > a { grid-template-columns: 36px minmax(0,1fr) 16px; gap: 9px; }
+  .school-location-actions { display: grid; grid-template-columns: 1fr; }
+  .school-location-actions .button { justify-content: space-between; }
+  .school-map,
+  .school-map iframe { min-height: 300px; }
+}
+
+/* School cycle calendar: a compact planning view in the site's blue palette. */
+.school-calendar {
+  margin: 0 0 34px;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid #d8e3f8;
+  border-radius: 20px;
+  background: #eaf0ff;
+}
+.school-calendar-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+.school-calendar-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: #285ad2;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.school-calendar-kicker svg { color: #ff7a1a; }
+.school-calendar-header h2 {
+  margin: 0;
+  color: #132039;
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.school-calendar-header h2 span { color: #285ad2; }
+.school-calendar-header > div > p:last-child {
+  max-width: 560px;
+  margin: 9px 0 0;
+  color: #536075;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.school-calendar-range {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border: 1px solid #cbd9f3;
+  border-radius: 8px;
+  color: #18376f;
+  background: rgba(255,255,255,.76);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+.school-calendar-range i { padding-inline: 4px; color: #ff7a1a; font-style: normal; }
+.school-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.school-calendar-month {
+  min-width: 0;
+  padding: 12px 11px 10px;
+  border: 1px solid rgba(34,72,145,.11);
+  border-radius: 12px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 5px 14px rgba(23,48,97,.045);
+}
+.school-calendar-month h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0 0 9px;
+  color: #132039;
+  font-size: 12px;
+  font-weight: 800;
+}
+.school-calendar-month h3 span {
+  color: #8190a8;
+  font-size: 9px;
+  font-weight: 700;
+}
+.school-calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px 1px;
+  text-align: center;
+}
+.school-calendar-weekday,
+.school-calendar-date {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  color: #58677d;
+  font-size: 9px;
+  line-height: 1;
+}
+.school-calendar-weekday {
+  color: #8a96aa;
+  font-size: 8px;
+  font-weight: 800;
+}
+.school-calendar-date--event {
+  border-radius: 50%;
+  color: #fff;
+  background: #285ad2;
+  box-shadow: 0 2px 5px rgba(40,90,210,.24);
+  font-weight: 800;
+}
+.school-calendar-event {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  min-height: 25px;
+  margin: 8px 0 0;
+  color: #34435c;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.school-calendar-event > span,
+.school-calendar-note > span > i {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: #ff7a1a;
+}
+.school-calendar-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #d2def3;
+}
+.school-calendar-note > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  color: #34435c;
+  font-size: 10px;
+  font-weight: 700;
+}
+.school-calendar-note > p {
+  margin: 0;
+  color: #65738a;
+  font-size: 10px;
+  text-align: right;
+}
+@media (max-width: 1000px) {
+  .school-calendar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .school-calendar { margin-bottom: 26px; padding: 20px 16px; border-radius: 16px; }
+  .school-calendar-header { display: block; margin-bottom: 18px; }
+  .school-calendar-range { display: inline-block; margin-top: 13px; }
+  .school-calendar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .school-calendar-month { padding: 10px 8px 8px; }
+  .school-calendar-month h3 { font-size: 10px; }
+  .school-calendar-month h3 span { font-size: 8px; }
+  .school-calendar-date { font-size: 8px; }
+  .school-calendar-event { min-height: 30px; font-size: 8px; }
+  .school-calendar-note { align-items: flex-start; flex-direction: column; }
+  .school-calendar-note > p { text-align: left; }
+}
+
+/* Interactive school calendar refinement. */
+.school-calendar-header { margin-bottom: 25px; }
+.school-calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, .72fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.school-calendar-agenda {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 15px;
+  color: #f8fbff;
+  background: linear-gradient(145deg, #15284e, #0c1730 78%);
+  box-shadow: 0 12px 26px rgba(15,31,65,.16);
+}
+.school-calendar-agenda::after {
+  align-self: flex-end;
+  width: 72px;
+  height: 5px;
+  margin-top: auto;
+  border-radius: 99px;
+  background: #ff7a1a;
+  content: "";
+}
+.school-calendar-agenda-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #b9c9e8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.school-calendar-agenda-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 10px;
+  color: #fff;
+  background: rgba(255,255,255,.09);
+}
+.school-calendar-agenda-count {
+  margin: 22px 0 9px;
+  color: #fff;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+.school-calendar-agenda-count span { color: #8fa3c8; font-size: 13px; letter-spacing: 0; }
+.school-calendar-agenda-detail { animation: school-calendar-enter .24s ease both; }
+.school-calendar-agenda-detail h3 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 23px;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+.school-calendar-agenda-detail h3 span { display: block; margin-top: 3px; color: #93a7ce; font-size: 13px; letter-spacing: .03em; }
+.school-calendar-agenda-detail p {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 38px;
+  margin: 0;
+  color: #c7d3e8;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.school-calendar-agenda-dot { flex: 0 0 8px; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: #ff8a32; }
+.school-calendar-progress { height: 4px; margin-top: 18px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.16); }
+.school-calendar-progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff7a1a, #ffc06f); transition: width .35s ease; }
+.school-calendar-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 13px; color: #aebfdd; font-size: 10px; font-weight: 700; }
+.school-calendar-controls > div { display: flex; gap: 6px; }
+.school-calendar-controls button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255,255,255,.08);
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.school-calendar-controls button:hover { transform: translateY(-1px); border-color: #ff9b52; background: rgba(255,122,26,.2); }
+.school-calendar-controls button:focus-visible,
+.school-calendar-month:focus-visible { outline: 3px solid #ff9b52; outline-offset: 3px; }
+.school-calendar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.school-calendar-month {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 10px 9px 8px;
+  overflow: hidden;
+  border: 1px solid rgba(34,72,145,.12);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.school-calendar-month::before { position: absolute; inset: 0 0 auto; height: 3px; background: transparent; content: ""; transition: background .2s ease; }
+.school-calendar-month:hover { transform: translateY(-3px); border-color: #9db8f3; box-shadow: 0 9px 18px rgba(35,75,153,.12); }
+.school-calendar-month.is-active { border-color: #3569e8; background: #fff; box-shadow: 0 0 0 2px rgba(53,105,232,.12), 0 8px 18px rgba(35,75,153,.12); }
+.school-calendar-month.is-active::before { background: #ff7a1a; }
+.school-calendar-month-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0 0 7px;
+  color: #132039;
+  font-size: 11px;
+  font-weight: 800;
+}
+.school-calendar-month-heading > span { color: #8190a8; font-size: 9px; font-weight: 700; }
+.school-calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; }
+.school-calendar-weekday,
+.school-calendar-date { min-height: 15px; font-size: 8px; }
+.school-calendar-weekday { font-size: 7px; }
+.school-calendar-date--event { background: #285ad2; }
+.school-calendar-event {
+  display: flex;
+  align-items: center;
+  min-height: 17px;
+  margin: 6px 0 0;
+  padding-top: 5px;
+  border-top: 1px solid #e7edf8;
+  color: #4b5b74;
+  font-size: 8px;
+  line-height: 1.2;
+}
+.school-calendar-event > i { flex-basis: 6px; width: 6px; height: 6px; margin-right: 5px; margin-top: 0; }
+.school-calendar-note { margin-top: 14px; }
+.school-calendar-note > span { color: #34435c; }
+.school-calendar-note > p { color: #5f6f87; }
+@keyframes school-calendar-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 1000px) {
+  .school-calendar-layout { grid-template-columns: minmax(190px, .65fr) minmax(0, 2fr); gap: 12px; }
+  .school-calendar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .school-calendar-layout { grid-template-columns: 1fr; }
+  .school-calendar-agenda { min-height: 0; padding: 18px; }
+  .school-calendar-agenda::after { display: none; }
+  .school-calendar-agenda-count { margin-top: 16px; }
+  .school-calendar-progress { margin-top: 12px; }
+  .school-calendar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .school-calendar-month { padding: 10px 9px 8px; }
+  .school-calendar-month-heading { font-size: 11px; }
+  .school-calendar-weekday,
+  .school-calendar-date { min-height: 17px; font-size: 9px; }
+  .school-calendar-weekday { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .school-calendar-agenda-detail { animation: none; }
+  .school-calendar-progress > span,
+  .school-calendar-month,
+  .school-calendar-controls button { transition: none; }
+}
