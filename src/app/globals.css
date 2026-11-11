@@ -184,24 +184,6 @@ h1,h2,h3,p {
   background: rgba(255, 255, 255, 0.05);
 }
 
-.nav-links > a:not(.header-cta).is-active {
-  color: #ffffff;
-  background: rgba(43, 102, 245, 0.1);
-  border-color: rgba(43, 102, 245, 0.3);
-}
-
-.nav-links > a:not(.header-cta).is-active::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 12px;
-  right: 12px;
-  height: 2px;
-  background: var(--blue);
-  border-radius: 2px;
-  box-shadow: 0 0 8px rgba(43, 102, 245, 0.7);
-}
-
 .mobile-cta-wrapper {
   display: none;
 }
@@ -473,6 +455,10 @@ h1,h2,h3,p {
 
 .section {
   padding-block:100px
+}
+
+main.section {
+  padding-top: 24px;
 }
 
 h2 {
@@ -1620,10 +1606,6 @@ h2>span {
     border: 1px solid rgba(255, 255, 255, 0.04);
   }
 
-  .nav-links > a.is-active::after {
-    display: none;
-  }
-
   .mobile-cta-wrapper {
     display: block;
     width: 100%;
@@ -1788,6 +1770,10 @@ h2>span {
 
 .section {
   padding-block:65px
+}
+
+main.section {
+  padding-top: 18px;
 }
 
 .about {
@@ -3021,7 +3007,7 @@ h2>span {
 .course-hero {
   background: radial-gradient(circle at 12% 20%, rgba(43, 102, 245, 0.12) 0%, transparent 45%),
               linear-gradient(180deg, rgba(12, 21, 39, 0.85) 0%, rgba(7, 12, 24, 0.98) 100%);
-  padding: 45px 0 65px;
+  padding: 24px 0 65px;
   border-bottom: 1px solid var(--line);
 }
 .course-hero .eyebrow {
@@ -3111,7 +3097,7 @@ h2>span {
 .related-courses > a + a { margin-top: 12px; }
 .simple-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-block: 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 @media(max-width:900px) { .course-detail-grid { gap: 25px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } .course-inquiry { padding: 22px; } }
-@media(max-width:700px) { .course-nav nav { gap: 12px; } .course-nav nav > .button { display: none; } .course-nav nav > a { font-size: 10px; } .course-hero { padding-block: 30px 45px; } .course-hero h1 { font-size: 38px; letter-spacing: -1.3px; } .course-intro { font-size: 14px; } .course-detail-grid { grid-template-columns: 1fr; padding-top: 30px; } .course-cover { height: 240px; } .course-inquiry { position: static; } .course-detail-block h2 { font-size: 26px; } }
+@media(max-width:700px) { .course-nav nav { gap: 12px; } .course-nav nav > .button { display: none; } .course-nav nav > a { font-size: 10px; } .course-hero { padding-block: 20px 45px; } .course-hero h1 { font-size: 38px; letter-spacing: -1.3px; } .course-intro { font-size: 14px; } .course-detail-grid { grid-template-columns: 1fr; padding-top: 30px; } .course-cover { height: 240px; } .course-inquiry { position: static; } .course-detail-block h2 { font-size: 26px; } }
 
 /* =========================================================
    Subpages & Summary Homepage Styles
