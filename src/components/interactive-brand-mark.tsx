@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef, type CSSProperties } from "react";
+import { ChevronUp, ChevronDown } from "lucide-react";
 import { ShieldMark, type ShieldPiece } from "./shield-mark";
 
 export const brandColors = {
@@ -29,66 +30,164 @@ export const brandColors = {
 
 export type BrandColor = keyof typeof brandColors;
 
-// En sentido del reloj (arriba: azul -> derecha: rojo -> izquierda: naranja)
 const CYCLE_ORDER: BrandColor[] = ["azul", "rojo", "naranja"];
-const CYCLE_INTERVAL_MS = 3800;
+const CYCLE_INTERVAL_MS = 4000;
+const VIRTUAL_LIST: BrandColor[] = [
+  ...CYCLE_ORDER,
+  ...CYCLE_ORDER,
+  ...CYCLE_ORDER,
+]; // 9 elementos: [0..2], [3..5 (centro)], [6..8]
 
 export function InteractiveBrandMark({
   onColorChange,
 }: {
   onColorChange?: (color: BrandColor) => void;
 } = {}) {
-  const [selected, setSelected] = useState<BrandColor>("azul");
-  const [isPaused, setIsPaused] = useState(false);
-  const pauseTimerRef = useRef<NodeJS.Timeout | null>(null);
+  // offsetIndex 3 = azul (set 1, posición central)
+  const [offsetIndex, setOffsetIndex] = useState(3);
+  const [isTransitioning, setIsTransitioning] = useState(true);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const isHoveredRef = useRef(false);
+  const touchStartY = useRef(0);
+  const lastWheelTime = useRef(0);
 
-  // Notificar cambio de color activo al contenedor padre
+  const activeColorIndex = ((offsetIndex % 3) + 3) % 3;
+  const activeColor = CYCLE_ORDER[activeColorIndex];
+  const activeBrand = brandColors[activeColor];
+
+  // Notificar cambio de color activo al contenedor padre para iluminar el borde inferior de la sección
   useEffect(() => {
-    onColorChange?.(selected);
-  }, [selected, onColorChange]);
+    onColorChange?.(activeColor);
+  }, [activeColor, onColorChange]);
 
-  // Bucle automático en sentido del reloj (Azul -> Rojo -> Naranja -> Azul...)
-  useEffect(() => {
-    if (isPaused) return;
-
-    const interval = setInterval(() => {
-      setSelected((prev) => {
-        const nextIdx = (CYCLE_ORDER.indexOf(prev) + 1) % CYCLE_ORDER.length;
-        return CYCLE_ORDER[nextIdx];
-      });
-    }, CYCLE_INTERVAL_MS);
-
-    return () => clearInterval(interval);
-  }, [isPaused]);
-
-  // Selección manual por clic en pieza o título
-  const handleSelect = useCallback((color: BrandColor) => {
-    setSelected(color);
-    setIsPaused(true);
-
-    if (pauseTimerRef.current) {
-      clearTimeout(pauseTimerRef.current);
-    }
-    // Reanudar el ciclo automático tras 7 segundos de inactividad
-    pauseTimerRef.current = setTimeout(() => {
-      setIsPaused(false);
-    }, 7000);
+  // Avanzar hacia abajo (baja el carrusel, decrementando el índice)
+  const handleDown = useCallback(() => {
+    setIsTransitioning(true);
+    setOffsetIndex((prev) => prev - 1);
   }, []);
 
+  // Retroceder hacia arriba (sube el carrusel, incrementando el índice)
+  const handleUp = useCallback(() => {
+    setIsTransitioning(true);
+    setOffsetIndex((prev) => prev + 1);
+  }, []);
+
+  // Reiniciar el contador exactamente a 4 segundos completos
+  const resetTimer = useCallback(() => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    if (isHoveredRef.current) return;
+
+    timerRef.current = setTimeout(() => {
+      // El carrusel avanza automáticamente hacia abajo
+      handleDown();
+    }, CYCLE_INTERVAL_MS);
+  }, [handleDown]);
+
+  // Cada vez que cambia el índice activo, se inicia el contador de 4 segundos
+  useEffect(() => {
+    resetTimer();
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, [offsetIndex, resetTimer]);
+
+  // Selección manual de color (por clic en pieza de escudo, tarjeta o dot)
+  const handleSelectColor = useCallback((color: BrandColor) => {
+    setIsTransitioning(true);
+
+    const targetIdx = CYCLE_ORDER.indexOf(color);
+    setOffsetIndex((prev) => {
+      const currentMod = ((prev % 3) + 3) % 3;
+      let diff = targetIdx - currentMod;
+      if (diff === 2) diff = -1;
+      if (diff === -2) diff = 1;
+      return prev + diff;
+    });
+
+    // Reinicia el contador de 4 segundos completos
+    resetTimer();
+  }, [resetTimer]);
+
+  // Reseteo silencioso al finalizar la transición cuando se sale del rango central [3, 4, 5]
+  const handleTransitionEnd = useCallback(() => {
+    const currentMod = ((offsetIndex % 3) + 3) % 3;
+    const normalized = 3 + currentMod;
+    if (normalized !== offsetIndex) {
+      setIsTransitioning(false);
+      setOffsetIndex(normalized);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsTransitioning(true);
+        });
+      });
+    }
+  }, [offsetIndex]);
+
   const handleMouseEnter = useCallback(() => {
-    setIsPaused(true);
+    isHoveredRef.current = true;
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
   }, []);
 
   const handleMouseLeave = useCallback(() => {
-    if (pauseTimerRef.current) {
-      clearTimeout(pauseTimerRef.current);
+    isHoveredRef.current = false;
+    resetTimer();
+  }, [resetTimer]);
+
+  // Soporte para rueda del mouse (scroll vertical suave sobre el carrusel)
+  const handleWheel = (e: React.WheelEvent) => {
+    const now = Date.now();
+    if (now - lastWheelTime.current < 400) return;
+    if (Math.abs(e.deltaY) < 25) return;
+    lastWheelTime.current = now;
+
+    if (e.deltaY > 0) {
+      handleDown();
+    } else {
+      handleUp();
     }
-    setIsPaused(false);
-  }, []);
+    resetTimer();
+  };
+
+  // Soporte táctil para deslizar arriba / abajo
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const diff = touchStartY.current - e.changedTouches[0].clientY;
+    if (Math.abs(diff) > 35) {
+      if (diff > 0) {
+        handleDown();
+      } else {
+        handleUp();
+      }
+      resetTimer();
+    }
+  };
+
+  // Navegación con teclado (Flecha Arriba / Flecha Abajo)
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      handleDown();
+      resetTimer();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      handleUp();
+      resetTimer();
+    }
+  };
 
   return (
     <div className="brand-showcase-container">
-      {/* Columna Izquierda: Escudo en tamaño grande (sin botones debajo) */}
+      {/* Columna Izquierda: Escudo interactivo en tamaño grande */}
       <div
         className="brand-interactive-stage"
         onMouseEnter={handleMouseEnter}
@@ -102,8 +201,8 @@ export function InteractiveBrandMark({
         >
           {/* 1. Escudo vectorial simétrico definido */}
           <ShieldMark
-            active={selected}
-            onSelect={(p: ShieldPiece) => handleSelect(p as BrandColor)}
+            active={activeColor}
+            onSelect={(p: ShieldPiece) => handleSelectColor(p as BrandColor)}
           />
 
           {/* 2. Tipografía vectorizada PROCICA —— TS5 —— */}
@@ -155,47 +254,124 @@ export function InteractiveBrandMark({
         </svg>
       </div>
 
-      {/* Columna Derecha: Únicamente Misión, Visión y Valores (Título y texto) */}
+      {/* Columna Derecha: Carrusel vertical con Misión, Visión y Valores */}
       <div
         className="brand-reactive-panel"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
+        style={
+          {
+            "--pillar-active-color": activeBrand.color,
+            "--pillar-active-glow": activeBrand.colorGlow,
+          } as CSSProperties
+        }
       >
-        <div className="brand-pillars-list" role="list">
-          {CYCLE_ORDER.map((key) => {
-            const item = brandColors[key];
-            const isSelected = selected === key;
+        <div className="brand-vertical-carousel-wrapper">
+          {/* Ventana de visualización del carrusel (muestra 3 tarjetas centradas en la activa) */}
+          <div
+            className="brand-carousel-viewport"
+            tabIndex={0}
+            role="region"
+            aria-label="Carrusel vertical de Misión, Visión y Valores"
+            onWheel={handleWheel}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            onKeyDown={handleKeyDown}
+          >
+            <div
+              className="brand-carousel-track"
+              onTransitionEnd={handleTransitionEnd}
+              style={
+                {
+                  "--card-offset": offsetIndex,
+                  transition: isTransitioning
+                    ? "transform 0.52s cubic-bezier(0.16, 1, 0.3, 1)"
+                    : "none",
+                } as CSSProperties
+              }
+            >
+              {VIRTUAL_LIST.map((key, idx) => {
+                const item = brandColors[key];
+                const isActive = idx === offsetIndex;
 
-            return (
-              <article
-                key={key}
-                role="button"
-                tabIndex={0}
-                aria-pressed={isSelected}
-                onClick={() => handleSelect(key)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    handleSelect(key);
-                  }
-                }}
-                className={`brand-pillar-card ${isSelected ? "is-active" : "is-inactive"}`}
-                style={
-                  {
-                    "--pillar-color": item.color,
-                    "--pillar-glow": item.colorGlow,
-                  } as CSSProperties
-                }
-              >
-                {/* Franja vertical izquierda en su respectivo color */}
-                <div className="brand-pillar-bar" />
-                <div className="brand-pillar-body">
-                  <h3 className="brand-pillar-title">{item.label}</h3>
-                  <p className="brand-pillar-text">{item.text}</p>
-                </div>
-              </article>
-            );
-          })}
+                return (
+                  <article
+                    key={`${key}-${idx}`}
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={isActive}
+                    onClick={() => handleSelectColor(key)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleSelectColor(key);
+                      }
+                    }}
+                    className={`brand-pillar-card ${isActive ? "is-active" : "is-inactive"}`}
+                    style={
+                      {
+                        "--pillar-color": item.color,
+                        "--pillar-glow": item.colorGlow,
+                      } as CSSProperties
+                    }
+                  >
+                    {/* Franja vertical izquierda con el color respectivo */}
+                    <div className="brand-pillar-bar" />
+                    <div className="brand-pillar-body">
+                      <h3 className="brand-pillar-title">{item.label}</h3>
+                      <p className="brand-pillar-text">{item.text}</p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Controles de navegación vertical (Arriba, Dots, Abajo) */}
+          <div
+            className="brand-carousel-controls"
+            aria-label="Controles del carrusel de pilares"
+          >
+            <button
+              type="button"
+              className="brand-carousel-nav-btn"
+              onClick={handleUp}
+              aria-label="Deslizar hacia arriba"
+              title="Arriba"
+            >
+              <ChevronUp size={20} />
+            </button>
+
+            <div className="brand-carousel-dots" role="tablist">
+              {CYCLE_ORDER.map((key) => {
+                const isSelected = activeColor === key;
+                const item = brandColors[key];
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => handleSelectColor(key)}
+                    className={`brand-carousel-dot ${isSelected ? "is-active" : ""}`}
+                    style={{ "--dot-color": item.color } as CSSProperties}
+                    aria-label={`Ver ${item.label}`}
+                    title={item.label}
+                  />
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              className="brand-carousel-nav-btn"
+              onClick={handleDown}
+              aria-label="Deslizar hacia abajo"
+              title="Abajo"
+            >
+              <ChevronDown size={20} />
+            </button>
+          </div>
         </div>
       </div>
     </div>

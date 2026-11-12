@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { NosotrosEscudoSection } from "@/components/nosotros-escudo-section";
+import { NosotrosDivider } from "@/components/nosotros-divider";
 import { canonical } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -39,16 +40,6 @@ export default function NosotrosPage() {
                   <div className="sign-rivet sign-rivet-bl" aria-hidden="true" />
                   <div className="sign-rivet sign-rivet-br" aria-hidden="true" />
 
-                  {/* Cabecera técnica de señalización */}
-                  <div className="sign-header-bar">
-                    <div className="sign-hazard-stripes" aria-hidden="true" />
-                    <div className="sign-header-content">
-                      <span className="sign-header-icon" aria-hidden="true">⚠</span>
-                      <span className="sign-header-tag">NORMA NOM-STPS // INFORMACIÓN INSTITUCIONAL</span>
-                    </div>
-                    <div className="sign-hazard-stripes" aria-hidden="true" />
-                  </div>
-
                   {/* Contenido */}
                   <div className="sign-body">
                     <h1 className="nosotros-title">
@@ -82,6 +73,9 @@ export default function NosotrosPage() {
               </div>
             </div>
           </div>
+
+          {/* Divisor industrial tecnológico (50/50) entre Quiénes Somos y Escudo */}
+          <NosotrosDivider />
         </section>
 
         {/* ========================================================= */}

@@ -2822,36 +2822,84 @@ main.section {
   user-select: none;
 }
 
-/* Right Column: Clean Misión, Visión, Valores */
+/* Right Column: Carrusel Vertical Misión, Visión, Valores */
 .brand-reactive-panel {
   display: flex;
   flex-direction: column;
   width: 100%;
+  --pillar-card-h: 156px;
+  --pillar-card-gap: 18px;
 }
 
-.brand-pillars-list {
+.brand-vertical-carousel-wrapper {
   display: flex;
-  flex-direction: column;
-  gap: 28px;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 28px);
   width: 100%;
 }
 
+/* Ventana de visualización del carrusel: muestra 3 tarjetas alineadas verticalmente */
+.brand-carousel-viewport {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: calc(3 * var(--pillar-card-h, 156px) + 2 * var(--pillar-card-gap, 18px));
+  border-radius: 16px;
+  outline: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 4%,
+    rgba(0, 0, 0, 1) 96%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 4%,
+    rgba(0, 0, 0, 1) 96%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.brand-carousel-viewport:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+/* Pista deslizante con transformación vertical */
+.brand-carousel-track {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pillar-card-gap, 18px);
+  width: 100%;
+  will-change: transform;
+  transform: translateY(
+    calc(-1 * (var(--card-offset, 3) - 1) * (var(--pillar-card-h, 156px) + var(--pillar-card-gap, 18px)))
+  );
+}
+
+/* Tarjetas individuales de pilares */
 .brand-pillar-card {
   position: relative;
   display: flex;
   flex-direction: row;
   align-items: stretch;
+  height: var(--pillar-card-h, 156px);
+  min-height: var(--pillar-card-h, 156px);
+  max-height: var(--pillar-card-h, 156px);
+  box-sizing: border-box;
   border-radius: 12px;
   background: rgba(15, 23, 42, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   overflow: hidden;
   cursor: pointer;
   outline: none;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.35s ease,
-              background-color 0.35s ease,
-              box-shadow 0.35s ease,
-              opacity 0.35s ease;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.45s ease,
+              background-color 0.45s ease,
+              box-shadow 0.45s ease,
+              opacity 0.45s ease;
   user-select: none;
 }
 
@@ -2860,13 +2908,13 @@ main.section {
   width: 6px;
   flex-shrink: 0;
   background: var(--pillar-color);
-  transition: width 0.3s ease, box-shadow 0.3s ease;
+  transition: width 0.35s ease, box-shadow 0.35s ease;
 }
 
 .brand-pillar-card:hover {
-  opacity: 0.9 !important;
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(18, 28, 51, 0.65);
+  opacity: 0.92 !important;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(18, 28, 51, 0.7);
 }
 
 .brand-pillar-card:focus-visible {
@@ -2874,13 +2922,14 @@ main.section {
   outline-offset: 2px;
 }
 
+/* Tarjeta activa (resaltada en el centro del carrusel) */
 .brand-pillar-card.is-active {
   opacity: 1 !important;
-  transform: translateX(8px);
-  border-color: rgba(255, 255, 255, 0.16);
-  background: rgba(18, 28, 51, 0.85);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5),
-              0 0 32px var(--pillar-glow);
+  transform: scale(1.02);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(18, 28, 51, 0.9);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55),
+              0 0 30px var(--pillar-glow);
 }
 
 .brand-pillar-card.is-active .brand-pillar-bar {
@@ -2890,18 +2939,20 @@ main.section {
 
 .brand-pillar-card.is-inactive {
   opacity: 0.38;
+  transform: scale(0.985);
 }
 
 .brand-pillar-body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 30px 38px;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 30px;
   flex: 1;
 }
 
 .brand-pillar-title {
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -2916,8 +2967,8 @@ main.section {
 }
 
 .brand-pillar-text {
-  font-size: 15.5px;
-  line-height: 1.85;
+  font-size: 14.5px;
+  line-height: 1.65;
   color: #cbd5e1;
   margin: 0;
   transition: color 0.35s ease;
@@ -2925,6 +2976,92 @@ main.section {
 
 .brand-pillar-card.is-active .brand-pillar-text {
   color: #ffffff;
+}
+
+/* Controles de navegación vertical (Flecha Arriba, Indicadores de color, Flecha Abajo) */
+.brand-carousel-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-carousel-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.brand-carousel-nav-btn:hover {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(255, 255, 255, 0.38);
+  transform: scale(1.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.brand-carousel-nav-btn:active {
+  transform: scale(0.92);
+}
+
+.brand-carousel-dots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.brand-carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.3s ease,
+              box-shadow 0.3s ease;
+  outline: none;
+}
+
+.brand-carousel-dot:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.brand-carousel-dot.is-active {
+  height: 24px;
+  background: var(--dot-color, #1d72fe);
+  box-shadow: 0 0 12px var(--dot-color, #1d72fe);
+}
+
+@media (max-width: 900px) {
+  .brand-vertical-carousel-wrapper {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .brand-carousel-controls {
+    flex-direction: row;
+    gap: 16px;
+  }
+  .brand-carousel-dots {
+    flex-direction: row;
+  }
+  .brand-carousel-dot.is-active {
+    width: 24px;
+    height: 8px;
+  }
 }
 
 /* Extended About narrative below the shield */
@@ -3351,8 +3488,26 @@ main.section {
   background: #ffffff;
   color: #090e1a;
   padding: 0;
-  border-bottom: 1px solid #cbd5e1;
+  border-bottom: none;
   position: relative;
+}
+
+/* Divisor industrial tecnológico simétrico 50/50 entre Quiénes Somos y Escudo */
+.nosotros-industrial-divider-wrap {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  display: block;
+  margin-top: -14px;
+  position: relative;
+  z-index: 1;
+}
+
+.nosotros-industrial-divider {
+  display: block;
+  width: 100%;
+  height: clamp(40px, 4vw, 54px);
+  vertical-align: bottom;
 }
 
 .nosotros-section--hero .breadcrumbs {
@@ -3633,6 +3788,8 @@ main.section.nosotros-main {
   width: 22px;
   flex: 1;
   min-height: 56px;
+  position: relative;
+  z-index: 3;
   background: linear-gradient(
     90deg,
     #1e293b 0%,
