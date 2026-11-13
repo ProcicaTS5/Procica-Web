@@ -1,2 +1,0 @@
-import { ShieldCheck, Wrench, Flame } from "lucide-react";
-export const areas = [{ icon: ShieldCheck, title: "Seguridad industrial", text: "Prevención de riesgos, protección personal y respuesta ante emergencias." }, { icon: Wrench, title: "Formación técnica", text: "Habilidades para operadores, técnicos y supervisores de la industria." }, { icon: Flame, title: "Normatividad", text: "Talleres para comprender las disposiciones aplicables a tu sector." }];
