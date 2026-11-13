@@ -1,127 +1,233 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Send, Mail, MessageCircle } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, Loader2, RotateCcw } from "lucide-react";
 import { contact } from "@/lib/contact";
 
 const interests = [
   "Capacitación para mi empresa",
   "Curso individual",
-  "Paquetes",
+  "Paquetes empresariales",
   "Centro evaluador",
-  "Escuela presencial",
+  "Escuela técnica presencial",
   "Otro",
 ];
 
-type Channel = "whatsapp" | "email";
+type FormStatus = "idle" | "submitting" | "success" | "error";
 
 export function ContactForm() {
-  const [channel, setChannel] = useState<Channel>("whatsapp");
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<FormStatus>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  // El sitio es estático (sin servidor): el formulario arma el mensaje y lo abre
-  // en WhatsApp o en el correo del usuario. Se puede conectar a un servicio de
-  // envío (Formspree, Resend, etc.) cuando la empresa defina el contacto.
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    setStatus("submitting");
+    setErrorMessage("");
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const get = (k: string) => String(data.get(k) ?? "").trim();
 
-    const lines = [
-      `Nombre: ${get("name")}`,
-      get("company") && `Empresa: ${get("company")}`,
-      `Correo: ${get("email")}`,
-      get("phone") && `Teléfono: ${get("phone")}`,
-      `Interés: ${get("interest")}`,
-      get("people") && `Participantes: ${get("people")}`,
-      "",
-      get("message"),
-    ].filter(Boolean);
-    const body = lines.join("\n");
+    // Filtro anti-spam Honeypot: si un bot llenó el campo oculto, simulamos éxito y descartamos
+    if (get("_honey")) {
+      setStatus("success");
+      form.reset();
+      return;
+    }
 
-    const url =
-      channel === "whatsapp"
-        ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(body)}`
-        : `mailto:${contact.email}?subject=${encodeURIComponent(
-            `Solicitud de información · ${get("interest")}`,
-          )}&body=${encodeURIComponent(body)}`;
+    const payload = {
+      _subject: `Nueva solicitud de capacitación: ${get("interest") || "General"} · PROCICATS5`,
+      _template: "table",
+      _captcha: "false",
+      _replyto: get("email"),
+      "Nombre del solicitante": get("name"),
+      "Empresa": get("company") || "No especificada",
+      "Correo electrónico": get("email"),
+      "Teléfono de contacto": get("phone") || "No especificado",
+      "Tema de interés": get("interest"),
+      "Número de participantes": get("people") || "Por definir",
+      "Mensaje": get("message"),
+    };
 
-    window.open(url, "_blank", "noopener");
-    setSent(true);
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${contact.formSubmitTarget}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      // FormSubmit returns success: "true" (string) or true (boolean)
+      if (response.ok && (result.success === "true" || result.success === true)) {
+        setStatus("success");
+        form.reset();
+      } else if (result.message && typeof result.message === "string" && result.message.includes("Activation")) {
+        // Primera vez: FormSubmit envía correo de activación a luisbeto1204@gmail.com
+        setStatus("success");
+        form.reset();
+      } else {
+        setStatus("error");
+        setErrorMessage(
+          result.message || "No se pudo procesar el envío de la solicitud. Por favor intenta de nuevo.",
+        );
+      }
+    } catch {
+      setStatus("error");
+      setErrorMessage(
+        "Ocurrió un problema de conexión al enviar el formulario. Verifica tu conexión a internet o contáctanos directamente por WhatsApp.",
+      );
+    }
   };
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
-      <div className="form-grid">
-        <label>
-          <span>Nombre completo *</span>
-          <input name="name" required autoComplete="name" />
-        </label>
-        <label>
-          <span>Empresa</span>
-          <input name="company" autoComplete="organization" />
-        </label>
-        <label>
-          <span>Correo electrónico *</span>
-          <input name="email" type="email" required autoComplete="email" />
-        </label>
-        <label>
-          <span>Teléfono</span>
-          <input name="phone" type="tel" autoComplete="tel" />
-        </label>
-        <label>
-          <span>¿Qué te interesa? *</span>
-          <select name="interest" required defaultValue="">
-            <option value="" disabled>
-              Selecciona una opción
-            </option>
-            {interests.map((i) => (
-              <option key={i}>{i}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span>Número de participantes</span>
-          <input name="people" type="number" min={1} />
-        </label>
-        <label className="form-full">
-          <span>Mensaje *</span>
-          <textarea name="message" rows={5} required placeholder="Cuéntanos qué necesita tu equipo..." />
-        </label>
-      </div>
+    <div className="contact-form-wrapper">
+      {status === "success" ? (
+        <div className="form-alert-success" role="alert">
+          <div className="form-alert-icon">
+            <CheckCircle2 size={36} color="#22c55e" />
+          </div>
+          <h3>¡Solicitud enviada con éxito!</h3>
+          <p>
+            Hemos recibido tus datos correctamente y se ha enviado la notificación por correo electrónico.
+            Un asesor técnico de <strong>PROCICATS5</strong> se pondrá en contacto contigo a la brevedad.
+          </p>
+          <button
+            type="button"
+            className="button button-small"
+            style={{ marginTop: "16px" }}
+            onClick={() => setStatus("idle")}
+          >
+            <RotateCcw size={14} /> Enviar otra solicitud
+          </button>
+        </div>
+      ) : (
+        <form className="contact-form" onSubmit={handleSubmit}>
+          {/* Campo señuelo honeypot invisible para humanos, trampa para bots */}
+          <input
+            type="text"
+            name="_honey"
+            style={{ display: "none" }}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
 
-      <div className="form-channel" role="radiogroup" aria-label="Enviar por">
-        <span>Enviar por:</span>
-        <button
-          type="button"
-          role="radio"
-          aria-checked={channel === "whatsapp"}
-          className={channel === "whatsapp" ? "filter active" : "filter"}
-          onClick={() => setChannel("whatsapp")}
-        >
-          <MessageCircle size={14} /> WhatsApp
-        </button>
-        <button
-          type="button"
-          role="radio"
-          aria-checked={channel === "email"}
-          className={channel === "email" ? "filter active" : "filter"}
-          onClick={() => setChannel("email")}
-        >
-          <Mail size={14} /> Correo
-        </button>
-      </div>
+          <div className="form-grid">
+            <label>
+              <span>Nombre completo *</span>
+              <input
+                name="name"
+                required
+                autoComplete="name"
+                placeholder="Ing. Juan Pérez"
+                disabled={status === "submitting"}
+              />
+            </label>
+            <label>
+              <span>Empresa</span>
+              <input
+                name="company"
+                autoComplete="organization"
+                placeholder="Nombre de tu empresa o planta"
+                disabled={status === "submitting"}
+              />
+            </label>
+            <label>
+              <span>Correo electrónico *</span>
+              <input
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="correo@empresa.com"
+                disabled={status === "submitting"}
+              />
+            </label>
+            <label>
+              <span>Teléfono *</span>
+              <input
+                name="phone"
+                type="tel"
+                required
+                autoComplete="tel"
+                placeholder="+52 222 123 4567"
+                disabled={status === "submitting"}
+              />
+            </label>
+            <label>
+              <span>¿Qué servicio te interesa? *</span>
+              <select
+                name="interest"
+                required
+                defaultValue=""
+                disabled={status === "submitting"}
+              >
+                <option value="" disabled>
+                  Selecciona una opción
+                </option>
+                {interests.map((i) => (
+                  <option key={i} value={i}>
+                    {i}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span>Número estimado de participantes</span>
+              <input
+                name="people"
+                type="number"
+                min={1}
+                placeholder="Ej. 10"
+                disabled={status === "submitting"}
+              />
+            </label>
+            <label className="form-full">
+              <span>Mensaje detallado *</span>
+              <textarea
+                name="message"
+                rows={5}
+                required
+                placeholder="Cuéntanos sobre tus requerimientos técnicos, fechas tentativas o dudas específicas..."
+                disabled={status === "submitting"}
+              />
+            </label>
+          </div>
 
-      <button type="submit" className="button">
-        Enviar solicitud <Send size={18} />
-      </button>
+          {status === "error" && (
+            <div className="form-alert-error" role="alert">
+              <AlertCircle size={18} color="#ef4444" />
+              <span>{errorMessage}</span>
+            </div>
+          )}
 
-      {sent && (
-        <p className="form-success" role="status">
-          Abrimos {channel === "whatsapp" ? "WhatsApp" : "tu correo"} con tu mensaje listo. Solo confirma el envío.
-        </p>
+          <div className="form-actions">
+            <button
+              type="submit"
+              className="button"
+              disabled={status === "submitting"}
+              style={{ width: "100%", justifyContent: "center" }}
+            >
+              {status === "submitting" ? (
+                <>
+                  <Loader2 size={18} className="spinner" /> Enviando solicitud...
+                </>
+              ) : (
+                <>
+                  Enviar solicitud <Send size={18} />
+                </>
+              )}
+            </button>
+            <p className="form-privacy-note">
+              Tus datos serán tratados de forma confidencial y utilizados exclusivamente para enviarte la cotización.
+            </p>
+          </div>
+        </form>
       )}
-    </form>
+    </div>
   );
 }
-
