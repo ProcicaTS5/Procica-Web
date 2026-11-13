@@ -319,7 +319,7 @@ export function HomeClient({ courses }: { courses: Course[] }) {
                 </a>
                 <Link href="/escuela#ubicacion">
                   <span className="home-cta-sign home-cta-sign--location"><MapPin aria-hidden="true" /></span>
-                  <span><small>UBICACIÓN</small>{school.city}</span>
+                  <span><small>UBICACIÓN</small>{school.fullAddress}</span>
                   <ArrowUpRight aria-hidden="true" />
                 </Link>
               </div>

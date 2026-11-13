@@ -4,7 +4,7 @@ import { ArrowUpRight, Mail, Phone, MapPin, MessageSquare, Clock } from "lucide-
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ContactForm } from "@/components/contact-form";
-import { contact, school } from "@/lib/contact";
+import { contact, school, mapLinkUrl } from "@/lib/contact";
 import { canonical } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -24,38 +24,19 @@ export default function ContactoPage() {
           <span>Contacto</span>
         </div>
 
-        {/* Hero Section con atmósfera industrial */}
-        <section className="page-hero-banner">
-          <div className="page-hero-atmosphere" aria-hidden="true" />
-          <div className="page-hero-content">
-            <p className="eyebrow light">
-              <span /> ATENCIÓN PERSONALIZADA
-            </p>
-            <h1 className="page-hero-title">
-              Hablemos de
-              <br />
-              <span>tu capacitación.</span>
-            </h1>
-            <p className="page-hero-lead">
-              El primer paso es conversar. Llena el formulario o comunícate por nuestros canales
-              directos y te responderemos a la brevedad con una propuesta diseñada a la medida de tu equipo.
-            </p>
-          </div>
-        </section>
-
-        <div className="contact-page">
+        <div className="contact-page" style={{ marginTop: "16px" }}>
           <div>
             <div className="section-heading" style={{ marginBottom: "24px" }}>
               <div>
                 <p className="eyebrow">CANALES DIRECTOS</p>
-                <h2>
-                  Estamos a tu <span>disposición.</span>
-                </h2>
+                <h1 style={{ fontSize: "clamp(30px, 3.5vw, 44px)", fontWeight: 800, letterSpacing: "-1px", color: "#ffffff", margin: "4px 0 10px" }}>
+                  CONTACTOS
+                </h1>
               </div>
               <p>Respuesta ágil para empresas y profesionales en toda la República.</p>
             </div>
 
-            <div className="home-cta-contact-list" role="group" aria-label="Canales de contacto directo" style={{ marginBottom: "28px" }}>
+            <div className="home-cta-contact-list contact-direct-channels" role="group" aria-label="Canales de contacto directo" style={{ marginBottom: "28px" }}>
               <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
                 <span className="home-cta-sign home-cta-sign--whatsapp">
                   <Phone aria-hidden="true" />
@@ -78,7 +59,7 @@ export default function ContactoPage() {
                 <ArrowUpRight aria-hidden="true" />
               </a>
 
-              <Link href="/escuela#ubicacion">
+              <a href={mapLinkUrl(school.mapQuery)} target="_blank" rel="noreferrer">
                 <span className="home-cta-sign home-cta-sign--location">
                   <MapPin aria-hidden="true" />
                 </span>
@@ -87,7 +68,7 @@ export default function ContactoPage() {
                   {school.address}, {school.city}
                 </span>
                 <ArrowUpRight aria-hidden="true" />
-              </Link>
+              </a>
             </div>
 
             <div
@@ -105,7 +86,7 @@ export default function ContactoPage() {
             >
               <Clock size={20} color="var(--orange, #ff7a00)" style={{ flexShrink: 0 }} />
               <span>
-                <strong>Horario de atención:</strong> {school.schedule}. Guardias activas para emergencias industriales.
+                <strong style={{ color: "#ffffff" }}>Horario de atención:</strong> {school.schedule}. Guardias activas para emergencias industriales.
               </span>
             </div>
           </div>

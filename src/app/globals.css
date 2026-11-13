@@ -4098,6 +4098,47 @@ main.section.nosotros-main {
   gap: 48px;
   align-items: start;
 }
+/* Canales directos en tema oscuro (alta legibilidad y contraste) */
+.contact-direct-channels > a,
+.contact-page .home-cta-contact-list > a {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  padding-inline: 8px;
+  min-height: 64px;
+}
+.contact-direct-channels > a:last-child,
+.contact-page .home-cta-contact-list > a:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.contact-direct-channels > a:hover,
+.contact-page .home-cta-contact-list > a:hover {
+  color: var(--blue, #1d72fe);
+  background: rgba(255, 255, 255, 0.04);
+}
+.contact-direct-channels > a > span:nth-child(2),
+.contact-page .home-cta-contact-list > a > span:nth-child(2) {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.contact-direct-channels > a > span:nth-child(2) small,
+.contact-page .home-cta-contact-list > a > span:nth-child(2) small {
+  color: #94a3b8;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 3px;
+}
+.contact-direct-channels > a > svg:last-child,
+.contact-page .home-cta-contact-list > a > svg:last-child {
+  color: #94a3b8;
+  transition: color 0.18s, transform 0.18s;
+}
+.contact-direct-channels > a:hover > svg:last-child,
+.contact-page .home-cta-contact-list > a:hover > svg:last-child {
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
 .contact-page-lead h2 {
   font-size: clamp(26px, 3vw, 38px);
   font-weight: 800;

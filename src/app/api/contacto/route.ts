@@ -55,7 +55,7 @@ export async function POST(request: Request) {
 
     const resend = new Resend(apiKey);
     const destination =
-      process.env.CONTACT_DESTINATION_EMAIL || "luisbeto1204@gmail.com";
+      process.env.CONTACT_DESTINATION_EMAIL || "contacto@procicats5.com.mx";
     const fromSender =
       process.env.RESEND_FROM || "PROCICATS5 <onboarding@resend.dev>";
 
