@@ -36,21 +36,18 @@ export function ContactForm() {
     }
 
     const payload = {
-      _subject: `Nueva solicitud de capacitación: ${get("interest") || "General"} · PROCICATS5`,
-      _template: "table",
-      _captcha: "false",
-      _replyto: get("email"),
-      "Nombre del solicitante": get("name"),
-      "Empresa": get("company") || "No especificada",
-      "Correo electrónico": get("email"),
-      "Teléfono de contacto": get("phone") || "No especificado",
-      "Tema de interés": get("interest"),
-      "Número de participantes": get("people") || "Por definir",
-      "Mensaje": get("message"),
+      name: get("name"),
+      company: get("company"),
+      email: get("email"),
+      phone: get("phone"),
+      interest: get("interest"),
+      people: get("people"),
+      message: get("message"),
+      _honey: get("_honey"),
     };
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${contact.formSubmitTarget}`, {
+      const response = await fetch("/api/contacto", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -61,12 +58,7 @@ export function ContactForm() {
 
       const result = await response.json().catch(() => ({}));
 
-      // FormSubmit returns success: "true" (string) or true (boolean)
-      if (response.ok && (result.success === "true" || result.success === true)) {
-        setStatus("success");
-        form.reset();
-      } else if (result.message && typeof result.message === "string" && result.message.includes("Activation")) {
-        // Primera vez: FormSubmit envía correo de activación a luisbeto1204@gmail.com
+      if (response.ok && result.success) {
         setStatus("success");
         form.reset();
       } else {
