@@ -3498,7 +3498,7 @@ main.section {
   overflow: hidden;
   line-height: 0;
   display: block;
-  margin-top: -14px;
+  margin-top: 0;
   position: relative;
   z-index: 1;
 }
@@ -3597,287 +3597,42 @@ main.section.nosotros-main {
 }
 
 /* =========================================================
-   Nosotros: Quiénes Somos Hero (Split layout)
+   Nosotros: Quiénes Somos Hero (Clean & Modern Layout)
    ========================================================= */
 .nosotros-hero {
   min-height: auto;
   display: flex;
-  justify-content: space-between;
-  align-items: stretch;
-  gap: clamp(40px, 5vw, 100px);
-  padding: 0;
-  margin-bottom: 0;
-  width: 100%;
-}
-
-.nosotros-sign-column {
-  flex: 0 1 720px;
-  max-width: 720px;
-  display: flex;
   flex-direction: column;
-  align-items: center;
-  position: relative;
-  margin-bottom: 0;
-  padding-bottom: 0;
-}
-
-/* Señalamiento industrial de seguridad: Fondo amarillo y texto contrastado */
-.nosotros-safety-sign {
-  position: relative;
+  align-items: flex-start;
+  padding: clamp(20px, 3vw, 36px) 0 clamp(48px, 6vw, 76px);
   width: 100%;
-  background: linear-gradient(175deg, #fde047 0%, #facc15 50%, #eab308 100%);
-  border: 3.5px solid #090e1a;
-  border-radius: 18px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65),
-              0 0 35px rgba(250, 204, 21, 0.25);
-  padding: clamp(28px, 3.6vw, 44px);
-  z-index: 2;
 }
 
-.nosotros-safety-sign::after {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1.5px dashed rgba(9, 14, 26, 0.4);
-  border-radius: 12px;
-  pointer-events: none;
-}
-
-/* Remaches metálicos en las 4 esquinas */
-.sign-rivet {
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #cbd5e1 50%, #475569 100%);
-  border: 1px solid rgba(9, 14, 26, 0.9);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.9);
-  z-index: 4;
-}
-.sign-rivet::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 15%;
-  right: 15%;
-  height: 1.5px;
-  background: #1e293b;
-  transform: translateY(-50%) rotate(45deg);
-}
-.sign-rivet-tl { top: 14px; left: 14px; }
-.sign-rivet-tr { top: 14px; right: 14px; }
-.sign-rivet-bl { bottom: 14px; left: 14px; }
-.sign-rivet-br { bottom: 14px; right: 14px; }
-
-/* Barra superior de cabecera técnica con contraste oscuro */
-.sign-header-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: #090e1a;
-  border: 1px solid rgba(0, 0, 0, 0.9);
-  border-radius: 8px;
-  padding: 8px 14px;
-  margin-bottom: 24px;
-  overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-}
-
-.sign-header-content {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-}
-
-.sign-header-icon {
-  color: #facc15;
-  font-size: 14px;
-  line-height: 1;
-}
-
-.sign-header-tag {
-  color: #facc15;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-}
-
-.sign-hazard-stripes {
-  flex: 1;
-  height: 8px;
-  min-width: 24px;
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(250, 204, 21, 0.9),
-    rgba(250, 204, 21, 0.9) 5px,
-    transparent 5px,
-    transparent 10px
-  );
-  border-radius: 2px;
-  opacity: 0.9;
-}
-
-.sign-body {
-  position: relative;
-  z-index: 2;
+.nosotros-hero-content {
+  width: 100%;
+  max-width: 960px;
 }
 
 .nosotros-title {
-  font-size: clamp(44px, 5.2vw, 68px);
+  font-size: clamp(38px, 4.8vw, 64px);
   font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -2px;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
   color: #090e1a;
-  margin: 0 0 22px;
+  margin: 0 0 24px;
 }
 
 .nosotros-title span {
   color: #103bbb;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .nosotros-lead-text {
-  font-size: clamp(21px, 2.1vw, 28px);
-  line-height: 1.55;
-  color: #090e1a;
-  font-weight: 600;
-  letter-spacing: -0.3px;
-}
-
-/* Conjunto estructural del tubo de montaje conectado a la línea HR */
-.sign-pole-assembly {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  width: 100%;
-  margin-top: -1px;
-  position: relative;
-  z-index: 2;
-  flex: 1;
-}
-
-.sign-pole-bracket {
-  width: 52px;
-  height: 12px;
-  background: linear-gradient(180deg, #64748b 0%, #334155 100%);
-  border: 1px solid #94a3b8;
-  border-radius: 3px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
-  position: relative;
-  flex-shrink: 0;
-}
-.sign-pole-bracket::before,
-.sign-pole-bracket::after {
-  content: "";
-  position: absolute;
-  top: 2.5px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff 0%, #94a3b8 60%, #334155 100%);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-}
-.sign-pole-bracket::before { left: 8px; }
-.sign-pole-bracket::after { right: 8px; }
-
-.sign-pole-tube {
-  width: 22px;
-  flex: 1;
-  min-height: 56px;
-  position: relative;
-  z-index: 3;
-  background: linear-gradient(
-    90deg,
-    #1e293b 0%,
-    #475569 22%,
-    #cbd5e1 45%,
-    #f8fafc 52%,
-    #64748b 78%,
-    #1e293b 100%
-  );
-  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.45), -2px 0 6px rgba(0, 0, 0, 0.45);
-  border-inline: 1px solid rgba(255, 255, 255, 0.15);
-  border-bottom: none;
-  margin-bottom: -1px;
-}
-
-.nosotros-hero-photo-wrapper {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  padding-bottom: 0;
-}
-
-.nosotros-hero-photo-frame {
-  position: relative;
-  height: clamp(380px, 46vw, 490px);
-  width: clamp(380px, 46vw, 490px);
-  aspect-ratio: 1 / 1;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55),
-              0 0 0 1px rgba(43, 102, 245, 0.2),
-              0 0 45px rgba(43, 102, 245, 0.12);
-  background: #0c1424;
-}
-
-.nosotros-hero-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.nosotros-hero-photo-frame:hover .nosotros-hero-photo {
-  transform: scale(1.04);
-}
-
-@media (max-width: 1100px) {
-  .nosotros-hero {
-    gap: 40px;
-  }
-  .nosotros-sign-column {
-    flex: 1 1 auto;
-    max-width: none;
-  }
-  .nosotros-hero-photo-frame {
-    height: clamp(340px, 42vw, 440px);
-    width: clamp(340px, 42vw, 440px);
-  }
-}
-
-@media (max-width: 900px) {
-  .nosotros-hero {
-    min-height: auto;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-    padding: 0 0 40px;
-  }
-  .sign-pole-assembly {
-    flex: none;
-  }
-  .sign-pole-tube {
-    flex: none;
-    height: 44px;
-    min-height: 44px;
-  }
-  .nosotros-hero-photo-wrapper {
-    justify-content: center;
-    padding-bottom: 0;
-  }
-  .nosotros-hero-photo-frame {
-    width: min(100%, 420px);
-    height: auto;
-    aspect-ratio: 1 / 1;
-  }
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.8;
+  color: #334155;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  margin: 0;
 }
 
 /* Quiénes somos: Banner de manifiesto & STPS */

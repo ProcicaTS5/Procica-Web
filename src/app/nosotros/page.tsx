@@ -32,44 +32,17 @@ export default function NosotrosPage() {
             </div>
 
             <div className="nosotros-hero">
-              <div className="nosotros-sign-column">
-                <div className="nosotros-safety-sign">
-                  {/* Remaches metálicos en las 4 esquinas */}
-                  <div className="sign-rivet sign-rivet-tl" aria-hidden="true" />
-                  <div className="sign-rivet sign-rivet-tr" aria-hidden="true" />
-                  <div className="sign-rivet sign-rivet-bl" aria-hidden="true" />
-                  <div className="sign-rivet sign-rivet-br" aria-hidden="true" />
-
-                  {/* Contenido */}
-                  <div className="sign-body">
-                    <h1 className="nosotros-title">
-                      ¿Quiénes <span>somos?</span>
-                    </h1>
-                    <p className="nosotros-lead-text">
-                      Somos una empresa dedicada a brindar servicios integrales de capacitación
-                      industrial, diseñados para elevar la productividad, la seguridad y la
-                      competitividad de tu organización. Contamos con un equipo de instructores
-                      certificados y amplia experiencia en diferentes ramas industriales, lo que nos
-                      permite ofrecer soluciones a la medida de las necesidades de tu empresa.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Tubo de soporte estructural que nace de la línea divisoria */}
-                <div className="sign-pole-assembly" aria-hidden="true">
-                  <div className="sign-pole-bracket" />
-                  <div className="sign-pole-tube" />
-                </div>
-              </div>
-
-              <div className="nosotros-hero-photo-wrapper">
-                <div className="nosotros-hero-photo-frame">
-                  <img
-                    src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85"
-                    alt="Capacitación y formación técnica en planta industrial PROCICATS5"
-                    className="nosotros-hero-photo"
-                  />
-                </div>
+              <div className="nosotros-hero-content">
+                <h1 className="nosotros-title">
+                  ¿Quiénes <span>somos?</span>
+                </h1>
+                <p className="nosotros-lead-text">
+                  Somos una empresa dedicada a brindar servicios integrales de capacitación
+                  industrial, diseñados para elevar la productividad, la seguridad y la
+                  competitividad de tu organización. Contamos con un equipo de instructores
+                  certificados y amplia experiencia en diferentes ramas industriales, lo que nos
+                  permite ofrecer soluciones a la medida de las necesidades de tu empresa.
+                </p>
               </div>
             </div>
           </div>

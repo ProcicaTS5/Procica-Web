@@ -17,17 +17,17 @@ export type ShieldPiece = "azul" | "naranja" | "rojo";
  *   - Geometría estricta sin transformaciones de escala que deformen o separen las piezas.
  */
 
-// Contorno central del marco blanco del escudo
+// Contorno central del escudo negro (ligeramente más ancho respecto a x = 252)
 const SHIELD_PATH =
-  "M 134,108 C 182,44 322,44 370,108 C 365,160 356,220 344,265 C 339,282 329,294 314,305 L 252,352 L 190,305 C 175,294 165,282 160,265 C 148,220 139,160 134,108 Z";
+  "M 124,108 C 176,44 328,44 380,108 C 375,160 365,220 352,265 C 346,282 335,294 319,305 L 252,352 L 185,305 C 169,294 158,282 152,265 C 139,220 129,160 124,108 Z";
 
-// Arco superior azul (Misión)
+// Arco superior azul (Misión) ajustado al ancho del escudo
 const BLUE_PATH =
-  "M 69,74 C 148,-5 356,-5 435,74 L 395,93 C 334,22 170,22 109,93 Z";
+  "M 59,74 C 139,-5 365,-5 445,74 L 405,93 C 341,22 163,22 99,93 Z";
 
 // Ala derecha roja (Visión); el ala izquierda naranja (Valores) es su reflejo exacto en x = 252
 const WING_PATH =
-  "M 432,85 C 422,130 404,215 383,285 C 377,305 366,324 349,335 L 257,395 L 257,366 L 323,325 C 339,315 352,301 359,285 C 376,225 386,155 393,104 Z";
+  "M 442,85 C 432,130 413,215 390,285 C 384,305 372,324 354,334 L 257,395 L 257,366 L 328,322 C 345,313 359,300 366,285 C 385,225 396,155 403,104 Z";
 
 const MIRROR = "matrix(-1 0 0 1 504 0)";
 
@@ -42,9 +42,10 @@ const COLORS: Record<ShieldPiece, string> = {
 type Props = {
   active?: ShieldPiece | null;
   onSelect?: (piece: ShieldPiece) => void;
+  strokeColor?: string;
 };
 
-export function ShieldMark({ active = null, onSelect }: Props) {
+export function ShieldMark({ active = null, onSelect, strokeColor = "#050608" }: Props) {
   const pieceProps = (p: ShieldPiece) => {
     const isSelected = active === p;
     const isOtherSelected = active !== null && !isSelected;
@@ -81,11 +82,11 @@ export function ShieldMark({ active = null, onSelect }: Props) {
       {/* Ala derecha: Rojo (Visión) */}
       <path d={WING_PATH} {...pieceProps("rojo")} />
 
-      {/* Escudo central: fondo negro + marco blanco */}
+      {/* Escudo central: fondo negro + marco negro */}
       <path
         d={SHIELD_PATH}
         fill="#050608"
-        stroke="#ffffff"
+        stroke={strokeColor}
         strokeWidth={RIM}
         strokeLinejoin="round"
       />
@@ -93,10 +94,10 @@ export function ShieldMark({ active = null, onSelect }: Props) {
       {/* Flama central */}
       <image
         href="/images/procicats5-flame.png"
-        x="190"
-        y="95"
-        width="128"
-        height="200"
+        x="180"
+        y="82"
+        width="148"
+        height="230"
         style={{ pointerEvents: "none" }}
       />
     </g>

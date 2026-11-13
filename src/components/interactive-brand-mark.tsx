@@ -205,13 +205,13 @@ export function InteractiveBrandMark({
             onSelect={(p: ShieldPiece) => handleSelectColor(p as BrandColor)}
           />
 
-          {/* 2. Tipografía vectorizada PROCICA —— TS5 —— */}
+          {/* 2. Tipografía vectorizada PROCICA —— TS5 —— (Gris Lobo) */}
           <g className="brand-shield-wordmark">
             <text
               x="252"
-              y="445"
+              y="440"
               textAnchor="middle"
-              fill="#ffffff"
+              fill="#737c88"
               fontSize="38"
               fontWeight="900"
               letterSpacing="2.5"
@@ -221,32 +221,32 @@ export function InteractiveBrandMark({
 
             <g>
               <line
-                x1="116"
-                y1="478"
-                x2="204"
-                y2="478"
-                stroke="var(--red, #ef233c)"
-                strokeWidth="2.5"
+                x1="150"
+                y1="479"
+                x2="195"
+                y2="479"
+                stroke="#737c88"
+                strokeWidth="4"
                 strokeLinecap="round"
               />
               <text
                 x="252"
-                y="486"
+                y="492"
                 textAnchor="middle"
-                fill="var(--red, #ef233c)"
-                fontSize="22"
+                fill="#737c88"
+                fontSize="38"
                 fontWeight="900"
                 letterSpacing="3"
               >
                 TS5
               </text>
               <line
-                x1="300"
-                y1="478"
-                x2="388"
-                y2="478"
-                stroke="var(--red, #ef233c)"
-                strokeWidth="2.5"
+                x1="309"
+                y1="479"
+                x2="354"
+                y2="479"
+                stroke="#737c88"
+                strokeWidth="4"
                 strokeLinecap="round"
               />
             </g>
