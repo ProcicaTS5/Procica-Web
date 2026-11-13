@@ -195,7 +195,7 @@ export function InteractiveBrandMark({
       >
         <svg
           className="brand-interactive-mark-large"
-          viewBox="0 0 504 530"
+          viewBox="0 0 504 570"
           role="img"
           aria-label="Escudo PROCICA TS5 interactivo"
         >
@@ -209,45 +209,43 @@ export function InteractiveBrandMark({
           <g className="brand-shield-wordmark">
             <text
               x="252"
-              y="440"
+              y="464"
               textAnchor="middle"
               fill="#737c88"
-              fontSize="38"
-              fontWeight="900"
-              letterSpacing="2.5"
+              fontSize="78"
+              fontWeight="700"
             >
               PROCICA
             </text>
 
             <g>
               <line
-                x1="150"
-                y1="479"
-                x2="195"
-                y2="479"
+                x1="60"
+                y1="518"
+                x2="168"
+                y2="518"
                 stroke="#737c88"
-                strokeWidth="4"
-                strokeLinecap="round"
+                strokeWidth="12"
+                strokeLinecap="butt"
               />
               <text
                 x="252"
-                y="492"
+                y="544"
                 textAnchor="middle"
                 fill="#737c88"
-                fontSize="38"
-                fontWeight="900"
-                letterSpacing="3"
+                fontSize="78"
+                fontWeight="700"
               >
                 TS5
               </text>
               <line
-                x1="309"
-                y1="479"
-                x2="354"
-                y2="479"
+                x1="336"
+                y1="518"
+                x2="444"
+                y2="518"
                 stroke="#737c88"
-                strokeWidth="4"
-                strokeLinecap="round"
+                strokeWidth="12"
+                strokeLinecap="butt"
               />
             </g>
           </g>

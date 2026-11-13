@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap');
 @import "tailwindcss";
   
 
@@ -117,10 +118,11 @@ h1,h2,h3,p {
 }
 
 .wordmark-brand {
-  font-size: 26px;
-  font-weight: 900;
-  letter-spacing: 1.5px;
-  color: #ffffff;
+  font-family: 'Montserrat', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #737c88;
   line-height: 1;
 }
 
@@ -129,24 +131,25 @@ h1,h2,h3,p {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 5px;
+  margin-top: 4px;
   line-height: 1;
   width: 100%;
 }
 
 .wordmark-ts5 {
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 2.5px;
-  color: var(--red);
+  font-family: 'Montserrat', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #737c88;
   line-height: 1;
 }
 
 .wordmark-line {
   flex: 1;
-  height: 2px;
-  background: var(--red);
-  border-radius: 1px;
+  height: 3px;
+  background: #737c88;
+  border-radius: 0;
 }
 
 .footer-brand {
@@ -1696,11 +1699,15 @@ h2>span {
   }
 
   .wordmark-brand {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .wordmark-ts5 {
-    font-size: 11px;
+    font-size: 20px;
+  }
+
+  .wordmark-line {
+    height: 2.5px;
   }
 
 .hero {
@@ -2780,13 +2787,13 @@ main.section {
 
 /* Main Showcase Container: 2-column row on desktop (borderless, seamless) */
 .brand-showcase-container {
-  max-width: 1380px;
+  max-width: 1260px;
   margin: 0 auto;
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(500px, 600px) 1fr;
+  grid-template-columns: minmax(460px, 530px) 1fr;
   align-items: center;
-  gap: 68px;
+  gap: 56px;
   padding: 20px 0;
   background: transparent !important;
   border: none !important;
@@ -2809,7 +2816,7 @@ main.section {
 .brand-interactive-mark-large {
   display: block;
   width: 100%;
-  max-width: 600px;
+  max-width: 530px;
   height: auto;
   overflow: visible;
   filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.7));
@@ -2818,7 +2825,7 @@ main.section {
 }
 
 .brand-shield-wordmark text {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Montserrat', 'Segoe UI', system-ui, -apple-system, sans-serif;
   user-select: none;
 }
 
