@@ -8,5 +8,5 @@ export const metadata: Metadata = { alternates: { canonical: canonical('/') } };
 export default async function Home() {
   const courses = await getCourses();
   const featured = courses.filter(course => course.featured);
-  return <HomeClient courses={(featured.length ? featured : courses).slice(0, 4)}/>;
+  return <HomeClient courses={featured.length ? featured : courses}/>;
 }

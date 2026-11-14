@@ -9,10 +9,34 @@ import { canonical } from "@/lib/site";
 import { contact } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Capacitaciones | PROCICATS5",
+  title: "Capacitaciones y Cursos Normativos STPS (DC-3) | PROCICATS5",
   description:
-    "Catálogo completo de cursos de seguridad industrial, formación técnica y normatividad, y paquetes para empresas y personas.",
+    "Catálogo de cursos relevantes y normativos STPS con constancia DC-3: NOM-009 Trabajos en Altura, NOM-017 EPP, NOM-027 Corte y Soldadura, NOM-029 Electricidad, NOM-033 Espacios Confinados, NOM-036 Riesgo Ergonómico, Primeros Auxilios, Brigadas y Combate de Incendios.",
+  keywords: [
+    "cursos STPS DC-3",
+    "capacitación seguridad industrial Puebla",
+    "NOM-009-STPS-2011 trabajos en altura",
+    "NOM-017-STPS-2024 equipo de protección personal",
+    "NOM-027-STPS-2008 corte y soldadura",
+    "NOM-029-STPS-2011 trabajos con electricidad",
+    "NOM-033-STPS-2015 espacios confinados",
+    "NOM-036-1-STPS-2018 riesgo ergonómico manejo de cargas",
+    "curso primeros auxilios empresas",
+    "formación de brigadas protección civil",
+    "brigadas multifuncionales emergencias",
+    "manejo de extintores",
+    "prevención y combate de incendios",
+    "PROCICATS5",
+  ],
   alternates: { canonical: canonical("/cursos/") },
+  openGraph: {
+    title: "Capacitaciones y Cursos Normativos STPS | PROCICATS5",
+    description:
+      "Programas formativos de seguridad industrial, normas STPS (DC-3) y brigadas de emergencia para empresas y profesionales.",
+    url: canonical("/cursos/"),
+    type: "website",
+    locale: "es_MX",
+  },
 };
 
 // Paquetes de ejemplo: ajustar contenido y condiciones con la empresa.
@@ -45,10 +69,42 @@ const packages = [
 
 export default async function CoursesPage() {
   const courses = await getCourses();
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Cursos y Capacitaciones Relevantes y Normativas PROCICATS5",
+    itemListElement: courses.map((course, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Course",
+        name: course.title,
+        description: course.description,
+        ...(course.normCode ? { courseCode: course.normCode } : {}),
+        provider: {
+          "@type": "Organization",
+          name: "PROCICATS5",
+          url: canonical("/"),
+        },
+        hasCourseInstance: {
+          "@type": "CourseInstance",
+          courseMode: "Presencial",
+          courseWorkload: course.duration,
+        },
+      },
+    })),
+  };
+
   return (
     <>
       <SiteHeader />
       <main className="container section">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <div className="breadcrumbs">
           <Link href="/">Inicio</Link>
           <span>/</span>

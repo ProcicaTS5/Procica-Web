@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Course } from "@/lib/course-types";
@@ -27,6 +27,18 @@ const photo = (id: string, width = 900) =>
 
 export function HomeClient({ courses }: { courses: Course[] }) {
   const [summarySignFlipped, setSummarySignFlipped] = useState(false);
+  const [randomCourses, setRandomCourses] = useState<Course[]>(() =>
+    courses.slice(0, 4)
+  );
+
+  useEffect(() => {
+    const pool = [...courses];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    setRandomCourses(pool.slice(0, 4));
+  }, [courses]);
 
   return (
     <>
@@ -190,29 +202,24 @@ export function HomeClient({ courses }: { courses: Course[] }) {
             </p>
           </div>
           <div className="course-grid">
-            {courses.map((course) => (
+            {randomCourses.map((course) => (
               <Link
                 key={course.id}
                 className="course-card"
-                href={`/cursos/${course.slug}/`}
+                href="/cursos"
               >
                 <div
                   className="course-image"
                   style={{ backgroundImage: `url("${course.image}")` }}
-                >
-                  <span>
-                    {course.isDemo ? "PROGRAMA DE EJEMPLO" : course.modality}
-                  </span>
-                </div>
+                />
                 <div className="course-body">
-                  <span className="course-category">{course.category}</span>
                   <h3>{course.title}</h3>
                   <div className="course-footer">
                     <span>
                       <Clock3 size={15} /> {course.duration}
                     </span>
                     <span className="course-arrow">
-                      <ArrowUpRight size={20} />
+                      <ArrowRight size={18} />
                     </span>
                   </div>
                 </div>

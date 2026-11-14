@@ -2,6 +2,8 @@ export type Course = {
   id: string;
   slug: string;
   title: string;
+  normCode?: string;
+  isNormative?: boolean;
   category: string;
   description: string;
   duration: string;

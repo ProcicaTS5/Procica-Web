@@ -8,6 +8,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: canonical('/')! },
     { url: canonical('/cursos/')! },
-    ...(await getCourses()).filter(course => !course.isDemo).map(course => ({ url: canonical(`/cursos/${course.slug}/`)! , ...(course.updatedAt ? { lastModified: course.updatedAt } : {}) })),
   ];
 }

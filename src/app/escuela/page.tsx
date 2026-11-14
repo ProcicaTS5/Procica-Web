@@ -183,7 +183,7 @@ export default function EscuelaPage() {
               <span>encontrarnos?</span>
             </h2>
             <p className="school-location-lead">
-              Visítanos para conocer nuestras aulas y simuladores técnicos.
+              Visítanos para conocer nuestras aulas.
             </p>
 
             <div className="home-cta-contact-list school-location-contact-list">
