@@ -8,7 +8,7 @@ export const brandColors = {
   naranja: {
     key: "naranja" as const,
     label: "MISIÓN",
-    text: "Nuestra misión es elevar los estándares de seguridad y competencia técnica en la industria a través de formación práctica, humana y rigurosamente apegada a la normatividad laboral, asegurando que cada trabajador regrese sano y salvo con su familia.",
+    text: "Proteger la vida en cada emergencia con disciplina, orden y vocación de servicio, brindando atención profesional humana y en equipo, con el orgullo de portar el uniforme de PROCICA-TS5",
     color: "#ff7a00",
     colorGlow: "rgba(255, 122, 0, 0.45)",
   },
