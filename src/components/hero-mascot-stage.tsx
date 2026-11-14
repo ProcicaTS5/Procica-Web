@@ -13,8 +13,8 @@ const looks: Array<{
   prop: HeroPropVariant;
 }> = [
   {
-    name: "Instructor de seguridad",
-    outfit: "uniforme negro y casco blanco",
+    name: "Trabajo en alturas",
+    outfit: "arnés de seguridad, cuerdas y casco blanco",
     src: "/images/mascots/beaver-safety-trainer.png",
     width: 1200,
     height: 1500,
@@ -22,7 +22,7 @@ const looks: Array<{
   },
   {
     name: "Bombero",
-    outfit: "traje de bombero con bandas reflejantes",
+    outfit: "traje de bombero con manguera y casco rojo",
     src: "/images/mascots/beaver-firefighter.png",
     width: 1200,
     height: 1500,
@@ -30,7 +30,7 @@ const looks: Array<{
   },
   {
     name: "Mantenimiento industrial",
-    outfit: "overol de trabajo y casco amarillo",
+    outfit: "overol de trabajo, llave inglesa y casco amarillo",
     src: "/images/mascots/beaver-maintenance.png",
     width: 1200,
     height: 1500,

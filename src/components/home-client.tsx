@@ -276,9 +276,9 @@ export function HomeClient({ courses }: { courses: Course[] }) {
                 <Image
                   className="school-mascot"
                   src="/images/mascots/beaver-school-uniform.png"
-                  alt="Castor PROCICA con polo blanco, jeans y botas amarillas, presentando el aula"
-                  width={555}
-                  height={658}
+                  alt="Castor PROCICA con polo blanco institucional, casco de seguridad y portapapeles, presentando la escuela técnica"
+                  width={843}
+                  height={1000}
                   priority
                 />
               </div>

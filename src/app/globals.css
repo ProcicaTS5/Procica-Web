@@ -2565,7 +2565,7 @@ main.section {
 .hero-mascot {
   position:absolute;
   z-index:1;
-  top:50%;
+  top:40%;
   right:4%;
   width:min(48%,590px);
   height:90%;
@@ -2623,7 +2623,7 @@ main.section {
 .hero-prop {
   position:absolute;
   z-index:1;
-  top:50%;
+  top:40%;
   right:4%;
   width:min(48%,590px);
   height:82%;
@@ -2670,7 +2670,7 @@ main.section {
   .hero-mascot {
     top:auto;
     right:auto;
-    bottom:8px;
+    bottom:40px;
     left:50%;
     width:min(92vw,410px);
     height:420px;
@@ -2681,7 +2681,7 @@ main.section {
   .hero-mascot-scale--safety { transform:scale(.82); }
   .hero-mascot-scale--firefighter { transform:scale(.82); }
   .hero-mascot-scale--maintenance { transform:scale(.82); }
-  .hero-prop { top:auto; right:auto; bottom:8px; left:50%; width:min(92vw,410px); height:min(92vw,410px); transform:translateX(-50%) scale(.86); }
+  .hero-prop { top:auto; right:auto; bottom:40px; left:50%; width:min(92vw,410px); height:min(92vw,410px); transform:translateX(-50%) scale(.86); }
   .hero-prop-item { width:min(32vw,142px); height:min(40vw,170px); }
   .hero-prop-item--upper-right { top:5%; right:-5%; }
   .hero-prop-item--lower-left { bottom:2%; left:-12%; }
