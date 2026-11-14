@@ -13,7 +13,6 @@ import {
   Users,
   MapPin,
   Mail,
-  Phone,
   MessageSquare,
 } from "lucide-react";
 import { ExperienceSection } from "@/components/experience-section";
@@ -307,11 +306,6 @@ export function HomeClient({ courses }: { courses: Course[] }) {
                 <MessageSquare size={18} /> Solicitar información <ArrowUpRight size={18} />
               </Link>
               <div className="home-cta-contact-list" role="group" aria-label="Información de contacto">
-                <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
-                  <span className="home-cta-sign home-cta-sign--whatsapp"><Phone aria-hidden="true" /></span>
-                  <span><small>WHATSAPP</small>{contact.whatsappLabel}</span>
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
                 <a href={`mailto:${contact.email}`}>
                   <span className="home-cta-sign home-cta-sign--email"><Mail aria-hidden="true" /></span>
                   <span><small>CORREO</small>{contact.email}</span>

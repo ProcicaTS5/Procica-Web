@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Building2, User, Check, ArrowRight, ArrowUpRight, Phone, Sparkles } from "lucide-react";
+import { Building2, User, Check, ArrowRight, ArrowUpRight, Mail, Sparkles } from "lucide-react";
 import { CourseCatalog } from "@/components/course-catalog";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -135,9 +135,9 @@ export default async function CoursesPage() {
                 <Sparkles size={18} /> Solicitar temario personalizado <ArrowUpRight size={18} />
               </Link>
               <div className="home-cta-contact-list" role="group" aria-label="Información de contacto">
-                <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
-                  <span className="home-cta-sign home-cta-sign--whatsapp"><Phone aria-hidden="true" /></span>
-                  <span><small>WHATSAPP</small>{contact.whatsappLabel}</span>
+                <a href={`mailto:${contact.email}`}>
+                  <span className="home-cta-sign home-cta-sign--email"><Mail aria-hidden="true" /></span>
+                  <span><small>CORREO ELECTRÓNICO</small>{contact.email}</span>
                   <ArrowUpRight aria-hidden="true" />
                 </a>
               </div>

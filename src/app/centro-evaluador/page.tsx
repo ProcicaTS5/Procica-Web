@@ -5,7 +5,6 @@ import {
   Construction,
   ArrowLeft,
   ArrowUpRight,
-  Phone,
   Mail,
   Clock,
 } from "lucide-react";
@@ -83,9 +82,6 @@ export default function CentroEvaluadorPage() {
               <div className="eval-dev-contact">
                 <p>¿Requieres información anticipada para tu empresa?</p>
                 <div className="eval-dev-contact-row">
-                  <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
-                    <Phone size={14} /> WhatsApp: {contact.whatsappLabel}
-                  </a>
                   <a href={`mailto:${contact.email}`}>
                     <Mail size={14} /> {contact.email}
                   </a>

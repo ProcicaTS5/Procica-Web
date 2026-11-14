@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Mail, Phone, MapPin, MessageSquare, Clock } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, MessageSquare, Clock } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ContactForm } from "@/components/contact-form";
@@ -37,17 +37,6 @@ export default function ContactoPage() {
             </div>
 
             <div className="home-cta-contact-list contact-direct-channels" role="group" aria-label="Canales de contacto directo" style={{ marginBottom: "28px" }}>
-              <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
-                <span className="home-cta-sign home-cta-sign--whatsapp">
-                  <Phone aria-hidden="true" />
-                </span>
-                <span>
-                  <small>WHATSAPP EMPRESARIAL</small>
-                  {contact.whatsappLabel}
-                </span>
-                <ArrowUpRight aria-hidden="true" />
-              </a>
-
               <a href={`mailto:${contact.email}`}>
                 <span className="home-cta-sign home-cta-sign--email">
                   <Mail aria-hidden="true" />

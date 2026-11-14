@@ -70,7 +70,7 @@ export function ContactForm() {
     } catch {
       setStatus("error");
       setErrorMessage(
-        "Ocurrió un problema de conexión al enviar el formulario. Verifica tu conexión a internet o contáctanos directamente por WhatsApp.",
+        "Ocurrió un problema de conexión al enviar el formulario. Verifica tu conexión a internet o contáctanos directamente por correo electrónico a contacto@procicats5.com.mx.",
       );
     }
   };

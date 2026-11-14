@@ -12,7 +12,6 @@ import {
   ArrowUpRight,
   MapPin,
   Clock,
-  Phone,
   Mail,
   CheckCircle2,
   Sparkles,
@@ -195,17 +194,6 @@ export default function EscuelaPage() {
                 <span>
                   <small>DIRECCIÓN</small>
                   {school.address}, {school.city}
-                </span>
-                <ArrowUpRight aria-hidden="true" />
-              </a>
-
-              <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
-                <span className="home-cta-sign home-cta-sign--whatsapp">
-                  <Phone aria-hidden="true" />
-                </span>
-                <span>
-                  <small>WHATSAPP</small>
-                  {contact.whatsappLabel}
                 </span>
                 <ArrowUpRight aria-hidden="true" />
               </a>
