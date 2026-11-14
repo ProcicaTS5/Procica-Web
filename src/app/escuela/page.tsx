@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
+  BadgeCheck,
+  Banknote,
   Building2,
-  HardHat,
-  Flame,
-  Zap,
-  ShieldCheck,
+  CreditCard,
+  HeartPulse,
+  Landmark,
+  CalendarDays,
+  UsersRound,
   ArrowUpRight,
   MapPin,
   Clock,
@@ -24,34 +27,22 @@ import { contact, school, mapEmbedUrl, mapLinkUrl } from "@/lib/contact";
 export const metadata: Metadata = {
   title: "Nuestra Escuela Presencial | PROCICATS5",
   description:
-    "Conoce el proyecto de la Escuela Técnica PROCICATS5: un espacio físico especializado en capacitación práctica, simuladores y seguridad industrial.",
+    "Conoce el Curso Técnico en Urgencias Médicas de PROCICATS5: formación práctica, instructores certificados y experiencias vinculadas con Protección Civil Municipal.",
   alternates: { canonical: canonical("/escuela") },
 };
 
 const facilities = [
   {
-    icon: HardHat,
+    icon: Building2,
     accent: "amber",
-    title: "Torre de Entrenamiento en Alturas",
-    desc: "Estructura vertical diseñada para prácticas reales de ascenso, descenso controlado, colocación de líneas de vida y rescate técnico en suspensión.",
+    title: "Prácticas en Protección Civil Municipal",
+    desc: "Durante el curso se realizarán prácticas en Protección Civil Municipal.",
   },
   {
-    icon: Zap,
+    icon: UsersRound,
     accent: "blue",
-    title: "Taller Electromecánico y LOTO",
-    desc: "Bancos de prueba, tableros de control industrial y estaciones de bloqueo y etiquetado para simular desenergización y mantenimiento seguro.",
-  },
-  {
-    icon: Flame,
-    accent: "red",
-    title: "Campo de Prácticas Contra Incendios",
-    desc: "Área controlada con simuladores de fuego real para dominar la técnica de uso de extintores, hidratación y coordinación de brigadistas.",
-  },
-  {
-    icon: ShieldCheck,
-    accent: "green",
-    title: "Módulo de Espacios Confinados",
-    desc: "Cápsula de simulación con monitoreo atmosférico, trípode de rescate y protocolos de ventilación y entrada segura (NOM-033-STPS).",
+    title: "Personal altamente capacitado y certificado",
+    desc: "Acompañamiento de personal altamente capacitado y certificado a lo largo de la formación.",
   },
 ];
 
@@ -68,15 +59,15 @@ export default function EscuelaPage() {
             <div className="school-facilities-inner">
               <header className="school-facilities-heading">
                 <p className="school-facilities-kicker">
-                  <Building2 size={17} aria-hidden="true" /> Nuestras instalaciones
+                  <HeartPulse size={17} aria-hidden="true" /> Curso Técnico en Urgencias Médicas
                 </p>
                 <h2 id="school-facilities-title">
-                  Instalaciones diseñadas
+                  Formación para responder
                   <br />
-                  para <span>la práctica real.</span>
+                  con <span>preparación real.</span>
                 </h2>
                 <p>
-                  La teoría cobra sentido cuando cada participante opera el equipo con sus propias manos, en un ambiente controlado y seguro.
+                  Prepárate como Técnico en Urgencias Médicas con experiencias prácticas y acompañamiento de personal altamente capacitado y certificado.
                 </p>
               </header>
 
@@ -98,53 +89,89 @@ export default function EscuelaPage() {
                     </article>
                   );
                 })}
+                <article className="school-facility-card school-facility-card--green school-certification-feature" aria-labelledby="school-certification-title">
+                  <span className="school-facility-icon" aria-hidden="true">
+                    <BadgeCheck size={27} strokeWidth={2.1} />
+                  </span>
+                  <div className="school-certification-feature-main">
+                    <h3 id="school-certification-title">Certificación ante CONOCER y la SEP</h3>
+                    <p>Certificado ante el Consejo Nacional de Normalización y Certificación de Competencias Laborales y la Secretaría de Educación Pública.</p>
+                    <div className="school-certification-feature-details">
+                      <ul className="school-standard-list" aria-label="Estándares de competencia incluidos como complemento">
+                        <li><span>EC0307.01</span><strong>Atención prehospitalaria de nivel básico</strong></li>
+                        <li><span>EC0680</span><strong>Supervisión en seguridad industrial para líderes de equipos de trabajo</strong></li>
+                      </ul>
+                      <div className="school-certification-logos" aria-label="Logotipos institucionales">
+                        <div className="school-certification-logo school-certification-logo--sep">
+                          <span>Secretaría de Educación Pública</span>
+                          <Image src="/images/escuela/logo-sep.png" alt="Educación · Secretaría de Educación Pública" width={665} height={175} />
+                        </div>
+                        <div className="school-certification-logo school-certification-logo--conocer">
+                          <span>Competencias laborales</span>
+                          <Image src="/images/escuela/logo-conocer.png" alt="CONOCER · Normalización y Certificación de Competencias Laborales" width={615} height={175} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
               </div>
             </div>
           </div>
 
           <figure className="school-facilities-image">
             <Image
-              src="/images/escuela/torre-entrenamiento-concepto.png"
-              alt="Visualización conceptual de una torre para entrenamiento en alturas"
+              src="/images/escuela/tum-practica-atencion-prehospitalaria.png"
+              alt="Instructor guía a estudiantes durante una práctica de atención prehospitalaria con maniquí de RCP"
               fill
               sizes="(max-width: 900px) 100vw, 36vw"
             />
-            <figcaption>Visualización conceptual · Torre de entrenamiento</figcaption>
+            <figcaption>Imagen ilustrativa · práctica de atención prehospitalaria</figcaption>
           </figure>
         </section>
 
-        <div className="container section school-page-content">
-        {/* Modelo Educativo Vivencial */}
-        <section className="industrial-feature-card" aria-labelledby="school-learning-model-title">
-          <div>
-            <span className="industrial-feature-badge">
-              <Sparkles size={14} /> MODELO VIVENCIAL
-            </span>
-            <h2 id="school-learning-model-title" className="industrial-feature-title">
-              80% práctica en simulador · 20% fundamentación técnica
-            </h2>
-            <p className="industrial-feature-text">
-              Nuestras sesiones presenciales permiten al operador equivocarse y corregir
-              en el simulador, no en la planta ni en una situación de emergencia real.
-            </p>
-          </div>
+        <section className="school-learning-section" aria-labelledby="school-learning-model-title">
+          <div className="container school-learning-shell">
+            <div className="school-learning-copy">
+              <span className="school-learning-badge"><Sparkles size={14} aria-hidden="true" /> MODELO VIVENCIAL</span>
+              <h2 id="school-learning-model-title">Aprendizaje práctico <span>y técnico.</span></h2>
+              <p>Nuestras sesiones presenciales permiten equivocarse y corregir en el simulador, no en la planta ni en una situación de emergencia real.</p>
+              <div className="school-learning-ratios">
+                <article className="school-learning-ratio school-learning-ratio--practice">
+                  <strong>80%</strong><span>Práctica en<br />simulador</span>
+                </article>
+                <article className="school-learning-ratio school-learning-ratio--theory">
+                  <strong>20%</strong><span>Fundamentación<br />técnica</span>
+                </article>
+              </div>
+              <ul className="school-learning-benefits">
+                <li><CheckCircle2 size={19} aria-hidden="true" /> Grupos reducidos para atención personalizada</li>
+                <li><CheckCircle2 size={19} aria-hidden="true" /> Equipo de protección personal incluido</li>
+                <li><CheckCircle2 size={19} aria-hidden="true" /> Constancias con formato DC-3 STPS</li>
+              </ul>
+            </div>
 
-          <div className="check-list" style={{ gap: "16px" }}>
-            <span style={{ fontSize: "14px", color: "#f1f5f9" }}>
-              <CheckCircle2 color="#22c55e" size={20} />
-              Grupos reducidos para garantizar atención personalizada
-            </span>
-            <span style={{ fontSize: "14px", color: "#f1f5f9" }}>
-              <CheckCircle2 color="#22c55e" size={20} />
-              Equipo de protección personal (EPP) homologado incluido
-            </span>
-            <span style={{ fontSize: "14px", color: "#f1f5f9" }}>
-              <CheckCircle2 color="#22c55e" size={20} />
-              Constancias con valor curricular y formato DC-3 STPS
-            </span>
+            <aside className="school-learning-finance" aria-labelledby="school-tuition-title">
+              <div className="school-tuition-hero">
+                <CreditCard size={38} strokeWidth={1.7} aria-hidden="true" />
+                <div><p>COLEGIATURA</p><h2 id="school-tuition-title">Mensualidad</h2><strong>$1,500.00</strong></div>
+              </div>
+              <div className="school-payment-deadline">
+                <CalendarDays size={23} aria-hidden="true" />
+                <div><span>Días de pago</span><strong>5 días naturales a partir del 28 de cada mes</strong></div>
+              </div>
+              <div className="school-payment-methods">
+                <span>Métodos de pago</span>
+                <ul>
+                  <li><Banknote size={19} aria-hidden="true" />Efectivo</li>
+                  <li><Landmark size={19} aria-hidden="true" />Transferencia</li>
+                  <li><CreditCard size={19} aria-hidden="true" />Terminal bancaria</li>
+                </ul>
+              </div>
+            </aside>
           </div>
         </section>
 
+        <div className="container section school-page-content">
         <SchoolCycleCalendar />
 
         {/* Ubicación y mapa con Señalética Industrial */}

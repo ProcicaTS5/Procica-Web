@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Building2, CheckCircle2, Factory, ShieldCheck, UsersRound } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { NosotrosEscudoSection } from "@/components/nosotros-escudo-section";
@@ -14,18 +15,23 @@ export const metadata: Metadata = {
   alternates: { canonical: canonical("/nosotros") },
 };
 
+const nosotrosHeroPhotos = [
+  { src: "/images/nosotros/practica-control-incendios.jpg", alt: "Instructor guía una práctica de control de incendios con extintor" },
+  { src: "/images/nosotros/capacitacion-seguridad-industrial.jpg", alt: "Instructor imparte capacitación de seguridad en instalaciones industriales" },
+  { src: "/images/nosotros/sesion-formativa.jpg", alt: "Participantes con equipo de protección durante una sesión formativa" },
+  { src: "/images/nosotros/practica-con-maquinaria.jpg", alt: "Grupo recibe instrucción junto a maquinaria industrial" },
+  { src: "/images/nosotros/simulacro-atencion-prehospitalaria.jpg", alt: "Participantes realizan un ejercicio de atención prehospitalaria al aire libre" },
+  { src: "/images/nosotros/trabajo-en-alturas.jpg", alt: "Instructor y participantes practican trabajo seguro en alturas" },
+];
+
 export default function NosotrosPage() {
   return (
     <>
       <SiteHeader />
       <main className="nosotros-page">
-        {/* ========================================================= */}
-        {/* SECCIÓN 1: QUIÉNES SOMOS (Fondo Blanco estilo HOME) */}
-        {/* ========================================================= */}
         <section id="quienes-somos" className="nosotros-section nosotros-section--hero">
           <div className="nosotros-container">
-            {/* Breadcrumbs dentro de la sección blanca */}
-            <div className="breadcrumbs" style={{ paddingTop: "24px", paddingBottom: "16px" }}>
+            <div className="breadcrumbs nosotros-hero-breadcrumbs">
               <Link href="/">Inicio</Link>
               <span>/</span>
               <span>Nosotros</span>
@@ -33,21 +39,48 @@ export default function NosotrosPage() {
 
             <div className="nosotros-hero">
               <div className="nosotros-hero-content">
+                <span className="nosotros-hero-badge"><UsersRound size={17} aria-hidden="true" /> Nosotros</span>
                 <h1 className="nosotros-title">
                   ¿Quiénes <span>somos?</span>
                 </h1>
                 <p className="nosotros-lead-text">
-                  Somos una empresa dedicada a brindar servicios integrales de capacitación
-                  industrial, diseñados para elevar la productividad, la seguridad y la
-                  competitividad de tu organización. Contamos con un equipo de instructores
-                  certificados y amplia experiencia en diferentes ramas industriales, lo que nos
-                  permite ofrecer soluciones a la medida de las necesidades de tu empresa.
+                  Somos una empresa dedicada a brindar capacitación industrial integral para elevar
+                  la productividad, la seguridad y la competitividad de las organizaciones.
                 </p>
+                <p className="nosotros-hero-supporting-copy">
+                  Nuestro equipo de instructores certificados aporta experiencia en distintas ramas
+                  industriales y diseña soluciones a la medida de cada empresa.
+                </p>
+                <div className="nosotros-hero-proof" aria-label="Fortalezas de PROCICATS5">
+                  <div><ShieldCheck aria-hidden="true" /><span>Instructores<br />certificados</span></div>
+                  <div><Factory aria-hidden="true" /><span>Experiencia<br />industrial</span></div>
+                  <div><Building2 aria-hidden="true" /><span>Soluciones<br />a la medida</span></div>
+                </div>
+              </div>
+
+              <div className="nosotros-hero-visual">
+                <div className="nosotros-hero-visual-accent" aria-hidden="true" />
+                <ul className="nosotros-hero-polaroids" aria-label="Momentos de capacitación PROCICATS5">
+                  {nosotrosHeroPhotos.map((photo, index) => (
+                    <li className={`nosotros-polaroid nosotros-polaroid--${index + 1}`} key={photo.src}>
+                      <figure>
+                        <div className="nosotros-polaroid-photo">
+                          <Image
+                            src={photo.src}
+                            alt={photo.alt}
+                            fill
+                            preload={index === 2}
+                            sizes="(max-width: 700px) 46vw, (max-width: 1100px) 30vw, 16vw"
+                          />
+                        </div>
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
 
-          {/* Divisor industrial tecnológico (50/50) entre Quiénes Somos y Escudo */}
           <NosotrosDivider />
         </section>
 
