@@ -5,126 +5,89 @@ import Image from "next/image";
 
 const companies = [
   {
-    name: "Volkswagen",
-    image: "/images/companies/volkswagen.webp",
-    sector: "Sector Automotriz · Planta Puebla",
+    name: "Bachoco",
+    image: "/images/companies/bachoco.webp",
+    sector: "Industria Avícola y Alimentos",
   },
   {
-    name: "Audi",
-    image: "/images/companies/audi.webp",
-    sector: "Automotriz Premium · Planta San José Chiapa",
+    name: "Driscoll's",
+    image: "/images/companies/driscolls.webp",
+    sector: "Agroindustria y Producción de Berries",
   },
   {
-    name: "Autotek",
-    image: "/images/companies/autotek.webp",
-    sector: "Autopartes y Estampado Industrial",
+    name: "Resirene",
+    image: "/images/companies/resirene.webp",
+    sector: "Industria Petroquímica y Polímeros",
   },
   {
-    name: "FFT México",
-    image: "/images/companies/fft.webp",
-    sector: "Líneas de Producción y Robótica",
+    name: "SARO",
+    image: "/images/companies/saro.webp",
+    sector: "Servicios de Automatización y Robótica",
   },
   {
-    name: "HCB Integración Industrial",
-    image: "/images/companies/hcb.webp",
-    sector: "Integración Industrial y Automatización",
+    name: "Regio Gas Central",
+    image: "/images/companies/regio-gas-central.webp",
+    sector: "Distribución de Gas LP y Energía",
   },
   {
-    name: "RS Automation México",
-    image: "/images/companies/rs-automation.webp",
-    sector: "Robótica y Celdas de Automatización",
+    name: "HARBEnit",
+    image: "/images/companies/harbenit.webp",
+    sector: "Estructuras Metálicas y Construcción Industrial",
+  },
+  {
+    name: "TAVIMSA",
+    image: "/images/companies/tavimsa.webp",
+    sector: "Mantenimiento Industrial y Maquinados",
   },
 ];
 
-function getInitialSlots(active: number, total: number = companies.length) {
-  return Array.from({ length: total }, (_, i) => {
-    let diff = i - active;
-    while (diff > 3) diff -= total;
-    while (diff < -2) diff += total;
-    return diff;
-  });
+function getSlot(index: number, active: number, total: number = companies.length): number {
+  let diff = (index - active) % total;
+  while (diff > 3) diff -= total;
+  while (diff < -3) diff += total;
+  return diff;
 }
 
 export function ExperienceSection() {
   const touchStartX = useRef<number | null>(null);
-  const directionRef = useRef<number>(1);
-
   const [activeIndex, setActiveIndex] = useState(0);
-  const [slots, setSlots] = useState<number[]>(() => getInitialSlots(0));
-  const [resettingIndex, setResettingIndex] = useState<number | null>(null);
-
+  const prevActiveRef = useRef(0);
   const [isHovered, setIsHovered] = useState(false);
-  const [timerKey, setTimerKey] = useState(0);
 
-  // Advance to next company (quick slide transition: centers and expands)
-  const next = useCallback(() => {
-    directionRef.current = 1;
-    setTimerKey(k => k + 1);
-    setActiveIndex(prev => (prev + 1) % companies.length);
-    setSlots(prevSlots => {
-      const prepared = prevSlots.map(s => (s === -3 ? 3 : s));
-      return prepared.map(s => s - 1);
-    });
-  }, []);
-
-  // Return to previous company
-  const prev = useCallback(() => {
-    directionRef.current = -1;
-    setTimerKey(k => k + 1);
-    setActiveIndex(prev => (prev - 1 + companies.length) % companies.length);
-    setSlots(prevSlots => {
-      const prepared = prevSlots.map(s => (s === 3 ? -3 : s));
-      return prepared.map(s => s + 1);
-    });
-  }, []);
-
-  // Direct jump to a specific company
-  const goTo = useCallback((targetIndex: number) => {
-    if (targetIndex === activeIndex) return;
-    setTimerKey(k => k + 1);
-    setActiveIndex(targetIndex);
-    setSlots(getInitialSlots(targetIndex));
+  // Update previous active index after render
+  useEffect(() => {
+    prevActiveRef.current = activeIndex;
   }, [activeIndex]);
 
-  // Click on any card: if adjacent, step naturally; otherwise jump
+  const next = useCallback(() => {
+    setActiveIndex(prev => (prev + 1) % companies.length);
+  }, []);
+
+  const prev = useCallback(() => {
+    setActiveIndex(prev => (prev - 1 + companies.length) % companies.length);
+  }, []);
+
+  const goTo = useCallback((targetIndex: number) => {
+    if (targetIndex === activeIndex) return;
+    setActiveIndex(targetIndex);
+  }, [activeIndex]);
+
   const handleCardClick = (idx: number) => {
-    const slot = slots[idx];
-    if (slot === 0) return;
-    if (slot === 1) next();
-    else if (slot === -1) prev();
+    if (idx === activeIndex) return;
+    const currentSlot = getSlot(idx, activeIndex);
+    if (currentSlot === 1) next();
+    else if (currentSlot === -1) prev();
     else goTo(idx);
   };
 
-  // Auto-advance every 3 seconds
+  // Auto-advance every 3.2 seconds
   useEffect(() => {
     if (isHovered) return;
     const interval = setInterval(() => {
       next();
-    }, 3000);
+    }, 3200);
     return () => clearInterval(interval);
-  }, [isHovered, timerKey, next]);
-
-  // Invisibly reposition the off-screen buffer card once its slide finishes
-  const handleTransitionEnd = (index: number, e: React.TransitionEvent<HTMLDivElement>) => {
-    if (e.target !== e.currentTarget || e.propertyName !== "transform") return;
-    if (slots[index] === -3) {
-      setResettingIndex(index);
-      setSlots(prev => prev.map((s, i) => (i === index ? 3 : s)));
-    } else if (slots[index] === 3 && directionRef.current === -1) {
-      setResettingIndex(index);
-      setSlots(prev => prev.map((s, i) => (i === index ? -3 : s)));
-    }
-  };
-
-  // Re-enable CSS transitions after the off-screen buffer jump
-  useEffect(() => {
-    if (resettingIndex !== null) {
-      const id = requestAnimationFrame(() => {
-        setResettingIndex(null);
-      });
-      return () => cancelAnimationFrame(id);
-    }
-  }, [resettingIndex]);
+  }, [isHovered, next]);
 
   // Mobile touch gestures
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -140,6 +103,8 @@ export function ExperienceSection() {
     }
     touchStartX.current = null;
   };
+
+  const prevActive = prevActiveRef.current;
 
   return (
     <section className="experience-section" id="experiencia" aria-labelledby="experience-title">
@@ -157,7 +122,7 @@ export function ExperienceSection() {
         </div>
       </div>
 
-      {/* Wide 5-Card Stage spanning across the section (2 left, 1 center, 2 right) */}
+      {/* Wide 7-Card Stage spanning across the section */}
       <div
         className="company-showcase-stage"
         onMouseEnter={() => setIsHovered(true)}
@@ -174,18 +139,21 @@ export function ExperienceSection() {
         }}
       >
         {companies.map((company, index) => {
-          const slot = slots[index];
-          const isActive = slot === 0;
-          const isResetting = resettingIndex === index;
+          const currentSlot = getSlot(index, activeIndex);
+          const prevSlot = getSlot(index, prevActive);
+          const isWrapping = Math.abs(currentSlot - prevSlot) > 2;
+          const isActive = currentSlot === 0;
 
           return (
             <div
               key={company.name}
-              data-slot={slot}
-              className={`company-stage-card ${isActive ? "is-active" : "is-inactive"} ${isResetting ? "is-resetting" : ""}`}
-              style={{ "--slot": slot } as React.CSSProperties}
+              data-slot={currentSlot}
+              className={`company-stage-card ${isActive ? "is-active" : "is-inactive"} ${isWrapping ? "is-resetting" : ""}`}
+              style={{
+                "--slot": currentSlot,
+                ...(isWrapping ? { transition: "none" } : {}),
+              } as React.CSSProperties}
               onClick={() => handleCardClick(index)}
-              onTransitionEnd={e => handleTransitionEnd(index, e)}
               role="button"
               tabIndex={isActive ? 0 : -1}
               aria-current={isActive ? "true" : undefined}
@@ -195,11 +163,11 @@ export function ExperienceSection() {
                 <div className="company-card-photo-wrap">
                   <Image
                     src={company.image}
-                    alt={`Imagen de referencia de ${company.name}`}
+                    alt={`Logotipo de ${company.name}`}
                     fill
                     sizes="(max-width: 768px) 250px, 340px"
                     className="company-card-photo"
-                    priority={Math.abs(slot) <= 1}
+                    priority={Math.abs(currentSlot) <= 1}
                   />
                 </div>
                 {!isActive && <div className="company-opaque-overlay" aria-hidden="true" />}
