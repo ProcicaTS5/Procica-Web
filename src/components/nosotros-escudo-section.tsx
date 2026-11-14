@@ -4,7 +4,7 @@ import { useState } from "react";
 import { InteractiveBrandMark, brandColors, type BrandColor } from "./interactive-brand-mark";
 
 export function NosotrosEscudoSection() {
-  const [activeColor, setActiveColor] = useState<BrandColor>("azul");
+  const [activeColor, setActiveColor] = useState<BrandColor>("naranja");
   const current = brandColors[activeColor];
 
   return (

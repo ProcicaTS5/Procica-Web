@@ -5,32 +5,62 @@ import { ChevronUp, ChevronDown } from "lucide-react";
 import { ShieldMark, type ShieldPiece } from "./shield-mark";
 
 export const brandColors = {
-  azul: {
-    key: "azul" as const,
+  naranja: {
+    key: "naranja" as const,
     label: "MISIÓN",
     text: "Nuestra misión es elevar los estándares de seguridad y competencia técnica en la industria a través de formación práctica, humana y rigurosamente apegada a la normatividad laboral, asegurando que cada trabajador regrese sano y salvo con su familia.",
-    color: "#1d72fe",
-    colorGlow: "rgba(29, 114, 254, 0.45)",
+    color: "#ff7a00",
+    colorGlow: "rgba(255, 122, 0, 0.45)",
   },
   rojo: {
     key: "rojo" as const,
     label: "VISIÓN",
-    text: "Nuestra visión es consolidarnos como el centro de formación técnica y evaluación de competencias de mayor confianza y excelencia en México, reconocidos por fomentar una cultura de cero accidentes e impulsar la productividad de empresas líderes.",
+    text: "Ser un referente de vocación y excelencia, un equipo unido, capacitado y leal, donde nadie salva solo y la vida va primero.",
     color: "#ef233c",
     colorGlow: "rgba(239, 35, 60, 0.45)",
   },
-  naranja: {
-    key: "naranja" as const,
+  azul: {
+    key: "azul" as const,
     label: "VALORES",
-    text: "Nuestros valores son la prevención proactiva, la empatía con el trabajador, la honestidad operativa y la mejora continua: principios que respaldan cada curso, evaluación y práctica en campo.",
-    color: "#ff7a00",
-    colorGlow: "rgba(255, 122, 0, 0.45)",
+    text: "Vida primero: Cada decisión se toma para proteger la vida. Disciplina y orden: Como debe ser en una emergencia, sin improvisar. Vocación de servicio: Ayudar sin esperar nada a cambio. Profesionalismo: Capacitación constante, técnica depurada. Trabajo en equipo: Nadie salva solo, todos somos un sistema. Humanidad y empatía: Atender al paciente como a nuestra propia familia. Lealtad - PROCICA TS5: Orgullo de pertenecer y portar el uniforme.",
+    values: [
+      {
+        title: "Vida primero",
+        desc: "Cada decisión se toma para proteger la vida.",
+      },
+      {
+        title: "Disciplina y orden",
+        desc: "Como debe ser en una emergencia, sin improvisar.",
+      },
+      {
+        title: "Vocación de servicio",
+        desc: "Ayudar sin esperar nada a cambio.",
+      },
+      {
+        title: "Profesionalismo",
+        desc: "Capacitación constante, técnica depurada.",
+      },
+      {
+        title: "Trabajo en equipo",
+        desc: "Nadie salva solo, todos somos un sistema.",
+      },
+      {
+        title: "Humanidad y empatía",
+        desc: "Atender al paciente como a nuestra propia familia.",
+      },
+      {
+        title: "Lealtad - PROCICA TS5",
+        desc: "Orgullo de pertenecer y portar el uniforme.",
+      },
+    ],
+    color: "#1d72fe",
+    colorGlow: "rgba(29, 114, 254, 0.45)",
   },
 } as const;
 
 export type BrandColor = keyof typeof brandColors;
 
-const CYCLE_ORDER: BrandColor[] = ["azul", "rojo", "naranja"];
+const CYCLE_ORDER: BrandColor[] = ["naranja", "rojo", "azul"];
 const CYCLE_INTERVAL_MS = 4000;
 const VIRTUAL_LIST: BrandColor[] = [
   ...CYCLE_ORDER,
@@ -317,7 +347,41 @@ export function InteractiveBrandMark({
                     <div className="brand-pillar-bar" />
                     <div className="brand-pillar-body">
                       <h3 className="brand-pillar-title">{item.label}</h3>
-                      <p className="brand-pillar-text">{item.text}</p>
+                      {"values" in item && item.values ? (
+                        <div
+                          className="brand-pillar-values-list"
+                          onWheel={(e) => {
+                            const target = e.currentTarget;
+                            const canScrollDown =
+                              target.scrollHeight > target.clientHeight &&
+                              target.scrollTop + target.clientHeight <
+                                target.scrollHeight - 1;
+                            const canScrollUp = target.scrollTop > 1;
+                            if (
+                              (e.deltaY > 0 && canScrollDown) ||
+                              (e.deltaY < 0 && canScrollUp)
+                            ) {
+                              e.stopPropagation();
+                            }
+                          }}
+                        >
+                          {item.values.map((val, vIdx) => (
+                            <div key={vIdx} className="brand-pillar-value-item">
+                              <span className="brand-pillar-value-bullet">•</span>
+                              <div className="brand-pillar-value-text">
+                                <strong className="brand-pillar-value-title">
+                                  {val.title}:
+                                </strong>{" "}
+                                <span className="brand-pillar-value-desc">
+                                  {val.desc}
+                                </span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="brand-pillar-text">{item.text}</p>
+                      )}
                     </div>
                   </article>
                 );

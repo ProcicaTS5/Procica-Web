@@ -2834,7 +2834,7 @@ main.section {
   display: flex;
   flex-direction: column;
   width: 100%;
-  --pillar-card-h: 156px;
+  --pillar-card-h: 176px;
   --pillar-card-gap: 18px;
 }
 
@@ -2851,7 +2851,7 @@ main.section {
   position: relative;
   overflow: hidden;
   width: 100%;
-  height: calc(3 * var(--pillar-card-h, 156px) + 2 * var(--pillar-card-gap, 18px));
+  height: calc(3 * var(--pillar-card-h, 176px) + 2 * var(--pillar-card-gap, 18px));
   border-radius: 16px;
   outline: none;
   -webkit-mask-image: linear-gradient(
@@ -2882,7 +2882,7 @@ main.section {
   width: 100%;
   will-change: transform;
   transform: translateY(
-    calc(-1 * (var(--card-offset, 3) - 1) * (var(--pillar-card-h, 156px) + var(--pillar-card-gap, 18px)))
+    calc(-1 * (var(--card-offset, 3) - 1) * (var(--pillar-card-h, 176px) + var(--pillar-card-gap, 18px)))
   );
 }
 
@@ -2892,9 +2892,9 @@ main.section {
   display: flex;
   flex-direction: row;
   align-items: stretch;
-  height: var(--pillar-card-h, 156px);
-  min-height: var(--pillar-card-h, 156px);
-  max-height: var(--pillar-card-h, 156px);
+  height: var(--pillar-card-h, 176px);
+  min-height: var(--pillar-card-h, 176px);
+  max-height: var(--pillar-card-h, 176px);
   box-sizing: border-box;
   border-radius: 12px;
   background: rgba(15, 23, 42, 0.45);
@@ -2953,13 +2953,15 @@ main.section {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
-  padding: 20px 30px;
+  gap: 6px;
+  padding: 16px 26px;
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .brand-pillar-title {
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -2975,7 +2977,7 @@ main.section {
 
 .brand-pillar-text {
   font-size: 14.5px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: #cbd5e1;
   margin: 0;
   transition: color 0.35s ease;
@@ -2983,6 +2985,55 @@ main.section {
 
 .brand-pillar-card.is-active .brand-pillar-text {
   color: #ffffff;
+}
+
+/* Lista estructurada de valores dentro de la tarjeta */
+.brand-pillar-values-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 114px;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(29, 114, 254, 0.45) transparent;
+}
+.brand-pillar-values-list::-webkit-scrollbar {
+  width: 4px;
+}
+.brand-pillar-values-list::-webkit-scrollbar-thumb {
+  background: rgba(29, 114, 254, 0.45);
+  border-radius: 4px;
+}
+.brand-pillar-value-item {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+.brand-pillar-value-bullet {
+  color: var(--pillar-color);
+  font-weight: 900;
+  font-size: 13px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.brand-pillar-value-text {
+  margin: 0;
+  color: #cbd5e1;
+}
+.brand-pillar-value-title {
+  color: #ffffff;
+  font-weight: 700;
+}
+.brand-pillar-value-desc {
+  color: #cbd5e1;
+}
+.brand-pillar-card.is-active .brand-pillar-value-desc {
+  color: #f1f5f9;
 }
 
 /* Controles de navegación vertical (Flecha Arriba, Indicadores de color, Flecha Abajo) */
