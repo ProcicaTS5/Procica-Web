@@ -31,6 +31,22 @@ export function CourseCatalog({ courses }: { courses: Course[] }) {
     ).includes(normalize(query));
 
     return matchesCategory && matchesQuery;
+  }).sort((a, b) => {
+    const aIsNormative = Boolean(a.isNormative || a.category === "Normativos");
+    const bIsNormative = Boolean(b.isNormative || b.category === "Normativos");
+
+    if (aIsNormative !== bIsNormative) return aIsNormative ? -1 : 1;
+
+    if (aIsNormative && bIsNormative) {
+      const aCode = a.normCode?.match(/NOM-(?:EM-)?(\d+)/i);
+      const bCode = b.normCode?.match(/NOM-(?:EM-)?(\d+)/i);
+      const aNumber = aCode ? Number(aCode[1]) : Number.POSITIVE_INFINITY;
+      const bNumber = bCode ? Number(bCode[1]) : Number.POSITIVE_INFINITY;
+
+      if (aNumber !== bNumber) return aNumber - bNumber;
+    }
+
+    return a.title.localeCompare(b.title, "es", { sensitivity: "base" });
   });
 
   return (
@@ -64,10 +80,8 @@ export function CourseCatalog({ courses }: { courses: Course[] }) {
       </p>
 
       <div className="course-grid">
-        {courses.map((course) => {
-          const isVisible = visible.some((item) => item.id === course.id);
-          return (
-            <article key={course.id} className="course-card" hidden={!isVisible}>
+        {visible.map((course) => (
+            <article key={course.id} className="course-card">
               <div
                 className="course-image"
                 role="img"
@@ -83,8 +97,7 @@ export function CourseCatalog({ courses }: { courses: Course[] }) {
                 </div>
               </div>
             </article>
-          );
-        })}
+        ))}
       </div>
 
       {!visible.length && (
