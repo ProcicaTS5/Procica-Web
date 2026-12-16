@@ -27,7 +27,7 @@ export function CourseCatalog({ courses }: { courses: Course[] }) {
             : course.category === category;
 
     const matchesQuery = normalize(
-      `${course.normCode || ""} ${course.title} ${course.description} ${course.duration}`
+      `${course.normCode || ""} ${course.title} ${course.duration}`
     ).includes(normalize(query));
 
     return matchesCategory && matchesQuery;
@@ -64,24 +64,27 @@ export function CourseCatalog({ courses }: { courses: Course[] }) {
       </p>
 
       <div className="course-grid">
-        {visible.map((course) => (
-          <article key={course.id} className="course-card">
-            <div
-              className="course-image"
-              role="img"
-              aria-label={course.imageAlt}
-              style={{ backgroundImage: `url("${course.image}")` }}
-            />
-            <div className="course-body">
-              <h3>{course.title}</h3>
-              <div className="course-footer">
-                <span>
-                  <Clock3 size={15} /> {course.duration}
-                </span>
+        {courses.map((course) => {
+          const isVisible = visible.some((item) => item.id === course.id);
+          return (
+            <article key={course.id} className="course-card" hidden={!isVisible}>
+              <div
+                className="course-image"
+                role="img"
+                aria-label={course.imageAlt}
+                style={{ backgroundImage: `url("${course.image}")` }}
+              />
+              <div className="course-body">
+                <h3>{course.title}</h3>
+                <div className="course-footer">
+                  <span>
+                    <Clock3 size={15} aria-hidden="true" /> {course.duration}
+                  </span>
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
       {!visible.length && (
