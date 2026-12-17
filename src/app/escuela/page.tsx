@@ -24,9 +24,9 @@ import { canonical } from "@/lib/site";
 import { contact, school, mapEmbedUrl, mapLinkUrl } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Nuestra Escuela Presencial | PROCICATS5",
+  title: "Escuela de Capacitación Presencial en Puebla | PROCICATS5",
   description:
-    "Conoce el Curso Técnico en Urgencias Médicas de PROCICATS5: formación práctica, instructores certificados y experiencias vinculadas con Protección Civil Municipal.",
+    "Escuela de capacitación presencial en Puebla. Conoce el Curso Técnico en Urgencias Médicas de PROCICATS5, con formación práctica e instructores certificados.",
   alternates: { canonical: canonical("/escuela") },
 };
 

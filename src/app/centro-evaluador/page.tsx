@@ -14,10 +14,11 @@ import { canonical } from "@/lib/site";
 import { contact } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Centro Evaluador | Próximamente | PROCICATS5",
+  title: "Centro Evaluador de Competencias en Puebla | PROCICATS5",
   description:
     "Página en desarrollo. Próximamente encontrarás información sobre nuestro Centro Evaluador de Competencias Laborales en PROCICATS5.",
   alternates: { canonical: canonical("/centro-evaluador") },
+  robots: { index: false, follow: true },
 };
 
 export default function CentroEvaluadorPage() {
@@ -26,6 +27,7 @@ export default function CentroEvaluadorPage() {
       <SiteHeader />
 
       <main className="container section">
+        <p className="eyebrow">PROCICA TS5 · CENTRO EVALUADOR EN PUEBLA</p>
         {/* Breadcrumb */}
         <div className="breadcrumbs">
           <Link href="/">Inicio</Link>

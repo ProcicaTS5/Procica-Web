@@ -11,7 +11,7 @@ import { contact } from "@/lib/contact";
 export const metadata: Metadata = {
   title: "Capacitaciones y Cursos Normativos STPS (DC-3) | PROCICATS5",
   description:
-    "Catálogo de cursos relevantes y normativos STPS con constancia DC-3: NOM-009 Trabajos en Altura, NOM-017 EPP, NOM-027 Corte y Soldadura, NOM-029 Electricidad, NOM-033 Espacios Confinados, NOM-036 Riesgo Ergonómico, Primeros Auxilios, Brigadas y Combate de Incendios.",
+    "Cursos de capacitación y cursos normativos STPS en Puebla con constancia DC-3: trabajos en altura, EPP, corte y soldadura, electricidad, espacios confinados, ergonomía, primeros auxilios, brigadas e incendios.",
   keywords: [
     "cursos STPS DC-3",
     "capacitación seguridad industrial Puebla",
@@ -27,12 +27,15 @@ export const metadata: Metadata = {
     "manejo de extintores",
     "prevención y combate de incendios",
     "PROCICATS5",
+    "cursos de capacitación Puebla",
+    "cursos normativos Puebla",
+    "DC-3 Puebla",
   ],
   alternates: { canonical: canonical("/cursos/") },
   openGraph: {
-    title: "Capacitaciones y Cursos Normativos STPS | PROCICATS5",
+    title: "Cursos de Capacitación y Normativos STPS en Puebla | PROCICATS5",
     description:
-      "Programas formativos de seguridad industrial, normas STPS (DC-3) y brigadas de emergencia para empresas y profesionales.",
+      "Capacitación industrial en Puebla para empresas y profesionales: cursos STPS, constancia DC-3 y formación de brigadas.",
     url: canonical("/cursos/"),
     type: "website",
     locale: "es_MX",

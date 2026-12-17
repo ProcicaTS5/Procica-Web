@@ -6,6 +6,7 @@ export type Course = {
   isNormative?: boolean;
   category: string;
   description: string;
+  searchDescription?: string;
   duration: string;
   modality: string;
   image: string;

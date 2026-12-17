@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   description:
     "Página en desarrollo. Próximamente encontrarás la galería de casos reales, empresas y experiencia en campo de PROCICATS5.",
   alternates: { canonical: canonical("/experiencia") },
+  robots: { index: false, follow: true },
 };
 
 export default function ExperienciaPage() {

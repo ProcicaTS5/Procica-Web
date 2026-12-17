@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Send, CheckCircle2, AlertCircle, Loader2, RotateCcw } from "lucide-react";
 import { contact } from "@/lib/contact";
 
@@ -15,9 +15,19 @@ const interests = [
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
-export function ContactForm() {
+export function ContactForm({ course }: { course?: string }) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [selectedCourse, setSelectedCourse] = useState(course ?? "");
+
+  useEffect(() => {
+    if (course) {
+      setSelectedCourse(course);
+      return;
+    }
+    const params = new URLSearchParams(window.location.search);
+    setSelectedCourse(params.get("curso") ?? "");
+  }, [course]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -155,7 +165,7 @@ export function ContactForm() {
               <select
                 name="interest"
                 required
-                defaultValue=""
+                defaultValue={selectedCourse ? "Curso individual" : ""}
                 disabled={status === "submitting"}
               >
                 <option value="" disabled>
@@ -184,6 +194,7 @@ export function ContactForm() {
                 name="message"
                 rows={5}
                 required
+                defaultValue={selectedCourse ? `Me interesa recibir información y cotización para: ${selectedCourse}.` : undefined}
                 placeholder="Cuéntanos sobre tus requerimientos técnicos, fechas tentativas o dudas específicas..."
                 disabled={status === "submitting"}
               />

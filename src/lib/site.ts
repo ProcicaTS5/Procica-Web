@@ -1,7 +1,7 @@
 export function getSiteUrl(): URL | undefined {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL)?.trim();
   if (!raw) return undefined;
-  const url = new URL(raw);
+  const url = new URL(raw.includes("://") ? raw : `https://${raw}`);
   if (
     !["https:", "http:"].includes(url.protocol) ||
     url.username ||
