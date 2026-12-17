@@ -2,6 +2,7 @@
 
 export const contact = {
   email: "contacto@procicats5.com.mx",
+  facebook: "https://www.facebook.com/people/Procica-TS5/61597050506553/",
   whatsapp: "522227091535", // formato internacional sin "+"
   whatsappLabel: "222 709 1535",
   formSubmitTarget:
