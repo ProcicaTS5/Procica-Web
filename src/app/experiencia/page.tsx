@@ -14,7 +14,7 @@ import { canonical } from "@/lib/site";
 import { contact } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Experiencia | Próximamente | PROCICATS5",
+  title: "Experiencia",
   description:
     "Página en desarrollo. Próximamente encontrarás la galería de casos reales, empresas y experiencia en campo de PROCICATS5.",
   alternates: { canonical: canonical("/experiencia") },

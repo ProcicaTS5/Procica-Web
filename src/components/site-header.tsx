@@ -7,7 +7,7 @@ import { ShieldMark } from "./shield-mark";
 
 const NAV_ITEMS = [
   { label: "Nosotros", href: "/nosotros" },
-  { label: "Capacitaciones", href: "/cursos" },
+  { label: "Capacitaciones", href: "/capacitaciones" },
   { label: "Experiencia", href: "/experiencia" },
   { label: "Centro Evaluador", href: "/centro-evaluador" },
   { label: "Nuestra Escuela", href: "/escuela" },

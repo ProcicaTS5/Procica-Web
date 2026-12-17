@@ -19,7 +19,7 @@ import { NosotrosDivider } from "@/components/nosotros-divider";
 import { canonical } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Nosotros | PROCICATS5",
+  title: "Nosotros",
   description:
     "Conoce a PROCICATS5: quiénes somos, consultoría en capacitación industrial, nuestro escudo, historia y equipo especializado con registro ante la STPS.",
   alternates: { canonical: canonical("/nosotros") },

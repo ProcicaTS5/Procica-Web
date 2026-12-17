@@ -36,7 +36,7 @@ export function SiteFooter() {
               <span>Cotizar Capacitación</span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
-            <Link className="footer-btn-secondary" href="/cursos">
+            <Link className="footer-btn-secondary" href="/capacitaciones">
               <span>Ver Catálogo</span>
             </Link>
           </div>
@@ -49,19 +49,19 @@ export function SiteFooter() {
             <h4 className="footer-col-title">Cursos Normativos</h4>
             <ul className="footer-links-list">
               <li>
-                <Link href="/cursos">NOM-009 · Trabajos en Altura</Link>
+                <Link href="/capacitaciones">NOM-009 · Trabajos en Altura</Link>
               </li>
               <li>
-                <Link href="/cursos">NOM-017 · Equipo de Protección Personal</Link>
+                <Link href="/capacitaciones">NOM-017 · Equipo de Protección Personal</Link>
               </li>
               <li>
-                <Link href="/cursos">NOM-027 · Corte y Soldadura</Link>
+                <Link href="/capacitaciones">NOM-027 · Corte y Soldadura</Link>
               </li>
               <li>
-                <Link href="/cursos">NOM-029 · Mantenimiento Eléctrico</Link>
+                <Link href="/capacitaciones">NOM-029 · Mantenimiento Eléctrico</Link>
               </li>
               <li>
-                <Link className="footer-link-highlight" href="/cursos">
+                <Link className="footer-link-highlight" href="/capacitaciones">
                   Ver todos los cursos normativos <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
               </li>
@@ -73,19 +73,19 @@ export function SiteFooter() {
             <h4 className="footer-col-title">Brigadas & Emergencias</h4>
             <ul className="footer-links-list">
               <li>
-                <Link href="/cursos">Primeros Auxilios Industriales</Link>
+                <Link href="/capacitaciones">Primeros Auxilios Industriales</Link>
               </li>
               <li>
-                <Link href="/cursos">Formación de Brigadas</Link>
+                <Link href="/capacitaciones">Formación de Brigadas</Link>
               </li>
               <li>
-                <Link href="/cursos">Brigadas Multifuncionales</Link>
+                <Link href="/capacitaciones">Brigadas Multifuncionales</Link>
               </li>
               <li>
-                <Link href="/cursos">Manejo de Extintores</Link>
+                <Link href="/capacitaciones">Manejo de Extintores</Link>
               </li>
               <li>
-                <Link className="footer-link-highlight" href="/cursos#paquetes">
+                <Link className="footer-link-highlight" href="/capacitaciones#paquetes">
                   Paquetes para brigadas en planta <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
               </li>

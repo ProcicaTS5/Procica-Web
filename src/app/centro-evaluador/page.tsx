@@ -14,7 +14,7 @@ import { canonical } from "@/lib/site";
 import { contact } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Centro Evaluador de Competencias en Puebla | PROCICATS5",
+  title: "Centro Evaluador",
   description:
     "Página en desarrollo. Próximamente encontrarás información sobre nuestro Centro Evaluador de Competencias Laborales en PROCICATS5.",
   alternates: { canonical: canonical("/centro-evaluador") },

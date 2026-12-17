@@ -9,7 +9,7 @@ import { canonical } from "@/lib/site";
 import { contact } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Capacitaciones y Cursos Normativos STPS (DC-3) | PROCICATS5",
+  title: "Capacitaciones",
   description:
     "Cursos de capacitación y cursos normativos STPS en Puebla con constancia DC-3: trabajos en altura, EPP, corte y soldadura, electricidad, espacios confinados, ergonomía, primeros auxilios, brigadas e incendios.",
   keywords: [
@@ -31,12 +31,12 @@ export const metadata: Metadata = {
     "cursos normativos Puebla",
     "DC-3 Puebla",
   ],
-  alternates: { canonical: canonical("/cursos/") },
+  alternates: { canonical: canonical("/capacitaciones/") },
   openGraph: {
     title: "Cursos de Capacitación y Normativos STPS en Puebla | PROCICATS5",
     description:
       "Capacitación industrial en Puebla para empresas y profesionales: cursos STPS, constancia DC-3 y formación de brigadas.",
-    url: canonical("/cursos/"),
+    url: canonical("/capacitaciones/"),
     type: "website",
     locale: "es_MX",
   },

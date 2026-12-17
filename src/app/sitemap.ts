@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 const publicRoutes = [
   { path: "/", priority: 1 },
-  { path: "/cursos/", priority: 0.9 },
+  { path: "/capacitaciones/", priority: 0.9 },
   { path: "/escuela/", priority: 0.8 },
   { path: "/nosotros/", priority: 0.7 },
   { path: "/contacto/", priority: 0.6 },

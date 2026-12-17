@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   robots: { index: true, follow: true },
   title: {
-    default: "PROCICA TS5 (PROCICATS5) | Capacitación en Puebla",
-    template: "%s | PROCICATS5",
+    default: "PROCICA TS5",
+    template: "%s | PROCICA TS5",
   },
   description:
     "PROCICA TS5, también conocida como PROCICATS5: capacitación en seguridad industrial en Puebla. Cursos normativos STPS con DC-3, brigadas y formación técnica.",

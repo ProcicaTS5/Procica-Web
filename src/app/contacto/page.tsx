@@ -8,7 +8,7 @@ import { contact, school, mapLinkUrl } from "@/lib/contact";
 import { canonical } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contacto | PROCICATS5",
+  title: "Contacto",
   description: "Solicita información sobre capacitaciones, paquetes, centro evaluador o la escuela PROCICATS5.",
   alternates: { canonical: canonical("/contacto") },
 };

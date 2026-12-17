@@ -78,7 +78,7 @@ export function HomeClient({ courses }: { courses: Course[] }) {
               habilidades y construir un mejor futuro.
             </p>
             <div className="hero-buttons">
-              <Link className="button" href="/cursos">
+              <Link className="button" href="/capacitaciones">
                 Explorar capacitaciones <ArrowUpRight size={18} />
               </Link>
               <Link className="button button-outline" href="/contacto">
@@ -206,7 +206,7 @@ export function HomeClient({ courses }: { courses: Course[] }) {
               <Link
                 key={course.id}
                 className="course-card"
-                href="/cursos"
+                href="/capacitaciones"
               >
                 <div
                   className="course-image"
@@ -226,7 +226,7 @@ export function HomeClient({ courses }: { courses: Course[] }) {
               </Link>
             ))}
           </div>
-          <Link className="text-link" href="/cursos/">
+          <Link className="text-link" href="/capacitaciones/">
             Ver catálogo completo y paquetes <ArrowRight size={18} />
           </Link>
         </section>
