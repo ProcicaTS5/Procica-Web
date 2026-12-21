@@ -20,6 +20,10 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SchoolHero } from "@/components/school-hero";
 import { SchoolCycleCalendar } from "@/components/school-cycle-calendar";
+import { SchoolSyllabus } from "@/components/school-syllabus";
+
+// Activar en `true` cuando se confirmen las fechas del próximo ciclo en `src/data/school-calendar.ts`.
+const SHOW_SCHOOL_CALENDAR = false;
 import { canonical } from "@/lib/site";
 import { contact, school, mapEmbedUrl, mapLinkUrl } from "@/lib/contact";
 
@@ -171,7 +175,7 @@ export default function EscuelaPage() {
         </section>
 
         <div className="container section school-page-content">
-        <SchoolCycleCalendar />
+        {SHOW_SCHOOL_CALENDAR ? <SchoolCycleCalendar /> : <SchoolSyllabus />}
 
         {/* Ubicación y mapa con Señalética Industrial */}
         <section className="school-location" id="ubicacion" aria-labelledby="school-location-title">
