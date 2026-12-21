@@ -6,6 +6,9 @@ import { contact, school } from "@/lib/contact";
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   robots: { index: true, follow: true },
+  verification: {
+    google: "vPjxt06XlmunG1G6aRTysRHhxHKGb51dzhVMb2kwfDQ",
+  },
   title: {
     default: "PROCICA TS5",
     template: "%s | PROCICA TS5",
